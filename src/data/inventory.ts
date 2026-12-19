@@ -46,7 +46,7 @@ async function load(): Promise<Inventory> {
   if (source === 'airtable') {
     const mb = (n: number) => (n / 1048576).toFixed(1);
     const n = photoStats.downloaded + photoStats.cached;
-    console.warn(`[fleetway] photos: ${n} files for ${photoStats.units} units (${photoStats.downloaded} downloaded, ${photoStats.cached} cached, ${photoStats.failed} failed), total ${mb(photoStats.bytes)} MB, avg ${n ? Math.round(photoStats.bytes / n / 1024) : 0} KB, largest ${Math.round(photoStats.maxBytes / 1024)} KB`);
+    console.warn(`[fleetway] photos: ${n} photos (card+large WebP) for ${photoStats.units} units (${photoStats.downloaded} downloaded, ${photoStats.cached} cached, ${photoStats.failed} failed), total ${mb(photoStats.bytes)} MB, avg ${n ? Math.round(photoStats.bytes / n / 1024) : 0} KB, largest ${Math.round(photoStats.maxBytes / 1024)} KB`);
   }
   console.warn(`[fleetway] inventory source: ${source} (${all.length} units, ${all.filter((v) => v.status === 'Active').length} active)`);
   printWarningSummary();

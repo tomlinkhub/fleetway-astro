@@ -17,7 +17,8 @@
     "check:all": "npm run build && npm run verify && INVENTORY_SOURCE=mock astro build && INVENTORY_SOURCE=mock node scripts/verify-build.mjs"
   },
   "dependencies": {
-    "astro": "~7.5.2"
+    "astro": "~7.5.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "wrangler": "^4.176.0"

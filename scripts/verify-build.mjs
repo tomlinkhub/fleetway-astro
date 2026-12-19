@@ -178,5 +178,16 @@ for (const f of files) {
 ok('no secret patterns in tracked/unignored files', hits.length === 0, hits.join(' | '));
 ok('.env not tracked (only .env.example)', !files.some((f) => /^\.env(\..+)?$/.test(f) && f !== '.env.example'));
 
+// Photo weight (only meaningful when photos exist, i.e. Airtable source)
+const photoDir = join(dist, 'vehicle-photos');
+if (existsSync(photoDir)) {
+  const all = [];
+  const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = join(d, e.name); e.isDirectory() ? walk(f) : all.push(f); } };
+  walk(photoDir);
+  const sizes = all.map((f) => statSync(f).size);
+  const total = sizes.reduce((a, b) => a + b, 0);
+  ok(`photos optimised: ${all.length} files, ${(total / 1048576).toFixed(1)} MB (max ${Math.round(Math.max(...sizes) / 1024)} KB)`, all.every((f) => f.endsWith('.webp')) && Math.max(...sizes) <= 400 * 1024 && total <= 25 * 1048576);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed');
 process.exit(failed ? 1 : 0);

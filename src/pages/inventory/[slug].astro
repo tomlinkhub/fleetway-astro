@@ -61,7 +61,7 @@ const carfaxLines = v.carfaxSummary.split('\n').map((l) => l.trim()).filter(Bool
       <div>
         <PhotoOrFallback v={v} eager />
         {v.photos.length > 1 && (
-          <div class="thumbs">{v.photos.slice(1).map((p, i) => <img src={p} alt={`${altText(v)} - photo ${i + 2}`} loading="lazy" width="400" height="300" />)}</div>
+          <div class="thumbs">{v.photos.slice(1).map((p, i) => <a href={p.large}><img src={p.card} alt={`${altText(v)} - photo ${i + 2}`} loading="lazy" decoding="async" width="480" height="360" /></a>)}</div>
         )}
         <div class="panel desc" style="margin-top:18px">
           <h2>About this {v.make} {v.model}</h2>

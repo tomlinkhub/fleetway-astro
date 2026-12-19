@@ -59,7 +59,7 @@ export function vehicleGraph(v: Vehicle) {
   if (v.transmission) car.vehicleTransmission = v.transmission;
   if (v.drive) car.driveWheelConfiguration = v.drive;
   if (v.bodyLabel) car.bodyType = v.bodyLabel;
-  if (v.photos.length) car.image = v.photos.map((p) => abs(p));
+  if (v.photos.length) car.image = v.photos.map((p) => abs(p.large));
   const graph: Record<string, unknown>[] = [dealerNode(), car];
   if (v.status === 'Active' && price) {
     car.offers = { '@id': offerId };

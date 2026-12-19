@@ -48,5 +48,8 @@ export interface Vehicle {
   slug: string;
   path: string; // /inventory/<slug>/
   legacyPath: string | null; // /trucks/<old slug> (from Sitemap URL), for redirects only
-  photos: string[];
+  photos: Photo[];
 }
+
+/** Optimised WebP variants: card (~480w) for grids/thumbs, large (~1200w) for VDP hero, JSON-LD and feed. */
+export interface Photo { card: string; large: string }
