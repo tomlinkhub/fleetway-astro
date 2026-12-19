@@ -18,7 +18,7 @@ export async function loadAirtable(): Promise<Record<string, unknown>[]> {
     const res = await fetch(url, { headers: { Authorization: `Bearer ${key}` } });
     if (!res.ok) throw new Error(`Airtable request failed: HTTP ${res.status}`); // never echo the key/url
     const json = (await res.json()) as { records: { fields: Record<string, unknown> }[]; offset?: string };
-    for (const rec of json.records) out.push(rec.fields);
+    for (const rec of json.records) out.push(rec.fields); // includes `Photos` attachment objects
     offset = json.offset;
   } while (offset);
   return out;

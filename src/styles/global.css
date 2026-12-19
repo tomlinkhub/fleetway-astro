@@ -112,3 +112,4 @@ section.block{padding:36px 0}
 .stickybar a{flex:1;text-align:center;padding:14px 8px;font-weight:700;text-decoration:none;color:#fff;min-height:56px}
 .stickybar a.p{background:var(--accent-yellow);color:var(--on-yellow)}
 @media(min-width:900px){.stickybar{display:none}body{padding-bottom:0}}
+.thumbs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:8px}.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}

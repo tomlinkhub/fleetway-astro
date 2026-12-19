@@ -6,7 +6,7 @@ import { abs } from './seo.ts';
 
 export const DEALER_ID = `${SITE.url}/#dealer`;
 
-/** Seminole is the only confirmed street address. Ulmerton is deliberately NOT emitted. */
+/** Seminole is the main address; Ulmerton (owner-confirmed) is listed as a second Place. */
 export function dealerNode() {
   return {
     '@type': 'AutoDealer',
@@ -22,8 +22,12 @@ export function dealerNode() {
       streetAddress: SITE.mainAddress.street,
       addressLocality: SITE.mainAddress.city,
       addressRegion: SITE.mainAddress.state,
+      postalCode: SITE.mainAddress.zip,
       addressCountry: 'US',
     },
+    location: [
+      { '@type': 'Place', name: 'Ulmerton lot', address: { '@type': 'PostalAddress', streetAddress: '9470 Ulmerton Rd', addressLocality: 'Largo', addressRegion: 'FL', postalCode: '33771', addressCountry: 'US' } },
+    ],
   };
 }
 

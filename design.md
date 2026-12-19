@@ -4,7 +4,7 @@
 - Co-branded: **FLEET WAY** + **AUTOS BY TOM** (same team, inventory, phone). Logo halves: "Way" and "ByTom" in yellow.
 - Positioning: straightforward used work trucks, cargo vans, utility vehicles for contractors, tradesmen and small fleets in Pinellas County / Tampa Bay. No fluff, no games, prices posted upfront.
 - Main location: 10998 Seminole Blvd, Largo, FL. Phone / text: 727-519-5955. Domain: https://fleetwaytampabay.com
-- Second lot "Ulmerton": street address NOT confirmed — never hardcode one until the owner provides it (`ULMERTON_ADDRESS` in `src/config/site.ts`).
+- Second lot "Ulmerton": 9470 Ulmerton Rd, Largo, FL 33771 (`ULMERTON_ADDRESS` in `src/config/site.ts`). Seminole ZIP 33778.
 
 ## Color tokens (exact)
 Light (default):

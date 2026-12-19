@@ -11,6 +11,7 @@ import { vehicleGraph } from '../../lib/jsonld';
 import { feeNote, priceLabel } from '../../lib/pricing';
 import { vdpTitle } from '../../lib/seo';
 import { num } from '../../lib/text';
+import { altText } from '../../lib/photos';
 import { SITE, smsHref, telHref } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -59,6 +60,9 @@ const carfaxLines = v.carfaxSummary.split('\n').map((l) => l.trim()).filter(Bool
     <div class="vdp">
       <div>
         <PhotoOrFallback v={v} eager />
+        {v.photos.length > 1 && (
+          <div class="thumbs">{v.photos.slice(1).map((p, i) => <img src={p} alt={`${altText(v)} - photo ${i + 2}`} loading="lazy" width="400" height="300" />)}</div>
+        )}
         <div class="panel desc" style="margin-top:18px">
           <h2>About this {v.make} {v.model}</h2>
           {desc.blocks.map((b) =>

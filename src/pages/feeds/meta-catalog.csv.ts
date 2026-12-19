@@ -18,7 +18,7 @@ export const GET = async () => {
     return [
       v.stock, v.name, `${desc.text.replace(/\s+/g, ' ').slice(0, 4900)}${v.price != null ? ' (+$489 doc fee, plus tax/tag/title)' : ''}`, abs(v.path), v.make, v.model, v.year,
       v.mileage ?? '', 'MI', v.photos[0] ? abs(v.photos[0]) : '', feedPrice(v), 'Used', v.bodyLabel, v.vin, v.color, v.transmission, v.fuel,
-      JSON.stringify({ addr1: SITE.mainAddress.street, city: SITE.mainAddress.city, region: 'Florida', country: 'US' }),
+      JSON.stringify({ addr1: SITE.mainAddress.street, city: SITE.mainAddress.city, region: 'Florida', postal_code: SITE.mainAddress.zip, country: 'US' }),
       'available', `${SITE.name} / ${SITE.altName}`, SITE.phone,
     ].map(esc).join(',');
   });

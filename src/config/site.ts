@@ -6,7 +6,7 @@ export const SITE = {
   url: 'https://fleetwaytampabay.com',
   phone: '727-519-5955',
   phoneTel: '+17275195955',
-  mainAddress: { street: '10998 Seminole Blvd', city: 'Largo', state: 'FL' },
+  mainAddress: { street: '10998 Seminole Blvd', city: 'Largo', state: 'FL', zip: '33778' },
   tagline:
     'Straightforward used work trucks, cargo vans, and utility vehicles for contractors, tradesmen, and small fleets in Pinellas County and Tampa Bay. Prices posted upfront.',
 } as const;
@@ -18,8 +18,8 @@ export const FEE_NOTE = '+$489 doc fee, plus tax/tag/title';
 /** Financing UI shows only when this is true AND vehicle.financeable === true. */
 export const SHOW_FINANCING = true;
 
-/** Ulmerton street address is NOT confirmed. Leave undefined until the owner provides it. */
-export const ULMERTON_ADDRESS: string | undefined = undefined;
+/** Ulmerton lot address, confirmed by the owner. */
+export const ULMERTON_ADDRESS: string | undefined = '9470 Ulmerton Rd, Largo, FL 33771';
 
 export const LOT_FALLBACK_LABEL = 'Largo, FL — text to confirm lot location';
 

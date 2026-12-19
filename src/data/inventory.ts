@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { airtableConfigured, loadAirtable } from './airtable.ts';
 import { loadCsv } from './csv.ts';
+import { cachePhotos } from './photos-airtable.ts';
 import { MOCK_ROWS } from './mock.ts';
 import { normalizeRow } from './normalize.ts';
 import type { Vehicle } from './types.ts';
@@ -36,7 +37,7 @@ async function load(): Promise<Inventory> {
     const v = normalizeRow(raw);
     if (!v || seen.has(v.slug)) continue;
     seen.add(v.slug);
-    v.photos = resolvePhotos(v);
+    v.photos = source === 'airtable' ? await cachePhotos(v.stock, (raw as Record<string, unknown>)['Photos']) : resolvePhotos(v);
     if (!v.photos.length) warn('photos-none', v.stock);
     all.push(v);
   }
