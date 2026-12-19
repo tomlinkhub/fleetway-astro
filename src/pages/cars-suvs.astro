@@ -1,0 +1,9 @@
+---
+import CategoryPage from '../components/CategoryPage.astro';
+import { carsSuvsUnits } from '../data/inventory';
+const vehicles = await carsSuvsUnits();
+---
+<CategoryPage title="Cars & SUVs for Sale in Largo, FL | Autos By Tom" h1="Cars & SUVs"
+  intro="Clean sedans, crossovers, and SUVs on our Largo lot—also part of the Autos By Tom inventory."
+  description="Used cars, crossovers and SUVs for sale in Largo, FL from Autos By Tom, with prices posted upfront. Call or text 727-519-5955."
+  path="/cars-suvs/" vehicles={vehicles} />

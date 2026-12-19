@@ -1,0 +1,7 @@
+---
+import CategoryPage from '../components/CategoryPage.astro';
+import { commercialUnits } from '../data/inventory';
+// Commercial inventory only — Cars & SUVs are never included here.
+const vehicles = (await commercialUnits()).filter((v) => v.category === 'cargo-vans');
+---
+<CategoryPage title="Cargo Vans for Sale in Largo, FL | Fleet Way" h1="Cargo vans" intro="Used cargo vans — Chevy Express, Ford Transit, Econoline and more — with prices posted upfront. Pinellas County and Tampa Bay." description="Used cargo vans for sale in Largo, FL with prices posted upfront. Express, Transit and Econoline vans for contractors and small fleets. Call or text 727-519-5955." path="/cargo-vans/" vehicles={vehicles} feeBanner={false} />

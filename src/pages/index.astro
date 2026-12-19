@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import VehicleGrid from '../components/VehicleGrid.astro';
+import { commercialUnits } from '../data/inventory';
+import { CATEGORIES, SITE, smsHref, telHref } from '../config/site';
+import { isUnder15k } from '../lib/segments';
+import { siteGraph } from '../lib/jsonld';
+
+const commercial = await commercialUnits();
+const counts: Record<string, number> = {
+  'cargo-vans': commercial.filter((v) => v.category === 'cargo-vans').length,
+  'utility-trucks': commercial.filter((v) => v.category === 'utility-trucks').length,
+  'under-15k': commercial.filter((v) => isUnder15k(v.price)).length,
+};
+const featured = commercial.slice(0, 8);
+---
+<Base
+  title="Used Work Trucks & Cargo Vans in Largo, FL | Fleet Way / Autos By Tom"
+  description="Used work trucks, cargo vans, bucket and utility trucks in Largo, FL. Prices posted upfront. Serving Pinellas County and Tampa Bay contractors and small fleets. Call or text 727-519-5955."
+  path="/"
+  jsonld={siteGraph()}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Work trucks. Cargo vans. <em>Prices posted.</em></h1>
+      <p>{SITE.tagline} No fluff, no games.</p>
+      <div class="cta-row">
+        <a class="btn" href={telHref}>Call {SITE.phone}</a>
+        <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}>Text us to set up a walkaround</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Shop by type</h2>
+      <div class="tiles">
+        {CATEGORIES.map((c) => (
+          <a class="tile" href={c.path}><strong>{c.label}</strong><span>{counts[c.key]} in stock — {c.blurb}</span></a>
+        ))}
+        <a class="tile" href="/inventory/"><strong>All inventory</strong><span>Every unit on both lots.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2>Fresh on the lot</h2>
+      <VehicleGrid vehicles={featured} />
+      <div class="cta-row"><a class="btn" href="/inventory/">See all inventory</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it <em>works</em></h2>
+      <ol class="steps">
+        <li><strong>Pick a unit.</strong> Every price is posted. No guessing, no “call for price.”</li>
+        <li><strong>Text or call.</strong> Ask anything, or set a time to see it on the lot.</li>
+        <li><strong>Walk it, drive it.</strong> Check the Carfax and the truck yourself. Straight answers.</li>
+        <li><strong>Drive it home.</strong> Doc fee, tax, tag and title are the only add-ons.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Find us in Largo</h2>
+      <p>Main lot: <strong>10998 Seminole Blvd, Largo, FL</strong>. We also keep units at our Ulmerton lot — text <a href={smsHref('Which lot is the truck at?')}>{SITE.phone}</a> and we’ll confirm where a truck is before you drive over.</p>
+      <p><a href="/cars-suvs/">Cars &amp; SUVs</a> are also part of the Autos By Tom inventory.</p>
+    </div>
+  </section>
+</Base>

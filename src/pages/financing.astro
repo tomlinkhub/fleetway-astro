@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SHOW_FINANCING, SITE, smsHref, telHref } from '../config/site';
+import { siteGraph } from '../lib/jsonld';
+---
+<Base title="Work Truck Financing | Largo, FL | Fleet Way / Autos By Tom" description="Financing for self-employed buyers and business owners on select work trucks and vans in Largo, FL. Text 727-519-5955 to get started." path="/financing/" noindex={!SHOW_FINANCING} jsonld={siteGraph()}>
+  <div class="wrap">
+    <div class="pagehead"><h1>Financing</h1><p>We finance self-employed buyers and business owners on eligible units.</p></div>
+    <div class="panel" style="max-width:780px">
+      <p>Look for the Financing note on a vehicle page — it only appears on units that can be financed. To start, text or call us and tell us which unit you’re looking at. For self-employed buyers we typically ask for two months of bank statements.</p>
+      <div class="cta-row">
+        <a class="btn" href={smsHref('Hi, I want to ask about financing.')}>Text about financing</a>
+        <a class="btn alt" href={telHref} style="color:inherit">Call {SITE.phone}</a>
+        <a class="btn alt" href="/inventory/" style="color:inherit">Browse inventory</a>
+      </div>
+    </div>
+  </div>
+</Base>

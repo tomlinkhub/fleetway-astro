@@ -1,0 +1,7 @@
+---
+import CategoryPage from '../components/CategoryPage.astro';
+import { commercialUnits } from '../data/inventory';
+// Commercial inventory only — Cars & SUVs are never included here.
+const vehicles = (await commercialUnits()).filter((v) => v.category === 'utility-trucks');
+---
+<CategoryPage title="Utility, Bucket & Service Trucks for Sale in Largo, FL | Fleet Way" h1="Utility & bucket trucks" intro="Bucket trucks, utility and service bodies, flatbeds and stake beds for contractors, utility crews and tradesmen." description="Used bucket trucks, utility trucks, flatbeds and stake beds in Largo, FL with prices posted upfront. Call or text 727-519-5955." path="/utility-trucks/" vehicles={vehicles} feeBanner={false} />
