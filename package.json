@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/build-redirects.mjs",
+    "prebuild": "node scripts/build-redirects.mjs && node scripts/prefetch-photos.mjs",
     "build": "astro build",
     "build:mock": "INVENTORY_SOURCE=mock astro build",
     "build:staging": "SITE_ENV=staging astro build",

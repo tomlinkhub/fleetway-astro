@@ -180,6 +180,10 @@ ok('.env not tracked (only .env.example)', !files.some((f) => /^\.env(\..+)?$/.t
 
 // Photo weight (only meaningful when photos exist, i.e. Airtable source)
 const photoDir = join(dist, 'vehicle-photos');
+if (inv.source === 'airtable') {
+  const missingPhotos = inv.all.filter((v) => v.photos.some((p) => !existsSync(join(dist, p.card)) || !existsSync(join(dist, p.large)))).map((v) => v.stock);
+  ok('every referenced photo exists in dist', missingPhotos.length === 0, missingPhotos.slice(0, 5).join(','));
+}
 if (existsSync(photoDir)) {
   const all = [];
   const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = join(d, e.name); e.isDirectory() ? walk(f) : all.push(f); } };
