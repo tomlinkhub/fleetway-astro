@@ -66,6 +66,7 @@ ok('/under-15k only < $15,000 and shows fee note up top', u15.every((s) => (acti
 
 // 5 per-page SEO
 let seoBad = [];
+const soldPaths = new Set(inv.all.filter((v) => v.status === 'Sold').map((v) => `/inventory/${v.slug}/index.html`));
 for (const f of htmlFiles) {
   const h = readFileSync(f, 'utf8');
   const name = f.replace(dist, '');
@@ -76,7 +77,8 @@ for (const f of htmlFiles) {
   const robots = h.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? '';
   const isNoindexPage = name.startsWith('/404') || (name.startsWith('/financing') && !/financing/.test(h));
   if (staging && !robots.startsWith('noindex')) seoBad.push(`${name}: staging must be noindex`);
-  if (!staging && !name.startsWith('/404') && robots !== 'index, follow') seoBad.push(`${name}: robots=${robots}`);
+  if (!staging && soldPaths.has(name)) { if (robots !== 'noindex, follow') seoBad.push(`${name}: sold page must be noindex, follow (got ${robots})`); }
+  else if (!staging && !name.startsWith('/404') && robots !== 'index, follow') seoBad.push(`${name}: robots=${robots}`);
   void isNoindexPage;
 }
 ok('every page: 1 title, meta description, canonical, no FAQPage, correct robots', seoBad.length === 0, seoBad.slice(0, 5).join(' | '));

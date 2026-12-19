@@ -34,7 +34,7 @@ export function normalizeRow(input: unknown): Vehicle | null {
   const bodyLabel =
     [r['Config A'], r['Config B']].filter(Boolean).map((s) => titleWords(s)).join(' · ') || titleWords(r['Vehicle Type']);
   const price = parseMoney(r.Price);
-  if (price == null) warn('price-missing', stock);
+  if (price == null && status === 'Active') warn('price-missing', stock);
   const badges = r['Carfax Badges'].split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
   const slug = slugify(year, r.Make, r.Model, r.Trim, stock);
 
@@ -71,7 +71,7 @@ export function normalizeRow(input: unknown): Vehicle | null {
     websiteDescription: r['Website Description'],
     fbDescription: r['Final FB Description'],
     hasVideo: r['Has Video'],
-    lot: normalizeLot(r.Loc, stock),
+    lot: normalizeLot(r.Loc, stock, status === 'Active'),
     slug,
     path: `/inventory/${slug}/`,
     legacyPath: legacyPathOf(r['Sitemap URL']),

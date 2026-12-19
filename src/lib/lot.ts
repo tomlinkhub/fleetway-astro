@@ -5,7 +5,7 @@ import { warn } from './warnings.ts';
 const main = `${SITE.mainAddress.street}, ${SITE.mainAddress.city}, ${SITE.mainAddress.state}`;
 
 /** Normalize the raw Loc value. Never throws; unknown values map to a safe public fallback. */
-export function normalizeLot(raw: string, stock: string): Lot {
+export function normalizeLot(raw: string, stock: string, active = true): Lot {
   const v = (raw ?? '').trim().toLowerCase();
   if (v === 'seminole') return { key: 'seminole', badge: 'Seminole Lot', label: `Seminole lot — ${main}`, address: main };
   if (v === 'ulmerton')
@@ -16,6 +16,6 @@ export function normalizeLot(raw: string, stock: string): Lot {
       label: ULMERTON_ADDRESS ? `Ulmerton lot — ${ULMERTON_ADDRESS}` : 'Ulmerton lot — Largo, FL',
       address: ULMERTON_ADDRESS,
     };
-  warn('loc-fallback', stock);
+  if (active) warn('loc-fallback', stock);
   return { key: 'unknown', badge: 'Largo, FL', label: LOT_FALLBACK_LABEL };
 }

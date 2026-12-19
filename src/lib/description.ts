@@ -4,7 +4,12 @@ import type { Vehicle } from '../data/types.ts';
 import { canShowFinancing } from './financing.ts';
 import { priceLabel } from './pricing.ts';
 import { num } from './text.ts';
-import { recordStrip, warn } from './warnings.ts';
+import { recordStrip as record, warn } from './warnings.ts';
+import type { StripKind } from './warnings.ts';
+
+// Sold units still get a (soft-sold) page, but only Active units feed warnings/audit counts.
+let tracking = true;
+const recordStrip = (stock: string, kind: StripKind, n = 1) => { if (tracking) record(stock, kind, n); };
 
 export type Block = { t: 'h'; text: string } | { t: 'p'; text: string } | { t: 'ul'; items: string[] };
 export interface Description {
@@ -152,18 +157,19 @@ const cache = new WeakMap<Vehicle, Description>();
 export function getDescription(v: Vehicle): Description {
   const hit = cache.get(v);
   if (hit) return hit;
+  tracking = v.status === 'Active';
   let tier: 1 | 2 | 3 = 1;
   let blocks: Block[] = [];
   if (v.websiteDescription.trim()) blocks = fromWebsite(v);
   if (!blocks.some((b) => b.t === 'p')) {
     tier = 2;
     blocks = v.fbDescription.trim() ? fromFacebook(v) : [];
-    if (v.fbDescription.trim() && !blocks.some((b) => b.t === 'p')) warn('desc-fb-thin', v.stock);
+    if (tracking && v.fbDescription.trim() && !blocks.some((b) => b.t === 'p')) warn('desc-fb-thin', v.stock);
   }
   if (!blocks.some((b) => b.t === 'p')) {
     tier = 3;
     blocks = generated(v);
-    warn('desc-tier3', v.stock);
+    if (tracking) warn('desc-tier3', v.stock);
   }
   const d: Description = { tier, blocks, text: plain(blocks), meta: metaFor(v, blocks) };
   cache.set(v, d);

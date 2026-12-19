@@ -13,7 +13,7 @@ interface Props {
   jsonld?: object;
 }
 const { title, description, path, noindex = false, jsonld } = Astro.props;
-const robots = IS_STAGING || noindex ? 'noindex, nofollow' : 'index, follow';
+const robots = IS_STAGING ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow';
 const canonical = abs(path);
 const nav = [
   { href: '/cargo-vans/', label: 'Cargo Vans' },

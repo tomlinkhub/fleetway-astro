@@ -48,7 +48,7 @@ const carfaxLines = v.carfaxSummary.split('\n').map((l) => l.trim()).filter(Bool
   return i > 0 && i < 40 ? { k: l.slice(0, i), val: l.slice(i + 1).trim() } : { k: '', val: l };
 });
 ---
-<Base title={vdpTitle(v)} description={desc.meta} path={v.path} jsonld={vehicleGraph(v)}>
+<Base title={vdpTitle(v)} description={desc.meta} path={v.path} jsonld={vehicleGraph(v)} noindex={sold}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/inventory/">Inventory</a> › {v.name}</nav>
     {sold && (
