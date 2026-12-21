@@ -117,8 +117,9 @@ section.block h2{margin-bottom:.7em}
 /* VDP */
 .crumbs{font-size:.9rem;color:var(--muted);padding:14px 0}
 .crumbs a{color:inherit}
-.vdp{display:grid;gap:28px;grid-template-columns:1fr}
-@media(min-width:900px){.vdp{grid-template-columns:minmax(0,480px) 1fr;gap:32px}}
+.vdp{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.vdp>*{min-width:0}
+@media(min-width:900px){.vdp{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
 .specs dt{color:var(--muted);font-weight:600}
