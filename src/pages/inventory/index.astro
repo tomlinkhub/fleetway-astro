@@ -59,7 +59,11 @@ const units = await activeUnits();
         count.textContent = shown + ' unit' + (shown === 1 ? '' : 's');
         none.hidden = shown !== 0;
       }
+      var qs = new URLSearchParams(location.search);
+      if (qs.get('q')) q.value = qs.get('q');
+      if (qs.get('type') && seg.querySelector('option[value="' + qs.get('type') + '"]')) seg.value = qs.get('type');
       [q, seg, sort].forEach(function (el) { el.addEventListener('input', apply); });
+      apply();
     })();
   </script>
 </Base>

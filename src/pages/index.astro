@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import VehicleGrid from '../components/VehicleGrid.astro';
+import PhotoOrFallback from '../components/PhotoOrFallback.astro';
 import { commercialUnits } from '../data/inventory';
 import { CATEGORIES, SITE, smsHref, telHref } from '../config/site';
 import { isUnder15k } from '../lib/segments';
@@ -13,6 +14,7 @@ const counts: Record<string, number> = {
   'under-15k': commercial.filter((v) => isUnder15k(v.price)).length,
 };
 const featured = commercial.slice(0, 8);
+const heroUnit = commercial.find((v) => v.photos.length) ?? null;
 ---
 <Base
   title="Used Work Trucks & Cargo Vans in Largo, FL | Fleet Way / Autos By Tom"
@@ -21,13 +23,31 @@ const featured = commercial.slice(0, 8);
   jsonld={siteGraph()}
 >
   <section class="hero">
-    <div class="wrap">
-      <h1>Work trucks. Cargo vans. <em>Prices posted.</em></h1>
-      <p>{SITE.tagline} No fluff, no games.</p>
-      <div class="cta-row">
-        <a class="btn" href={telHref}>Call {SITE.phone}</a>
-        <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}>Text us to set up a walkaround</a>
+    <div class={`wrap hero-grid${heroUnit ? "" : " solo"}`}>
+      <div>
+        <h1>Work trucks. Cargo vans. <em>Prices posted.</em></h1>
+        <p>{SITE.tagline} No fluff, no games.</p>
+        <form class="hero-search" action="/inventory/" method="get" role="search" aria-label="Search inventory">
+          <select name="type" aria-label="Type">
+            <option value="">All types</option>
+            <option value="cargo-vans">Cargo vans</option>
+            <option value="utility-trucks">Utility &amp; bucket trucks</option>
+            <option value="cars-suvs">Cars &amp; SUVs</option>
+          </select>
+          <input type="search" name="q" placeholder="Make, model or stock #" aria-label="Search make, model or stock number" />
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div class="cta-row">
+          <a class="btn" href={telHref}>Call {SITE.phone}</a>
+          <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}>Text us to set up a walkaround</a>
+        </div>
       </div>
+      {heroUnit && (
+        <a class="hero-card" href={heroUnit.path} aria-label={`Newest arrival: ${heroUnit.name}`}>
+          <PhotoOrFallback v={heroUnit} eager />
+          <span class="hero-tag">Just in · {heroUnit.name}</span>
+        </a>
+      )}
     </div>
   </section>
 
@@ -43,10 +63,10 @@ const featured = commercial.slice(0, 8);
     </div>
   </section>
 
-  <section class="block" style="padding-top:0">
+  <section class="block tight">
     <div class="wrap">
       <h2>Fresh on the lot</h2>
-      <VehicleGrid vehicles={featured} />
+      <VehicleGrid vehicles={featured} showLot={false} />
       <div class="cta-row"><a class="btn" href="/inventory/">See all inventory</a></div>
     </div>
   </section>

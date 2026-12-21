@@ -43,10 +43,6 @@ const specs: [string, string | null][] = [
   ['Title', v.cleanTitle ? `Clean${v.titleState ? ` (${v.titleState})` : ''}` : v.titleState || null],
   ['Condition', v.condition || null],
 ];
-const carfaxLines = v.carfaxSummary.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
-  const i = l.indexOf(':');
-  return i > 0 && i < 40 ? { k: l.slice(0, i), val: l.slice(i + 1).trim() } : { k: '', val: l };
-});
 ---
 <Base title={vdpTitle(v)} description={desc.meta} path={v.path} jsonld={vehicleGraph(v)} noindex={sold}>
   <div class="wrap">
@@ -61,30 +57,19 @@ const carfaxLines = v.carfaxSummary.split('\n').map((l) => l.trim()).filter(Bool
       <div>
         <PhotoOrFallback v={v} eager />
         {v.photos.length > 1 && (
-          <div class="thumbs">{v.photos.slice(1).map((p, i) => <a href={p.large}><img src={p.card} alt={`${altText(v)} - photo ${i + 2}`} loading="lazy" decoding="async" width="480" height="360" /></a>)}</div>
+          <div class="thumbs" data-thumbs>{v.photos.map((p, i) => <a href={p.large} data-large={p.large} aria-label={`Show photo ${i + 1}`}><img src={p.card} alt={`${altText(v)} - photo ${i + 1}`} loading="lazy" decoding="async" width="480" height="360" /></a>)}</div>
         )}
         <div class="panel desc" style="margin-top:18px">
           <h2>About this {v.make} {v.model}</h2>
           {desc.blocks.map((b) =>
             b.t === 'h' ? <h3>{b.text}</h3> : b.t === 'ul' ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul> : <p>{b.text}</p>)}
         </div>
-        <div class="panel carfax" style="margin-top:18px">
-          <h2>History &amp; title</h2>
-          <div class="chips" style="margin-bottom:12px">
-            {v.cleanTitle && <span class="chip good">Clean title</span>}
-          </div>
-          <CarfaxBadges badges={v.carfaxBadges} />
-          {carfaxLines.length > 0 && (
-            <dl style="margin-top:12px">
-              {carfaxLines.map((l) => (l.k ? <><dt>{l.k}</dt><dd>{l.val}</dd></> : <dd>{l.val}</dd>))}
-            </dl>
-          )}
-        </div>
       </div>
       <aside>
         <div class="panel">
           <h1 style="font-size:2rem">{v.name}</h1>
           <div class="chips" style="margin-bottom:12px"><span class="chip lot">{v.lot.badge}</span><span class="chip">Stock #{v.stock}</span></div>
+          <CarfaxBadges badges={v.carfaxBadges} />
           {!sold && v.price != null && (
             <p style="margin-bottom:4px"><span class="price lg">{priceLabel(v)}</span></p>
           )}
@@ -116,4 +101,14 @@ const carfaxLines = v.carfaxSummary.split('\n').map((l) => l.trim()).filter(Bool
       </section>
     )}
   </div>
+  <script is:inline>
+    (function () {
+      var t = document.querySelector('[data-thumbs]'), img = document.querySelector('.ph.photo img');
+      if (!t || !img) return;
+      t.addEventListener('click', function (e) {
+        var a = e.target.closest('a[data-large]'); if (!a) return;
+        e.preventDefault(); img.src = a.getAttribute('data-large');
+      });
+    })();
+  </script>
 </Base>
