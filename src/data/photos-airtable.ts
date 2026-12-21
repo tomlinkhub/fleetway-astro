@@ -13,9 +13,9 @@ const CARD_W = 480;
 const LARGE_W = 1200;
 
 export const photoStats = { downloaded: 0, cached: 0, failed: 0, skipped: 0, bytes: 0, maxBytes: 0, units: 0, near: [] as string[] };
-/** Photos narrower than this width/height ratio (4:3 = 1.33) are portrait/vertical crops and are skipped. */
-export const MIN_RATIO = 1.2;
-const NEAR_LO = 1.15, NEAR_HI = 1.25; // ratios in this band are logged so we can confirm good shots aren't dropped
+/** Photos with width/height below this are portrait/vertical (e.g. 9:16 = 0.56) and skipped. Square (1.0) and landscape are kept; cover-cropping to 4:3 is fine for squares. */
+export const MIN_RATIO = 0.9;
+const NEAR_LO = 0.8, NEAR_HI = 1.0; // ratios near the threshold are logged so we can confirm good shots are not dropped
 const count = (n: number) => { photoStats.bytes += n; photoStats.maxBytes = Math.max(photoStats.maxBytes, n); };
 
 /** Resize a source image buffer into card/large WebP files. Exported for tests. */
