@@ -126,7 +126,7 @@ function generated(v: Vehicle): Block[] {
   bits.push(
     `This ${v.name}${v.bodyLabel && v.bodyLabel !== 'Suv' ? ` (${v.bodyLabel.toLowerCase()})` : ''} has ${v.mileage != null ? num(v.mileage) + ' miles' : 'its mileage listed on the lot sheet'}${engine ? ` with a ${engine}` : ''}.`,
   );
-  bits.push(`${v.lot.key === 'unknown' ? 'It is on our Largo, FL lot — text 727-519-5955 to confirm which one.' : `It is at our ${v.lot.label}.`} Call or text to set up a walkaround.`);
+  bits.push('Call or text to set up a walkaround.');
   const blocks: Block[] = [{ t: 'p', text: bits.join(' ') }];
   const items = v.carfaxSummary
     .split('\n')

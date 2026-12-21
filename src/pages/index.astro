@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import VehicleGrid from '../components/VehicleGrid.astro';
-import PhotoOrFallback from '../components/PhotoOrFallback.astro';
 import { commercialUnits } from '../data/inventory';
+import { priceLabel } from '../lib/pricing';
 import { CATEGORIES, SITE, smsHref, telHref } from '../config/site';
 import { isUnder15k } from '../lib/segments';
 import { siteGraph } from '../lib/jsonld';
@@ -14,7 +14,7 @@ const counts: Record<string, number> = {
   'under-15k': commercial.filter((v) => isUnder15k(v.price)).length,
 };
 const featured = commercial.slice(0, 8);
-const heroUnit = commercial.find((v) => v.photos.length) ?? null;
+const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
 ---
 <Base
   title="Used Work Trucks & Cargo Vans in Largo, FL | Fleet Way / Autos By Tom"
@@ -22,33 +22,45 @@ const heroUnit = commercial.find((v) => v.photos.length) ?? null;
   path="/"
   jsonld={siteGraph()}
 >
-  <section class="hero">
-    <div class={`wrap hero-grid${heroUnit ? "" : " solo"}`}>
-      <div>
-        <h1>Work trucks. Cargo vans. <em>Prices posted.</em></h1>
-        <p>{SITE.tagline} No fluff, no games.</p>
-        <form class="hero-search" action="/inventory/" method="get" role="search" aria-label="Search inventory">
-          <select name="type" aria-label="Type">
-            <option value="">All types</option>
-            <option value="cargo-vans">Cargo vans</option>
-            <option value="utility-trucks">Utility &amp; bucket trucks</option>
-            <option value="cars-suvs">Cars &amp; SUVs</option>
-          </select>
-          <input type="search" name="q" placeholder="Make, model or stock #" aria-label="Search make, model or stock number" />
-          <button class="btn" type="submit">Search</button>
-        </form>
-        <div class="cta-row">
-          <a class="btn" href={telHref}>Call {SITE.phone}</a>
-          <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}>Text us to set up a walkaround</a>
-        </div>
+  <section class={`hero${slides.length ? ' has-photos' : ''}`} data-hero>
+    {slides.length > 0 && (
+      <div class="hero-bg" aria-hidden="true">
+        {slides.map((v, i) => (
+          <img class={i === 0 ? 'on' : ''} src={v.photos[0].large} alt="" width="1200" height="900"
+            loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} decoding="async"
+            data-name={v.name} data-href={v.path} data-price={priceLabel(v)} />
+        ))}
       </div>
-      {heroUnit && (
-        <a class="hero-card" href={heroUnit.path} aria-label={`Newest arrival: ${heroUnit.name}`}>
-          <PhotoOrFallback v={heroUnit} eager />
-          <span class="hero-tag">Just in · {heroUnit.name}</span>
-        </a>
-      )}
+    )}
+    <div class="wrap hero-inner">
+      <p class="kicker">Fleet Way · Autos By Tom · Largo, FL</p>
+      <h1>Work trucks that <em>earn their keep.</em></h1>
+      <p class="lede">{SITE.tagline} No fluff, no games.</p>
+      <form class="hero-search" action="/inventory/" method="get" role="search" aria-label="Search inventory">
+        <select name="type" aria-label="Type">
+          <option value="">All types</option>
+          <option value="cargo-vans">Cargo vans</option>
+          <option value="utility-trucks">Utility &amp; bucket trucks</option>
+          <option value="cars-suvs">Cars &amp; SUVs</option>
+        </select>
+        <input type="search" name="q" placeholder="Make, model or stock #" aria-label="Search make, model or stock number" />
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="cta-row">
+        <a class="btn" href={telHref}>Call {SITE.phone}</a>
+        <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}>Text us to set up a walkaround</a>
+      </div>
     </div>
+    {slides.length > 0 && (
+      <div class="hero-foot wrap">
+        <a class="hero-cap" href={slides[0].path} data-cap><span class="cap-tag">Just in</span> <span data-cap-name>{slides[0].name}</span> · <strong data-cap-price>{priceLabel(slides[0])}</strong> →</a>
+        {slides.length > 1 && (
+          <div class="hero-dots" role="group" aria-label="Choose featured unit">
+            {slides.map((_, i) => <button type="button" class={i === 0 ? 'on' : ''} data-dot={i} aria-label={`Show featured unit ${i + 1}`}></button>)}
+          </div>
+        )}
+      </div>
+    )}
   </section>
 
   <section class="block">
@@ -58,7 +70,7 @@ const heroUnit = commercial.find((v) => v.photos.length) ?? null;
         {CATEGORIES.map((c) => (
           <a class="tile" href={c.path}><strong>{c.label}</strong><span>{counts[c.key]} in stock — {c.blurb}</span></a>
         ))}
-        <a class="tile" href="/inventory/"><strong>All inventory</strong><span>Every unit on both lots.</span></a>
+        <a class="tile" href="/inventory/"><strong>All inventory</strong><span>Every unit in stock.</span></a>
       </div>
     </div>
   </section>
@@ -66,7 +78,7 @@ const heroUnit = commercial.find((v) => v.photos.length) ?? null;
   <section class="block tight">
     <div class="wrap">
       <h2>Fresh on the lot</h2>
-      <VehicleGrid vehicles={featured} showLot={false} />
+      <VehicleGrid vehicles={featured} />
       <div class="cta-row"><a class="btn" href="/inventory/">See all inventory</a></div>
     </div>
   </section>
@@ -86,8 +98,29 @@ const heroUnit = commercial.find((v) => v.photos.length) ?? null;
   <section class="block">
     <div class="wrap">
       <h2>Find us in Largo</h2>
-      <p>Main lot: <strong>10998 Seminole Blvd, Largo, FL</strong>. We also keep units at our Ulmerton lot (<strong>9470 Ulmerton Rd, Largo, FL 33771</strong>) — text <a href={smsHref('Which lot is the truck at?')}>{SITE.phone}</a> and we’ll confirm where a truck is before you drive over.</p>
+      <p><strong>{SITE.mainAddress.street}, {SITE.mainAddress.city}, {SITE.mainAddress.state} {SITE.mainAddress.zip}</strong>. Text or call <a href={smsHref('Can I come see a truck?')}>{SITE.phone}</a> first and we’ll have it ready for a walkaround.</p>
       <p><a href="/cars-suvs/">Cars &amp; SUVs</a> are also part of the Autos By Tom inventory.</p>
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var h = document.querySelector('[data-hero]'); if (!h) return;
+      var imgs = h.querySelectorAll('.hero-bg img'); if (imgs.length < 2) return;
+      var dots = h.querySelectorAll('[data-dot]'), cap = h.querySelector('[data-cap]');
+      var nm = h.querySelector('[data-cap-name]'), pr = h.querySelector('[data-cap-price]');
+      var i = 0, timer = null;
+      function show(k) {
+        i = (k + imgs.length) % imgs.length;
+        imgs.forEach(function (im, j) { im.classList.toggle('on', j === i); });
+        dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+        var im = imgs[i]; cap.href = im.getAttribute('data-href'); nm.textContent = im.getAttribute('data-name'); pr.textContent = im.getAttribute('data-price');
+      }
+      function start() { if (!timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 5000); }
+      function stop() { clearInterval(timer); timer = null; }
+      dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-dot')); stop(); }); });
+      h.addEventListener('mouseenter', stop); h.addEventListener('mouseleave', start);
+      h.addEventListener('focusin', stop); h.addEventListener('focusout', start);
+      start();
+    })();
+  </script>
 </Base>

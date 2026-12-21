@@ -15,13 +15,14 @@ Production site for Fleet Way / Autos By Tom. Brand and layout rules: `design.md
 ## Inventory data (Airtable "Inventory & Recon", 59 Active units)
 Source order: Airtable (`AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME`) -> `inventory.csv` -> typed mock (`src/data/mock.ts`). `INVENTORY_SOURCE=mock|csv|airtable` forces one.
 Quirks that must keep working:
+- **Lot labels are NOT shown on the site** (owner request 2026-12): no "Seminole Lot"/"Ulmerton Lot" badges, spec rows or copy. `Loc` is still normalized in `src/lib/lot.ts` (warnings, feed/JSON-LD addresses only). Cards and VDP show Carfax badges instead.
 - `Loc`: NO strict enum. `Seminole`/`Ulmerton` normalize to public lot labels; blank, `Doug`, or unknown -> "Largo, FL — text to confirm lot location" + non-fatal warning listing Stock #s. Never show `Doug`/null/undefined. (#10768 blank, #10876 `Doug`.)
 - Pricing: ONE helper `src/lib/pricing.ts` feeds cards, VDPs, JSON-LD, Meta feed. Headline = `Price`; All-In = Price + $489 (disclosed as "+$489 doc fee, plus tax/tag/title"); `OTD Quote` stays off-page.
 - Description chain (`src/lib/description.ts`, used for VDP body AND meta description): Website Description -> sanitized Final FB Description -> auto-generated (tier 3, logs warning; #10623 has neither).
 - FB sanitizer strips emoji, hashtags, `Stock#`/`VIN:` header, signature, Marketplace slang ("hit me up"), and the "others you'll like" block on every unit; counts go to build warnings. Financing sentences kept only when `canShowFinancing(v)`.
 - Financing: `SHOW_FINANCING` (config, default true) AND `v.financeable === true` via `canShowFinancing`. #10623 is never financeable.
 - `Carfax Badges` blank on 16 units: render no pill container. `Clean Title` + `Carfax Summary` shown on all.
-- Photos: Airtable field `Photos` (`fld4Wp2VdqnY5gazF`, attachments). Airtable URLs expire (~2h), so `src/data/photos-airtable.ts` downloads up to `PHOTO_MAX` (default 6) per unit into gitignored `public/vehicle-photos/<stock>/` at build (cached by attachment id; failures are non-fatal and fall back to the branded panel). CSV/mock sources have no photos.
+- Photos: Airtable field `Photos` (`fld4Wp2VdqnY5gazF`, attachments). Airtable URLs expire (~2h), so `src/data/photos-airtable.ts` downloads every photo on the record (`PHOTO_MAX` default 60) per unit, resized to 480w/1200w WebP, skipping portrait (<0.9 ratio) shots, into gitignored `public/vehicle-photos/<stock>/` at build (cached by attachment id; failures are non-fatal and fall back to the branded panel). CSV/mock sources have no photos.
 - Lots: Seminole = 10998 Seminole Blvd, Largo, FL 33778 (main). Ulmerton = 9470 Ulmerton Rd, Largo, FL 33771 (owner-confirmed; in `ULMERTON_ADDRESS`).
 
 ## SEO / routing

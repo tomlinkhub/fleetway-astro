@@ -77,7 +77,7 @@ async function one(stock: string, dir: string, a: Attachment, i: number, force =
 /** Returns optimised photo paths. Never throws. Downloads one unit's photos with small concurrency. */
 export async function cachePhotos(stock: string, raw: unknown): Promise<Photo[]> {
   if (!Array.isArray(raw)) return [];
-  const max = Math.max(1, parseInt(env('PHOTO_MAX') || '6', 10) || 6);
+  const max = Math.max(1, parseInt(env('PHOTO_MAX') || '60', 10) || 60); // default: every photo on the Airtable record
   const dir = resolve(OUT, stock);
   const list = (raw as Attachment[]).filter((x) => x && (x.type ?? '').startsWith('image/')).slice(0, max);
   const results = await Promise.all(list.map((a, i) => one(stock, dir, a, i)));

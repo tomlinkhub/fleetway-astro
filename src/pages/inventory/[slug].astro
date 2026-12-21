@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
 import PhotoOrFallback from '../../components/PhotoOrFallback.astro';
 import CarfaxBadges from '../../components/CarfaxBadges.astro';
 import VehicleGrid from '../../components/VehicleGrid.astro';
@@ -31,7 +32,6 @@ const specs: [string, string | null][] = [
   ['Stock #', v.stock],
   ['VIN', v.vin || null],
   ['Mileage', v.mileage != null ? `${num(v.mileage)} mi` : null],
-  ['Location', v.lot.badge],
   ['Body', v.bodyLabel || null],
   ['Engine', [v.engine, v.cylinders && `${v.cylinders}-cyl`].filter(Boolean).join(' · ') || null],
   ['Drive', v.drive || null],
@@ -55,10 +55,7 @@ const specs: [string, string | null][] = [
     )}
     <div class="vdp">
       <div>
-        <PhotoOrFallback v={v} eager />
-        {v.photos.length > 1 && (
-          <div class="thumbs" data-thumbs>{v.photos.map((p, i) => <a href={p.large} data-large={p.large} aria-label={`Show photo ${i + 1}`}><img src={p.card} alt={`${altText(v)} - photo ${i + 1}`} loading="lazy" decoding="async" width="480" height="360" /></a>)}</div>
-        )}
+        {v.photos.length ? <Gallery v={v} /> : <PhotoOrFallback v={v} eager />}
         <div class="panel desc" style="margin-top:18px">
           <h2>About this {v.make} {v.model}</h2>
           {desc.blocks.map((b) =>
@@ -68,7 +65,7 @@ const specs: [string, string | null][] = [
       <aside>
         <div class="panel">
           <h1 style="font-size:2rem">{v.name}</h1>
-          <div class="chips" style="margin-bottom:12px"><span class="chip lot">{v.lot.badge}</span><span class="chip">Stock #{v.stock}</span></div>
+          <div class="chips" style="margin-bottom:12px"><span class="chip">Stock #{v.stock}</span></div>
           <CarfaxBadges badges={v.carfaxBadges} />
           {!sold && v.price != null && (
             <p style="margin-bottom:4px"><span class="price lg">{priceLabel(v)}</span></p>
@@ -81,7 +78,6 @@ const specs: [string, string | null][] = [
               <a class="btn alt" href={smsHref(smsBody)} style="color:inherit">Text about this unit</a>
             </div>
           )}
-          {v.lot.key === 'unknown' && <p class="fee">Text {SITE.phone} to confirm which lot this unit is on.</p>}
           <dl class="specs" style="margin-top:12px">
             {specs.filter(([, val]) => val).map(([k, val]) => (<><dt>{k}</dt><dd>{val}</dd></>))}
           </dl>
@@ -101,14 +97,4 @@ const specs: [string, string | null][] = [
       </section>
     )}
   </div>
-  <script is:inline>
-    (function () {
-      var t = document.querySelector('[data-thumbs]'), img = document.querySelector('.ph.photo img');
-      if (!t || !img) return;
-      t.addEventListener('click', function (e) {
-        var a = e.target.closest('a[data-large]'); if (!a) return;
-        e.preventDefault(); img.src = a.getAttribute('data-large');
-      });
-    })();
-  </script>
 </Base>

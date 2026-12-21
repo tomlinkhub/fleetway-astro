@@ -4,7 +4,8 @@ import { priceLabel, feeNote } from '../lib/pricing';
 import { num } from '../lib/text';
 import { SITE, smsHref, telHref } from '../config/site';
 import PhotoOrFallback from './PhotoOrFallback.astro';
-const { v, showLot = true } = Astro.props as { v: Vehicle; showLot?: boolean };
+import CarfaxBadges from './CarfaxBadges.astro';
+const { v } = Astro.props as { v: Vehicle };
 const smsBody = `Hi, I'm interested in the ${v.name} (Stock #${v.stock}).`;
 ---
 <article class="vcard" data-card data-price={v.price ?? ''} data-miles={v.mileage ?? ''} data-stock={v.stock}
@@ -22,7 +23,7 @@ const smsBody = `Hi, I'm interested in the ${v.name} (Stock #${v.stock}).`;
         {v.mileage != null && <span>{num(v.mileage)} mi</span>}
         {v.bodyLabel && <span>{v.mileage != null ? ' · ' : ''}{v.bodyLabel}</span>}
       </div>
-      {showLot && <div class="chips"><span class="chip lot">{v.lot.badge}</span></div>}
+      <CarfaxBadges badges={v.carfaxBadges} label="Carfax badges" />
     </div>
   </a>
   <div class="foot">

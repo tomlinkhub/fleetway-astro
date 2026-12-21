@@ -8,9 +8,9 @@ import { siteGraph } from '../lib/jsonld';
     <div class="pagehead"><h1>About us</h1></div>
     <div class="panel" style="max-width:780px">
       <p><strong>Fleet Way</strong> and <strong>Autos By Tom</strong> are the same team, the same inventory, and the same phone number. We sell straightforward used work trucks, cargo vans, box and utility trucks to contractors, tradesmen and small fleets across Pinellas County and Tampa Bay.</p>
-      <p>No fluff, no games, prices posted upfront. Every unit lists its mileage, Stock #, and lot location, with a clean-title and Carfax summary on the page.</p>
+      <p>No fluff, no games, prices posted upfront. Every unit lists its mileage and Stock #, with a clean-title and Carfax summary on the page.</p>
       <h2>Where to find us</h2>
-      <p>Main lot: <strong>{SITE.mainAddress.street}, {SITE.mainAddress.city}, {SITE.mainAddress.state}</strong>. Some units sit at our Ulmerton lot, <strong>9470 Ulmerton Rd, Largo, FL 33771</strong> — text first and we’ll confirm where your truck is.</p>
+      <p><strong>{SITE.mainAddress.street}, {SITE.mainAddress.city}, {SITE.mainAddress.state} {SITE.mainAddress.zip}</strong>. Text or call first and we’ll have your truck ready for a walkaround.</p>
       <div class="cta-row"><a class="btn" href={telHref}>Call {SITE.phone}</a><a class="btn alt" href={smsHref('Hi, I have a question.')} style="color:inherit">Text us</a></div>
     </div>
   </div>
