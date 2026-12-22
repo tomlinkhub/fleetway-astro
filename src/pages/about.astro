@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, telHref, smsHref } from '../config/site';
 import { siteGraph } from '../lib/jsonld';
 ---
 <Base title="About Fleet Way / Autos By Tom | Largo, FL" description="Fleet Way and Autos By Tom are one team in Largo, FL selling straightforward used work trucks, cargo vans and utility vehicles with prices posted upfront." path="/about/" jsonld={siteGraph()}>
@@ -9,9 +8,6 @@ import { siteGraph } from '../lib/jsonld';
     <div class="panel" style="max-width:780px">
       <p><strong>Fleet Way</strong> and <strong>Autos By Tom</strong> are the same team, the same inventory, and the same phone number. We sell straightforward used work trucks, cargo vans, box and utility trucks to contractors, tradesmen and small fleets across Pinellas County and Tampa Bay.</p>
       <p>No fluff, no games, prices posted upfront. Every unit lists its mileage and Stock #, with a clean-title and Carfax summary on the page.</p>
-      <h2>Where to find us</h2>
-      <p><strong>{SITE.mainAddress.street}, {SITE.mainAddress.city}, {SITE.mainAddress.state} {SITE.mainAddress.zip}</strong>. Text or call first and we’ll have your truck ready for a walkaround.</p>
-      <div class="cta-row"><a class="btn" href={telHref}>Call {SITE.phone}</a><a class="btn alt" href={smsHref('Hi, I have a question.')} style="color:inherit">Text us</a></div>
     </div>
   </div>
 </Base>

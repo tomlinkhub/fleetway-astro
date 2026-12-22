@@ -71,6 +71,7 @@ const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
           <a class="tile" href={c.path}><strong>{c.label}</strong><span>{counts[c.key]} in stock — {c.blurb}</span></a>
         ))}
         <a class="tile" href="/inventory/"><strong>All inventory</strong><span>Every unit in stock.</span></a>
+        <a class="tile" href="/cars-suvs/"><strong>Cars &amp; SUVs</strong><span>Also part of the Autos By Tom inventory.</span></a>
       </div>
     </div>
   </section>
@@ -95,13 +96,6 @@ const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <h2>Find us in Largo</h2>
-      <p><strong>{SITE.mainAddress.street}, {SITE.mainAddress.city}, {SITE.mainAddress.state} {SITE.mainAddress.zip}</strong>. Text or call <a href={smsHref('Can I come see a truck?')}>{SITE.phone}</a> first and we’ll have it ready for a walkaround.</p>
-      <p><a href="/cars-suvs/">Cars &amp; SUVs</a> are also part of the Autos By Tom inventory.</p>
-    </div>
-  </section>
   <script is:inline>
     (function () {
       var h = document.querySelector('[data-hero]'); if (!h) return;

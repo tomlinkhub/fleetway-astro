@@ -1,4 +1,5 @@
 ---
+import VisitUs from '../components/VisitUs.astro';
 import { Font } from 'astro:assets';
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -78,6 +79,7 @@ const here = Astro.url.pathname;
       </div>
     </header>
     <main id="main"><slot /></main>
+    <VisitUs />
     <footer class="site-footer">
       <div class="wrap fgrid">
         <div>
