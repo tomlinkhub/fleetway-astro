@@ -162,4 +162,7 @@ section.block h2{margin-bottom:.7em}
 .thumbs button.on,.thumbs button:hover{border-color:var(--accent-yellow);opacity:1}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .chips .chip.good{white-space:nowrap}
-.vdp aside{align-self:start}@media(min-width:900px){.vdp aside{position:sticky;top:12px}}
+.vdp aside{align-self:start}
+/* mobile: title / miles / price panel first, then photos, then specs; desktop: two columns, sum+specs read as one panel */
+@media(max-width:899px){.vdp{display:flex;flex-direction:column;gap:18px}.vside{display:contents}.vsum{order:1}.vmain{order:2}.vspecs{order:3}.vfin{order:4}.vsum h1{font-size:1.7rem!important}.vsum .cta-row{margin-bottom:0}}
+@media(min-width:900px){.vdp aside{position:sticky;top:12px}.vsum{display:flow-root;border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;padding-bottom:0}.vspecs{border-top:0;border-radius:0 0 var(--radius) var(--radius);padding-top:0}.vfin{margin-top:18px}}

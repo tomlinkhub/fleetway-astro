@@ -54,7 +54,7 @@ const specs: [string, string | null][] = [
       </div>
     )}
     <div class="vdp">
-      <div>
+      <div class="vmain">
         {v.photos.length ? <Gallery v={v} /> : <PhotoOrFallback v={v} eager />}
         <div class="panel desc" style="margin-top:18px">
           <h2>About this {v.make} {v.model}</h2>
@@ -62,10 +62,10 @@ const specs: [string, string | null][] = [
             b.t === 'h' ? <h3>{b.text}</h3> : b.t === 'ul' ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul> : <p>{b.text}</p>)}
         </div>
       </div>
-      <aside>
-        <div class="panel">
+      <aside class="vside">
+        <div class="panel vsum">
           <h1 style="font-size:2rem">{v.name}</h1>
-          <div class="chips" style="margin-bottom:12px"><span class="chip">Stock #{v.stock}</span></div>
+          <div class="chips" style="margin-bottom:12px">{v.mileage != null && <span class="chip">{num(v.mileage)} mi</span>}<span class="chip">Stock #{v.stock}</span></div>
           <CarfaxBadges badges={v.carfaxBadges} />
           {!sold && v.price != null && (
             <p style="margin-bottom:4px"><span class="price lg">{priceLabel(v)}</span></p>
@@ -78,12 +78,14 @@ const specs: [string, string | null][] = [
               <a class="btn alt" href={smsHref(smsBody)} style="color:inherit">Text about this unit</a>
             </div>
           )}
-          <dl class="specs" style="margin-top:12px">
+        </div>
+        <div class="panel vspecs">
+          <dl class="specs">
             {specs.filter(([, val]) => val).map(([k, val]) => (<><dt>{k}</dt><dd>{val}</dd></>))}
           </dl>
         </div>
         {!sold && canShowFinancing(v) && (
-          <div class="panel" style="margin-top:18px">
+          <div class="panel vfin">
             <h3>Financing</h3>
             <p>Financing is available on this unit. <a href="/financing/">How it works</a> or text <a href={smsHref(`Hi, can I get financing on the ${v.name} (Stock #${v.stock})?`)}>{SITE.phone}</a> to get started.</p>
           </div>
