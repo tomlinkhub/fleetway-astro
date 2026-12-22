@@ -17,6 +17,8 @@ img{max-width:100%;display:block}
 .topstrip{background:var(--accent-yellow);color:var(--on-yellow);font-weight:600;font-size:.9rem}
 .topstrip .wrap{display:flex;justify-content:space-between;gap:0 12px;padding:6px 16px;flex-wrap:wrap}
 .topstrip a{font-weight:700;text-decoration:none}
+.topstrip .promo{text-transform:uppercase;letter-spacing:.02em}
+@media(max-width:899px){.topstrip .promo{order:-1;width:100%;text-align:center}}
 .site-header{background:var(--steel);color:#fff}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;flex-wrap:wrap}
 .logo{font-family:var(--font-head);font-weight:800;font-size:1.7rem;letter-spacing:.02em;text-decoration:none;text-transform:uppercase;line-height:1;color:#fff}
@@ -200,4 +202,4 @@ section.block h2{margin-bottom:.7em}
 }
 
 .hquick{display:none}
-@media(max-width:899px){.compact .topstrip,.compact .site-header .nav{display:none}.hquick{display:flex;gap:16px;align-items:center;font-weight:700}.hquick a{color:#fff;text-decoration:none}.hquick .hphone{color:var(--accent-yellow)}}
+@media(max-width:899px){.compact .topstrip:not(.has-promo),.compact .topstrip span,.compact .site-header .nav{display:none}.compact .topstrip .wrap{justify-content:center}.hquick{display:flex;gap:16px;align-items:center;font-weight:700}.hquick a{color:#fff;text-decoration:none}.hquick .hphone{color:var(--accent-yellow)}}

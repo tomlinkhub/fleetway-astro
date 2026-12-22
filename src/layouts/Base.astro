@@ -12,9 +12,11 @@ interface Props {
   noindex?: boolean;
   /** Vehicle pages: short header on phones so the photos start higher. */
   compact?: boolean;
+  /** Financing line in the yellow strip. Vehicle pages turn it off for units that can't be financed. */
+  promo?: boolean;
   jsonld?: object;
 }
-const { title, description, path, noindex = false, compact = false, jsonld } = Astro.props;
+const { title, description, path, noindex = false, compact = false, promo = SHOW_FINANCING, jsonld } = Astro.props;
 const robots = IS_STAGING ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow';
 const canonical = abs(path);
 const nav = [
@@ -55,9 +57,10 @@ const here = Astro.url.pathname;
   </head>
   <body class={compact ? 'compact' : undefined}>
     <a class="skip sr" href="#main">Skip to content</a>
-    <div class="topstrip">
+    <div class={promo ? 'topstrip has-promo' : 'topstrip'}>
       <div class="wrap">
         <span>10998 Seminole Blvd, Largo, FL</span>
+        {promo && <a class="promo" href="/financing/">Business Financing Available · Apply Now</a>}
         <span>Call or text <a href={telHref}>{SITE.phone}</a></span>
       </div>
     </div>

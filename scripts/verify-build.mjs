@@ -122,7 +122,7 @@ for (const v of inv.all) {
   // conditional UI
   const hasBadgeStrip = /aria-label="Carfax highlights"/.test(h);
   if (hasBadgeStrip !== (v.carfaxBadges.length > 0)) ldBad.push(`${v.stock}: carfax badge strip mismatch`);
-  const hasFin = /Financing is available on this unit/.test(h);
+  const hasFin = /Financing is available on this unit|class="promo"/.test(h);
   if (hasFin && !(v.financeable && v.status === 'Active')) ldBad.push(`${v.stock}: financing shown on non-financeable unit`);
   if (/financ/i.test(visible(h).replace(/Financing/g, '').replace(/How it works/g, '')) && !v.financeable) ldBad.push(`${v.stock}: financing copy on non-financeable unit`);
   if (/#\d{5}\b[\s\S]{0,40}HERE'?S SOME OTHERS|HERE'?S SOME OTHERS|Stock#|hit me up/i.test(visible(h))) ldBad.push(`${v.stock}: marketplace boilerplate leaked`);
