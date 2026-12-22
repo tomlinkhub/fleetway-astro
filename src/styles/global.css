@@ -203,7 +203,7 @@ section.block h2{margin-bottom:.7em}
 
 .site-header .hphone,.menu{display:none}
 @media(max-width:899px){
-  .compact .topstrip:not(.has-promo),.compact .topstrip span{display:none}.compact .topstrip .wrap{justify-content:center}
+  .topstrip:not(.has-promo),.topstrip span{display:none}.topstrip .wrap{justify-content:center}
   .site-header .nav{display:none}
   .site-header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative}
   .site-header .logo{justify-self:start}
