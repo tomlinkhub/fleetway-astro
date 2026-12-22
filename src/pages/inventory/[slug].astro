@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import PhotoOrFallback from '../../components/PhotoOrFallback.astro';
-import CarfaxBadges from '../../components/CarfaxBadges.astro';
+import CarfaxBox from '../../components/CarfaxBox.astro';
 import VehicleGrid from '../../components/VehicleGrid.astro';
 import type { Vehicle } from '../../data/types';
 import { getInventory } from '../../data/inventory';
@@ -27,6 +27,15 @@ const similar = inv.all
   .filter((o) => o.status === 'Active' && o.stock !== v.stock && o.segment === v.segment && (v.category ? o.category === v.category : true))
   .slice(0, 3);
 const backHref = v.segment === 'cars-suvs' ? '/cars-suvs/' : v.category === 'cargo-vans' ? '/cargo-vans/' : v.category === 'utility-trucks' ? '/utility-trucks/' : '/inventory/';
+const sub = [v.bodyLabel, v.color, `Stock #${v.stock}`].filter(Boolean).join(' · ');
+const quick = ([
+  ['Engine', [v.engine, v.cylinders && `${v.cylinders}-cyl`].filter(Boolean).join(' · ')],
+  ['Transmission', v.transmission],
+  ['Drive', v.drive],
+  ['Fuel', v.fuel],
+  ['Body', v.bodyLabel],
+  ['GVW', v.gvw ? `${num(v.gvw)} lb` : ''],
+] as [string, string][]).filter(([, val]) => val);
 const smsBody = `Hi, I'm interested in the ${v.name} (Stock #${v.stock}).`;
 const specs: [string, string | null][] = [
   ['Stock #', v.stock],
@@ -44,7 +53,7 @@ const specs: [string, string | null][] = [
   ['Condition', v.condition || null],
 ];
 ---
-<Base title={vdpTitle(v)} description={desc.meta} path={v.path} jsonld={vehicleGraph(v)} noindex={sold}>
+<Base title={vdpTitle(v)} description={desc.meta} path={v.path} jsonld={vehicleGraph(v)} noindex={sold} compact>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/inventory/">Inventory</a> › {v.name}</nav>
     {sold && (
@@ -53,51 +62,45 @@ const specs: [string, string | null][] = [
         <p style="margin:6px 0 0"><a href={backHref}>Browse active inventory →</a> or text <a href={smsHref(`Hi, I saw the ${v.name} sold. What do you have like it?`)}>{SITE.phone}</a>.</p>
       </div>
     )}
-    <section class="vhead">
-      <div class="vhead-l">
-        <h1>{v.name}</h1>
-        <div class="vsub">{[v.bodyLabel, v.color].filter(Boolean).join(' | ')}{(v.bodyLabel || v.color) ? ' | ' : ''}Stock #{v.stock}</div>
-        <div class="vbadges">
-          {v.cleanTitle && <span class="chip good">Clean title</span>}
-          <CarfaxBadges badges={v.carfaxBadges} />
-        </div>
-      </div>
-      {!sold && (
-        <div class="vhead-r">
-          {v.price != null ? <span class="price lg">{priceLabel(v)}</span> : <strong>Text for price</strong>}
-          {v.mileage != null && <div class="vmiles">{num(v.mileage)} miles</div>}
-          {v.price != null && <div class="fee">{feeNote}</div>}
-        </div>
-      )}
-      {sold && v.mileage != null && <div class="vhead-r"><div class="vmiles">{num(v.mileage)} miles</div></div>}
-    </section>
     <div class="vdp">
-      <div class="vmain">
+      <aside class="vside">
+        <div class="vsum">
+          <h1>{v.name}</h1>
+          <p class="vsub">{sub}</p>
+          {!sold && (v.price != null ? <p class="vprice"><span class="price lg">{priceLabel(v)}</span></p> : <p class="vprice"><strong>Text for price</strong></p>)}
+          {v.mileage != null && <p class="vmiles">{num(v.mileage)} miles</p>}
+          {!sold && v.price != null && <p class="fee">{feeNote}</p>}
+        </div>
+        <div class="vact">
+          <CarfaxBox vin={v.vin} badges={v.carfaxBadges} />
+          {!sold && (
+            <div class="vbtns">
+              <a class="btn" href={telHref}>Call {SITE.phone}</a>
+              <a class="btn alt" href={smsHref(smsBody)}>Text about this unit</a>
+            </div>
+          )}
+          {!sold && canShowFinancing(v) && <p class="vfin">Financing is available on this unit. <a href="/financing/">How it works</a></p>}
+        </div>
+      </aside>
+      <div class="vgal">
         {v.photos.length ? <Gallery v={v} /> : <PhotoOrFallback v={v} eager />}
-        <div class="panel desc" style="margin-top:18px">
+      </div>
+      <div class="vmore">
+        {quick.length > 0 && (
+          <ul class="quick">{quick.map(([k, val]) => <li><small>{k}</small>{val}</li>)}</ul>
+        )}
+        <div class="panel desc">
           <h2>About this {v.make} {v.model}</h2>
           {desc.blocks.map((b) =>
             b.t === 'h' ? <h3>{b.text}</h3> : b.t === 'ul' ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul> : <p>{b.text}</p>)}
         </div>
-      </div>
-      <aside class="vside">
-        {!sold && (
-          <div class="panel vact">
-            <h2>Interested in this one?</h2>
-            <p class="fin">{canShowFinancing(v) ? <>Financing is available on this unit. <a href="/financing/">How it works</a>.</> : 'Call or text and we’ll set up a walkaround.'}</p>
-            <div class="cta-row">
-              <a class="btn" href={telHref}>Call {SITE.phone}</a>
-              <a class="btn alt" href={smsHref(smsBody)} style="color:inherit">Text about this unit</a>
-            </div>
-          </div>
-        )}
-        <div class="panel vspecs">
+        <div class="panel">
           <h2 class="vs-h">Vehicle details</h2>
           <dl class="specs">
             {specs.filter(([, val]) => val).map(([k, val]) => (<><dt>{k}</dt><dd>{val}</dd></>))}
           </dl>
         </div>
-      </aside>
+      </div>
     </div>
     {similar.length > 0 && (
       <section class="block">

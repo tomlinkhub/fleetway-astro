@@ -1,0 +1,25 @@
+---
+// Official Carfax badge art + free-report link (same partner link the previous site used).
+interface Props { vin: string; badges: string[] }
+const { vin, badges } = Astro.props;
+const ART: Record<string, { src: string; w: number; h: number }> = {
+  '1-Owner': { src: '/carfax/carfax-1owner.png', w: 242, h: 240 },
+  'Great Value': { src: '/carfax/carfax-greatvalue.png', w: 421, h: 240 },
+  'Well Maintained': { src: '/carfax/carfax-wellmaintained.png', w: 211, h: 240 },
+};
+const report = vin.length === 17 ? `https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=${encodeURIComponent(vin)}` : null;
+---
+{(badges.length > 0 || report) && (
+  <div class="cfx">
+    {badges.length > 0 ? (
+      <ul aria-label="Carfax highlights">
+        {badges.map((b) => (
+          <li>{ART[b] ? <img src={ART[b].src} width={ART[b].w} height={ART[b].h} alt={`CARFAX ${b}`} /> : <span class="chip good">{b}</span>}</li>
+        ))}
+      </ul>
+    ) : (
+      <img class="cfx-logo" src="/carfax/carfax-logo.png" width="379" height="71" alt="CARFAX" />
+    )}
+    {report && <a href={report} target="_blank" rel="noopener nofollow">View free CARFAX report</a>}
+  </div>
+)}

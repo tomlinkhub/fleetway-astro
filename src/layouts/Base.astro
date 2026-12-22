@@ -10,9 +10,11 @@ interface Props {
   description: string;
   path: string;
   noindex?: boolean;
+  /** Vehicle pages: short header on phones so the photos start higher. */
+  compact?: boolean;
   jsonld?: object;
 }
-const { title, description, path, noindex = false, jsonld } = Astro.props;
+const { title, description, path, noindex = false, compact = false, jsonld } = Astro.props;
 const robots = IS_STAGING ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow';
 const canonical = abs(path);
 const nav = [
@@ -51,7 +53,7 @@ const here = Astro.url.pathname;
     </script>
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   </head>
-  <body>
+  <body class={compact ? 'compact' : undefined}>
     <a class="skip sr" href="#main">Skip to content</a>
     <div class="topstrip">
       <div class="wrap">
@@ -62,6 +64,7 @@ const here = Astro.url.pathname;
     <header class="site-header">
       <div class="wrap">
         <a class="logo" href="/" aria-label="Fleet Way / Autos By Tom — home">Fleet<em>Way</em><small>&amp; Autos<em>ByTom</em></small></a>
+        {compact && <div class="hquick"><a href="/inventory/">Inventory</a><a class="hphone" href={telHref}>{SITE.phone}</a></div>}
         <nav class="nav" aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
         </nav>

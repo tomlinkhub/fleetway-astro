@@ -163,20 +163,41 @@ section.block h2{margin-bottom:.7em}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .chips .chip.good{white-space:nowrap}
 .vdp aside{align-self:start}
-/* title block (old-site style): title/sub/badges left, big price + miles right; then photos + action card */
-.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:6px 0 18px;margin-bottom:22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.vhead-l{min-width:0;flex:1 1 420px}
-.vhead h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin:0}
-.vsub{color:var(--muted);margin:6px 0 10px;font-size:1rem}
-.vbadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.vbadges .chips{margin:0}
-.vhead-r{text-align:right;flex-shrink:0}
-.vhead-r .price.lg{font-size:clamp(2.6rem,5.5vw,3.6rem);line-height:1;padding:6px 18px}
-.vmiles{font-weight:600;font-size:1.05rem;margin-top:8px}
-.vhead-r .fee{margin-top:2px}
-.vact{border-top:5px solid var(--accent-yellow)}
-.vact h2{font-size:1.6rem;margin-bottom:8px}
-.vact .fin{margin:0 0 6px;color:var(--muted)}
+/* VDP: phone = title/price/miles, photo, carfax, call/text, specs, text. desktop = photos left, one summary card right */
+.vsum h1{font-size:clamp(1.75rem,3.2vw,2.3rem);margin:0 0 4px}
+.vsub{color:var(--muted);margin:0 0 12px}
+.vprice{margin:0}
+.vside .price.lg{background:none;color:var(--ink);padding:0;font-size:clamp(2.6rem,4.5vw,3.5rem);line-height:1}
+.vmiles{font-weight:700;font-size:1.1rem;margin:4px 0 0}
+.vsum .fee{margin:2px 0 0}
+.cfx{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px}
+.cfx ul{display:flex;gap:10px;list-style:none;margin:0;padding:0;align-items:center}
+.cfx img{height:64px;width:auto;background:#fff;border-radius:6px;padding:2px}
+.cfx .cfx-logo{height:26px;padding:4px 6px}
+.cfx a{font-weight:700;text-decoration:underline}
+.vbtns{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.vbtns .btn{text-align:center;padding-left:10px;padding-right:10px}
+.vfin{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.vmore{display:flex;flex-direction:column;gap:18px}
+.quick{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:700;font-size:.95rem}
+.quick small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase}
 .vs-h{font-size:1.3rem;margin-bottom:10px}
-@media(max-width:899px){.vhead{flex-direction:column;align-items:flex-start;gap:12px}.vhead-l{flex:0 0 auto}.vhead-r{text-align:left}.vdp{display:flex;flex-direction:column;gap:18px}.vside{display:contents}.vmain{order:1}.vact{order:2}.vspecs{order:3}}
-@media(min-width:900px){.vdp aside{position:sticky;top:12px}.vspecs{margin-top:18px}.vact+.vspecs{margin-top:18px}}
+@media(max-width:899px){
+  .vdp{display:flex;flex-direction:column;gap:14px}.vside{display:contents}.vsum{order:1}.vgal{order:2;margin:0 -16px}.vact{order:3}.vmore{order:4}
+  .vgal .gallery,.vgal>.ph{border-radius:0}.vgal .thumbs{padding:0 16px 4px}
+  .vsub{display:none}
+  .vsum{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
+  .vsum h1{grid-column:1/-1}.vprice{grid-column:1}.vmiles{grid-column:2;margin:0}.vsum .fee{grid-column:1/-1}
+  .crumbs{display:none}.vdp{padding-top:12px}
+}
+@media(min-width:900px){
+  .vdp{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px 24px}
+  .vgal{grid-column:1;grid-row:1}.vmore{grid-column:1;grid-row:2}
+  .vdp aside{grid-column:2;grid-row:1/span 2;position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent-yellow);border-radius:var(--radius);padding:20px}
+  .vside .cfx{margin-top:16px}
+  .vbtns{grid-template-columns:1fr}
+}
+
+.hquick{display:none}
+@media(max-width:899px){.compact .topstrip,.compact .site-header .nav{display:none}.hquick{display:flex;gap:16px;align-items:center;font-weight:700}.hquick a{color:#fff;text-decoration:none}.hquick .hphone{color:var(--accent-yellow)}}
