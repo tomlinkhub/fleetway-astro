@@ -1,0 +1,25 @@
+:root {
+  --accent-yellow: #f2a900;
+  --accent-yellow-hover: #c88a00;
+  --steel: #232a35;
+  --ink: #14181f;
+  --paper: #f4f2ed;
+  --card: #ffffff;
+  --line: #d9d5cb;
+  --muted: #5b6370;
+  --on-yellow: #14181f;
+  --font-head: var(--font-barlow-condensed, 'Arial Narrow'), 'Arial Narrow', Impact, sans-serif;
+  --font-body: var(--font-barlow, system-ui), system-ui, Arial, sans-serif;
+  --radius: 10px;
+  --maxw: 1180px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12151a;
+    --card: #1b2028;
+    --line: #2c343f;
+    --ink: #f1efe9;
+    --muted: #9aa3b0;
+  }
+}

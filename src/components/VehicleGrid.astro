@@ -1,0 +1,8 @@
+---
+import type { Vehicle } from '../data/types';
+import VehicleCard from './VehicleCard.astro';
+const { vehicles, empty = 'Nothing in this category right now. Text us — new units arrive weekly.' } = Astro.props as { vehicles: Vehicle[]; empty?: string };
+---
+{vehicles.length
+  ? <div class="grid" data-grid>{vehicles.map((v) => <VehicleCard v={v} />)}</div>
+  : <p class="empty">{empty}</p>}

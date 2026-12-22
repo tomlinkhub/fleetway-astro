@@ -1,0 +1,117 @@
+---
+import VisitUs from '../components/VisitUs.astro';
+import { Font } from 'astro:assets';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { IS_STAGING, SITE, SHOW_FINANCING, smsHref, telHref } from '../config/site';
+import { abs } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  /** Financing line in the yellow strip. Vehicle pages turn it off for units that can't be financed. */
+  promo?: boolean;
+  jsonld?: object;
+}
+const { title, description, path, noindex = false, promo = SHOW_FINANCING, jsonld } = Astro.props;
+const robots = IS_STAGING ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow';
+const canonical = abs(path);
+const nav = [
+  { href: '/cargo-vans/', label: 'Cargo Vans' },
+  { href: '/utility-trucks/', label: 'Utility Trucks' },
+  { href: '/under-15k/', label: 'Under $15K' },
+  { href: '/inventory/', label: 'All Inventory' },
+  { href: '/sell/', label: 'Sell Your Truck' },
+  { href: '/about/', label: 'About' },
+];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${SITE.name} / ${SITE.altName}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#232a35" />
+    <Font cssVariable="--font-barlow-condensed" preload={[{ subset: 'latin', weight: 700, style: 'normal' }]} />
+    <Font cssVariable="--font-barlow" />
+    <script is:inline>
+      // Preview deploys on *.workers.dev must never be indexed (belt-and-suspenders with public/_headers).
+      if (/\.workers\.dev$/.test(location.hostname)) {
+        var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow'; document.head.appendChild(m);
+      }
+    </script>
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body>
+    <a class="skip sr" href="#main">Skip to content</a>
+    <div class={promo ? 'topstrip has-promo' : 'topstrip'}>
+      <div class="wrap">
+        <span>10998 Seminole Blvd, Largo, FL</span>
+        {promo && <a class="promo" href="/financing/">Business Financing Available · Apply Now</a>}
+        <span>Call or text <a href={telHref}>{SITE.phone}</a></span>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Fleet Way / Autos By Tom — home">Fleet<em>Way</em><small>&amp; Autos<em>ByTom</em></small></a>
+        <a class="hphone" href={telHref}>{SITE.phone}</a>
+        <details class="menu">
+          <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+          <nav aria-label="Menu">
+            {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+        </details>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <VisitUs />
+    <footer class="site-footer">
+      <div class="wrap fgrid">
+        <div>
+          <h4>Fleet Way / Autos By Tom</h4>
+          <p>{SITE.tagline}</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="/cargo-vans/">Cargo Vans</a></li>
+            <li><a href="/utility-trucks/">Utility Trucks</a></li>
+            <li><a href="/under-15k/">Under $15K</a></li>
+            <li><a href="/inventory/">All Inventory</a></li>
+            <li><a href="/cars-suvs/">Cars &amp; SUVs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Talk to us</h4>
+          <ul>
+            <li>Call / text: <a href={telHref}>{SITE.phone}</a></li>
+            <li>10998 Seminole Blvd, Largo, FL</li>
+            <li><a href="/sell/">Sell Your Truck</a></li>
+            {SHOW_FINANCING && <li><a href="/financing/">Financing</a></li>}
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap"><p style="margin-top:20px;font-size:.85rem">© {new Date().getFullYear()} Fleet Way / Autos By Tom. Prices exclude the +$489 doc fee, tax, tag and title.</p></div>
+    </footer>
+    <div class="stickybar">
+      <a class="p" href={telHref}>Call {SITE.phone}</a>
+      <a href={smsHref('Hi, I have a question about a truck on your lot.')}>Text us</a>
+    </div>
+  </body>
+</html>

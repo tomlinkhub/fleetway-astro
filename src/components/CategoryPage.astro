@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import VehicleGrid from './VehicleGrid.astro';
+import type { Vehicle } from '../data/types';
+import { SITE, smsHref, telHref } from '../config/site';
+import { feeNote } from '../lib/pricing';
+import { siteGraph } from '../lib/jsonld';
+interface Props { title: string; h1: string; intro: string; description: string; path: string; vehicles: Vehicle[]; feeBanner?: boolean }
+const { title, h1, intro, description, path, vehicles, feeBanner = false } = Astro.props;
+---
+<Base title={title} description={description} path={path} jsonld={siteGraph()}>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>{h1}</h1>
+      <p>{intro}</p>
+      {feeBanner && <p class="notice" role="note">Posted prices are before the doc fee: <strong>{feeNote}</strong>. What you see is what you pay, plus those items.</p>}
+      <div class="cta-row">
+        <a class="btn" href={telHref}>Call {SITE.phone}</a>
+        <a class="btn alt" href={smsHref('Hi, what do you have in stock?')}>Text us</a>
+      </div>
+    </div>
+    <p class="stock">{vehicles.length} unit{vehicles.length === 1 ? '' : 's'} in stock</p>
+    <VehicleGrid vehicles={vehicles} />
+  </div>
+</Base>

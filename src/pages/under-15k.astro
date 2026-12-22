@@ -1,0 +1,8 @@
+---
+import CategoryPage from '../components/CategoryPage.astro';
+import { commercialUnits } from '../data/inventory';
+import { isUnder15k } from '../lib/segments';
+// Commercial inventory only — Cars & SUVs are never included here.
+const vehicles = (await commercialUnits()).filter((v) => isUnder15k(v.price));
+---
+<CategoryPage title="Work Trucks & Vans Under $15,000 in Largo, FL | Fleet Way" h1="Work trucks & vans under $15K" intro="Commercial trucks and vans priced at $15,000 or less. Posted price, no games." description="Used work trucks and cargo vans under $15,000 in Largo, FL. Prices posted upfront (+$489 doc fee, plus tax/tag/title). Call or text 727-519-5955." path="/under-15k/" vehicles={vehicles} feeBanner={true} />

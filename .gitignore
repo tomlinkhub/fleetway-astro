@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.wrangler/
+.dev.vars
+*.log
+public/vehicle-photos/
+.photo-cache/

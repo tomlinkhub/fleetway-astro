@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import VehicleGrid from '../../components/VehicleGrid.astro';
+import { activeUnits } from '../../data/inventory';
+import { SITE, telHref, smsHref } from '../../config/site';
+import { siteGraph } from '../../lib/jsonld';
+const units = await activeUnits();
+---
+<Base title={`Used Work Truck & Van Inventory — ${units.length} Units | Largo, FL`}
+  description={`Browse ${units.length} used work trucks, cargo vans, bucket trucks, cars and SUVs in Largo, FL with prices posted upfront. Call or text ${SITE.phone}.`}
+  path="/inventory/" jsonld={siteGraph()}>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>All inventory</h1>
+      <p>{units.length} units in stock in Largo, FL. Prices posted upfront (+$489 doc fee, plus tax/tag/title).</p>
+      <div class="cta-row"><a class="btn" href={telHref}>Call {SITE.phone}</a><a class="btn alt" href={smsHref('Hi, what do you have in stock?')}>Text us</a></div>
+    </div>
+    <form class="toolbar" role="search" onsubmit="return false" aria-label="Filter inventory">
+      <input type="search" id="q" placeholder="Search make, model, stock #" aria-label="Search inventory" />
+      <select id="seg" aria-label="Type">
+        <option value="">All types</option>
+        <option value="cargo-vans">Cargo vans</option>
+        <option value="utility-trucks">Utility &amp; bucket trucks</option>
+        <option value="cars-suvs">Cars &amp; SUVs</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="new">Newest first</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="miles-asc">Mileage: low to high</option>
+      </select>
+    </form>
+    <p class="stock" id="count" aria-live="polite">{units.length} units</p>
+    <VehicleGrid vehicles={units} />
+    <p class="empty" id="none" hidden>No matches. Clear the filters or text us what you need.</p>
+  </div>
+  <script is:inline>
+    (function () {
+      var grid = document.querySelector('[data-grid]');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.children);
+      var q = document.getElementById('q'), seg = document.getElementById('seg'), sort = document.getElementById('sort');
+      var count = document.getElementById('count'), none = document.getElementById('none');
+      function n(el, k) { var v = parseFloat(el.getAttribute('data-' + k)); return isNaN(v) ? Infinity : v; }
+      function apply() {
+        var term = q.value.trim().toLowerCase(), s = seg.value, shown = 0;
+        cards.forEach(function (c) {
+          var ok = (!term || c.getAttribute('data-text').indexOf(term) > -1) &&
+            (!s || (s === 'cars-suvs' ? c.getAttribute('data-seg') === 'cars-suvs' : c.getAttribute('data-cat') === s));
+          c.hidden = !ok; if (ok) shown++;
+        });
+        var by = sort.value;
+        cards.sort(function (a, b) {
+          if (by === 'price-asc') return n(a, 'price') - n(b, 'price');
+          if (by === 'price-desc') return (isFinite(n(b, 'price')) ? n(b, 'price') : -1) - (isFinite(n(a, 'price')) ? n(a, 'price') : -1);
+          if (by === 'miles-asc') return n(a, 'miles') - n(b, 'miles');
+          return n(b, 'stock') - n(a, 'stock');
+        }).forEach(function (c) { grid.appendChild(c); });
+        count.textContent = shown + ' unit' + (shown === 1 ? '' : 's');
+        none.hidden = shown !== 0;
+      }
+      var qs = new URLSearchParams(location.search);
+      if (qs.get('q')) q.value = qs.get('q');
+      if (qs.get('type') && seg.querySelector('option[value="' + qs.get('type') + '"]')) seg.value = qs.get('type');
+      [q, seg, sort].forEach(function (el) { el.addEventListener('input', apply); });
+      apply();
+    })();
+  </script>
+</Base>

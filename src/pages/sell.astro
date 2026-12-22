@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, telHref, smsHref } from '../config/site';
+import { siteGraph } from '../lib/jsonld';
+---
+<Base title="Sell Us Your Work Truck or Van | Largo, FL | Fleet Way" description="Sell your work truck, cargo van or utility vehicle in Largo, FL. Text photos, mileage and VIN to 727-519-5955 for a straight answer." path="/sell/" jsonld={siteGraph()}>
+  <div class="wrap">
+    <div class="pagehead"><h1>Sell us your truck</h1><p>Got a work truck, cargo van or utility vehicle to sell? Text it to us.</p></div>
+    <div class="panel" style="max-width:780px">
+      <ol>
+        <li>Text <strong>{SITE.phone}</strong> a few photos, the mileage, and the VIN.</li>
+        <li>Tell us what it is and anything that needs work.</li>
+        <li>We’ll come back with a straight answer and set a time to see it in Largo.</li>
+      </ol>
+      <div class="cta-row">
+        <a class="btn" href={smsHref("Hi, I'd like to sell my truck. VIN and mileage: ")}>Text us your truck</a>
+        <a class="btn alt" href={telHref} style="color:inherit">Call {SITE.phone}</a>
+      </div>
+    </div>
+  </div>
+</Base>

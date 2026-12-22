@@ -1,0 +1,128 @@
+---
+import { num } from '../lib/text';
+import Base from '../layouts/Base.astro';
+import VehicleGrid from '../components/VehicleGrid.astro';
+import { commercialUnits } from '../data/inventory';
+import { priceLabel } from '../lib/pricing';
+import { CATEGORIES, SITE, smsHref, telHref } from '../config/site';
+import { isUnder15k } from '../lib/segments';
+import { siteGraph } from '../lib/jsonld';
+
+const commercial = await commercialUnits();
+const counts: Record<string, number> = {
+  'cargo-vans': commercial.filter((v) => v.category === 'cargo-vans').length,
+  'utility-trucks': commercial.filter((v) => v.category === 'utility-trucks').length,
+  'under-15k': commercial.filter((v) => isUnder15k(v.price)).length,
+};
+const featured = commercial.slice(0, 8);
+const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
+const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mileage)} miles` : '');
+---
+<Base
+  title="Used Work Trucks & Cargo Vans in Largo, FL | Fleet Way / Autos By Tom"
+  description="Used work trucks, cargo vans, bucket and utility trucks in Largo, FL. Prices posted upfront. Serving Pinellas County and Tampa Bay contractors and small fleets. Call or text 727-519-5955."
+  path="/"
+  jsonld={siteGraph()}
+>
+  <section class={`hero${slides.length ? ' has-photos' : ''}`} data-hero>
+    {slides.length > 0 && (
+      <div class="hero-bg" aria-hidden="true">
+        {slides.map((v, i) => (
+          <img class={i === 0 ? 'on' : ''} src={v.photos[0].large} alt="" width="1200" height="900"
+            loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} decoding="async"
+            data-name={v.name} data-href={v.path} data-price={priceLabel(v)} data-miles={miles(v)} />
+        ))}
+      </div>
+    )}
+    <div class="wrap hero-inner">
+      <p class="kicker">Fleet Way · Autos By Tom · Largo, FL</p>
+      <h1>Work trucks that <em>earn their keep.</em></h1>
+      <p class="lede">{SITE.tagline} No fluff, no games.</p>
+      <form class="hero-search" action="/inventory/" method="get" role="search" aria-label="Search inventory">
+        <select name="type" aria-label="Type">
+          <option value="">All types</option>
+          <option value="cargo-vans">Cargo vans</option>
+          <option value="utility-trucks">Utility &amp; bucket trucks</option>
+          <option value="cars-suvs">Cars &amp; SUVs</option>
+        </select>
+        <input type="search" name="q" placeholder="Make, model or stock #" aria-label="Search make, model or stock number" />
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="cta-row">
+        <a class="btn" href={telHref}>Call {SITE.phone}</a>
+        <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}>Text us to set up a walkaround</a>
+      </div>
+    </div>
+    {slides.length > 0 && (
+      <div class="hero-foot wrap">
+        <a class="hero-cap" href={slides[0].path} data-cap>
+          <span class="cap-tag d-only">Just in</span><span class="cap-tag m-only" data-cap-price>{priceLabel(slides[0])}</span>
+          <span data-cap-name>{slides[0].name}</span>
+          <span class="d-only">{' · '}<strong data-cap-price>{priceLabel(slides[0])}</strong></span>
+          <span class="m-only">{miles(slides[0]) && ' · '}<strong data-cap-miles>{miles(slides[0])}</strong></span> →
+        </a>
+        {slides.length > 1 && (
+          <div class="hero-dots" role="group" aria-label="Choose featured unit">
+            {slides.map((_, i) => <button type="button" class={i === 0 ? 'on' : ''} data-dot={i} aria-label={`Show featured unit ${i + 1}`}></button>)}
+          </div>
+        )}
+      </div>
+    )}
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Shop by type</h2>
+      <div class="tiles">
+        {CATEGORIES.map((c) => (
+          <a class="tile" href={c.path}><strong>{c.label}</strong><span>{counts[c.key]} in stock — {c.blurb}</span></a>
+        ))}
+        <a class="tile" href="/inventory/"><strong>All inventory</strong><span>Every unit in stock.</span></a>
+        <a class="tile" href="/cars-suvs/"><strong>Cars &amp; SUVs</strong><span>Also part of the Autos By Tom inventory.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap">
+      <h2>Fresh on the lot</h2>
+      <VehicleGrid vehicles={featured} />
+      <div class="cta-row"><a class="btn" href="/inventory/">See all inventory</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it <em>works</em></h2>
+      <ol class="steps">
+        <li><strong>Pick a unit.</strong> Every price is posted. No guessing, no “call for price.”</li>
+        <li><strong>Text or call.</strong> Ask anything, or set a time to see it on the lot.</li>
+        <li><strong>Walk it, drive it.</strong> Check the Carfax and the truck yourself. Straight answers.</li>
+        <li><strong>Drive it home.</strong> Doc fee, tax, tag and title are the only add-ons.</li>
+      </ol>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var h = document.querySelector('[data-hero]'); if (!h) return;
+      var imgs = h.querySelectorAll('.hero-bg img'); if (imgs.length < 2) return;
+      var dots = h.querySelectorAll('[data-dot]'), cap = h.querySelector('[data-cap]');
+      var nm = h.querySelector('[data-cap-name]'), prs = h.querySelectorAll('[data-cap-price]'), mi = h.querySelector('[data-cap-miles]');
+      var i = 0, timer = null;
+      function show(k) {
+        i = (k + imgs.length) % imgs.length;
+        imgs.forEach(function (im, j) { im.classList.toggle('on', j === i); });
+        dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+        var im = imgs[i]; cap.href = im.getAttribute('data-href'); nm.textContent = im.getAttribute('data-name'); prs.forEach(function (el) { el.textContent = im.getAttribute('data-price'); });
+        var m = im.getAttribute('data-miles'); mi.textContent = m; mi.previousSibling && mi.previousSibling.nodeType === 3 && (mi.previousSibling.textContent = m ? ' · ' : '');
+      }
+      function start() { if (!timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 5000); }
+      function stop() { clearInterval(timer); timer = null; }
+      dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-dot')); stop(); }); });
+      h.addEventListener('mouseenter', stop); h.addEventListener('mouseleave', start);
+      h.addEventListener('focusin', stop); h.addEventListener('focusout', start);
+      start();
+    })();
+  </script>
+</Base>
