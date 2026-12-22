@@ -229,7 +229,7 @@ section.block h2{margin-bottom:.7em}
 @media(max-width:899px){
   .hero.has-photos .hero-inner{display:contents}
   .hero.has-photos .hero-inner>*{order:3;margin-left:16px;margin-right:16px;max-width:none}
-  .hero.has-photos .kicker{order:0;margin-top:20px}
-  .hero.has-photos .hero-inner>h1{order:0;margin-bottom:14px}
+  .hero.has-photos .kicker{margin-top:8px}
+  .hero.has-photos .hero-inner>h1{order:0;margin-top:20px;margin-bottom:14px}
   .hero.has-photos .cta-row{margin-bottom:32px}
 }
