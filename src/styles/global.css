@@ -163,6 +163,20 @@ section.block h2{margin-bottom:.7em}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .chips .chip.good{white-space:nowrap}
 .vdp aside{align-self:start}
-/* mobile: title / miles / price panel first, then photos, then specs; desktop: two columns, sum+specs read as one panel */
-@media(max-width:899px){.vdp{display:flex;flex-direction:column;gap:18px}.vside{display:contents}.vsum{order:1}.vmain{order:2}.vspecs{order:3}.vfin{order:4}.vsum h1{font-size:1.7rem!important}.vsum .cta-row{margin-bottom:0}}
-@media(min-width:900px){.vdp aside{position:sticky;top:12px}.vsum{display:flow-root;border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;padding-bottom:0}.vspecs{border-top:0;border-radius:0 0 var(--radius) var(--radius);padding-top:0}.vfin{margin-top:18px}}
+/* title block (old-site style): title/sub/badges left, big price + miles right; then photos + action card */
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:6px 0 18px;margin-bottom:22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.vhead-l{min-width:0;flex:1 1 420px}
+.vhead h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin:0}
+.vsub{color:var(--muted);margin:6px 0 10px;font-size:1rem}
+.vbadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.vbadges .chips{margin:0}
+.vhead-r{text-align:right;flex-shrink:0}
+.vhead-r .price.lg{font-size:clamp(2.6rem,5.5vw,3.6rem);line-height:1;padding:6px 18px}
+.vmiles{font-weight:600;font-size:1.05rem;margin-top:8px}
+.vhead-r .fee{margin-top:2px}
+.vact{border-top:5px solid var(--accent-yellow)}
+.vact h2{font-size:1.6rem;margin-bottom:8px}
+.vact .fin{margin:0 0 6px;color:var(--muted)}
+.vs-h{font-size:1.3rem;margin-bottom:10px}
+@media(max-width:899px){.vhead{flex-direction:column;align-items:flex-start;gap:12px}.vhead-l{flex:0 0 auto}.vhead-r{text-align:left}.vdp{display:flex;flex-direction:column;gap:18px}.vside{display:contents}.vmain{order:1}.vact{order:2}.vspecs{order:3}}
+@media(min-width:900px){.vdp aside{position:sticky;top:12px}.vspecs{margin-top:18px}.vact+.vspecs{margin-top:18px}}

@@ -53,6 +53,24 @@ const specs: [string, string | null][] = [
         <p style="margin:6px 0 0"><a href={backHref}>Browse active inventory →</a> or text <a href={smsHref(`Hi, I saw the ${v.name} sold. What do you have like it?`)}>{SITE.phone}</a>.</p>
       </div>
     )}
+    <section class="vhead">
+      <div class="vhead-l">
+        <h1>{v.name}</h1>
+        <div class="vsub">{[v.bodyLabel, v.color].filter(Boolean).join(' | ')}{(v.bodyLabel || v.color) ? ' | ' : ''}Stock #{v.stock}</div>
+        <div class="vbadges">
+          {v.cleanTitle && <span class="chip good">Clean title</span>}
+          <CarfaxBadges badges={v.carfaxBadges} />
+        </div>
+      </div>
+      {!sold && (
+        <div class="vhead-r">
+          {v.price != null ? <span class="price lg">{priceLabel(v)}</span> : <strong>Text for price</strong>}
+          {v.mileage != null && <div class="vmiles">{num(v.mileage)} miles</div>}
+          {v.price != null && <div class="fee">{feeNote}</div>}
+        </div>
+      )}
+      {sold && v.mileage != null && <div class="vhead-r"><div class="vmiles">{num(v.mileage)} miles</div></div>}
+    </section>
     <div class="vdp">
       <div class="vmain">
         {v.photos.length ? <Gallery v={v} /> : <PhotoOrFallback v={v} eager />}
@@ -63,33 +81,22 @@ const specs: [string, string | null][] = [
         </div>
       </div>
       <aside class="vside">
-        <div class="panel vsum">
-          <h1 style="font-size:2rem">{v.name}</h1>
-          <div class="chips" style="margin-bottom:12px">{v.mileage != null && <span class="chip">{num(v.mileage)} mi</span>}<span class="chip">Stock #{v.stock}</span></div>
-          <CarfaxBadges badges={v.carfaxBadges} />
-          {!sold && v.price != null && (
-            <p style="margin-bottom:4px"><span class="price lg">{priceLabel(v)}</span></p>
-          )}
-          {!sold && v.price != null && <p class="fee">{feeNote}</p>}
-          {!sold && v.price == null && <p><strong>Text for price</strong></p>}
-          {!sold && (
+        {!sold && (
+          <div class="panel vact">
+            <h2>Interested in this one?</h2>
+            <p class="fin">{canShowFinancing(v) ? <>Financing is available on this unit. <a href="/financing/">How it works</a>.</> : 'Call or text and we’ll set up a walkaround.'}</p>
             <div class="cta-row">
               <a class="btn" href={telHref}>Call {SITE.phone}</a>
               <a class="btn alt" href={smsHref(smsBody)} style="color:inherit">Text about this unit</a>
             </div>
-          )}
-        </div>
+          </div>
+        )}
         <div class="panel vspecs">
+          <h2 class="vs-h">Vehicle details</h2>
           <dl class="specs">
             {specs.filter(([, val]) => val).map(([k, val]) => (<><dt>{k}</dt><dd>{val}</dd></>))}
           </dl>
         </div>
-        {!sold && canShowFinancing(v) && (
-          <div class="panel vfin">
-            <h3>Financing</h3>
-            <p>Financing is available on this unit. <a href="/financing/">How it works</a> or text <a href={smsHref(`Hi, can I get financing on the ${v.name} (Stock #${v.stock})?`)}>{SITE.phone}</a> to get started.</p>
-          </div>
-        )}
       </aside>
     </div>
     {similar.length > 0 && (
