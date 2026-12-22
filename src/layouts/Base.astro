@@ -67,7 +67,13 @@ const here = Astro.url.pathname;
     <header class="site-header">
       <div class="wrap">
         <a class="logo" href="/" aria-label="Fleet Way / Autos By Tom — home">Fleet<em>Way</em><small>&amp; Autos<em>ByTom</em></small></a>
-        {compact && <div class="hquick"><a href="/inventory/">Inventory</a><a class="hphone" href={telHref}>{SITE.phone}</a></div>}
+        <a class="hphone" href={telHref}>{SITE.phone}</a>
+        <details class="menu">
+          <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+          <nav aria-label="Menu">
+            {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+        </details>
         <nav class="nav" aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
         </nav>
