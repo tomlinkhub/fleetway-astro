@@ -1,4 +1,5 @@
 ---
+import { num } from '../lib/text';
 import Base from '../layouts/Base.astro';
 import VehicleGrid from '../components/VehicleGrid.astro';
 import { commercialUnits } from '../data/inventory';
@@ -15,6 +16,7 @@ const counts: Record<string, number> = {
 };
 const featured = commercial.slice(0, 8);
 const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
+const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mileage)} miles` : '');
 ---
 <Base
   title="Used Work Trucks & Cargo Vans in Largo, FL | Fleet Way / Autos By Tom"
@@ -28,7 +30,7 @@ const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
         {slides.map((v, i) => (
           <img class={i === 0 ? 'on' : ''} src={v.photos[0].large} alt="" width="1200" height="900"
             loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} decoding="async"
-            data-name={v.name} data-href={v.path} data-price={priceLabel(v)} />
+            data-name={v.name} data-href={v.path} data-price={priceLabel(v)} data-miles={miles(v)} />
         ))}
       </div>
     )}
@@ -53,7 +55,12 @@ const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
     </div>
     {slides.length > 0 && (
       <div class="hero-foot wrap">
-        <a class="hero-cap" href={slides[0].path} data-cap><span class="cap-tag">Just in</span> <span data-cap-name>{slides[0].name}</span> · <strong data-cap-price>{priceLabel(slides[0])}</strong> →</a>
+        <a class="hero-cap" href={slides[0].path} data-cap>
+          <span class="cap-tag d-only">Just in</span><span class="cap-tag m-only" data-cap-price>{priceLabel(slides[0])}</span>
+          <span data-cap-name>{slides[0].name}</span>
+          <span class="d-only">{' · '}<strong data-cap-price>{priceLabel(slides[0])}</strong></span>
+          <span class="m-only">{miles(slides[0]) && ' · '}<strong data-cap-miles>{miles(slides[0])}</strong></span> →
+        </a>
         {slides.length > 1 && (
           <div class="hero-dots" role="group" aria-label="Choose featured unit">
             {slides.map((_, i) => <button type="button" class={i === 0 ? 'on' : ''} data-dot={i} aria-label={`Show featured unit ${i + 1}`}></button>)}
@@ -101,13 +108,14 @@ const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
       var h = document.querySelector('[data-hero]'); if (!h) return;
       var imgs = h.querySelectorAll('.hero-bg img'); if (imgs.length < 2) return;
       var dots = h.querySelectorAll('[data-dot]'), cap = h.querySelector('[data-cap]');
-      var nm = h.querySelector('[data-cap-name]'), pr = h.querySelector('[data-cap-price]');
+      var nm = h.querySelector('[data-cap-name]'), prs = h.querySelectorAll('[data-cap-price]'), mi = h.querySelector('[data-cap-miles]');
       var i = 0, timer = null;
       function show(k) {
         i = (k + imgs.length) % imgs.length;
         imgs.forEach(function (im, j) { im.classList.toggle('on', j === i); });
         dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
-        var im = imgs[i]; cap.href = im.getAttribute('data-href'); nm.textContent = im.getAttribute('data-name'); pr.textContent = im.getAttribute('data-price');
+        var im = imgs[i]; cap.href = im.getAttribute('data-href'); nm.textContent = im.getAttribute('data-name'); prs.forEach(function (el) { el.textContent = im.getAttribute('data-price'); });
+        var m = im.getAttribute('data-miles'); mi.textContent = m; mi.previousSibling && mi.previousSibling.nodeType === 3 && (mi.previousSibling.textContent = m ? ' · ' : '');
       }
       function start() { if (!timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 5000); }
       function stop() { clearInterval(timer); timer = null; }
