@@ -39,20 +39,15 @@ const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mile
       </div>
     )}
     <div class="wrap hero-inner">
-      <p class="kicker">Fleet Way · Autos By Tom · Largo, FL</p>
       <h1>Work trucks that <em>earn their keep.</em></h1>
-      <p class="lede">{SITE.tagline} No fluff, no games.</p>
+      <p class="lede">Used work trucks and vans in Largo. Prices posted upfront.</p>
       <form class="hero-search" action="/inventory/" method="get" role="search" aria-label="Search inventory">
-        <select name="type" aria-label="Type">
-          <option value="">All types</option>
-          {CATEGORIES.filter((c) => c.key !== 'under-10k').map((c) => <option value={c.key}>{c.label}</option>)}
-        </select>
         <input type="search" name="q" placeholder="Make, model or stock #" aria-label="Search make, model or stock number" />
         <button class="btn" type="submit">Search</button>
       </form>
       <div class="cta-row">
         <a class="btn" href={telHref}>Call {SITE.phone}</a>
-        <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}><span class="m-only">Text us to set up a walkaround</span><span class="d-only">Text us</span></a>
+        <a class="btn alt" href={smsHref("Hi, I'm looking for a work truck or van.")}>Text us</a>
       </div>
     </div>
     {slides.length > 0 && (
@@ -65,6 +60,7 @@ const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mile
         {slides.length > 1 && (
           <div class="hero-dots" role="group" aria-label="Choose featured unit">
             {slides.map((_, i) => <button type="button" class={i === 0 ? 'on' : ''} data-dot={i} aria-label={`Show featured unit ${i + 1}`}></button>)}
+            <button type="button" class="pause" data-pause aria-label="Pause photo rotation"></button>
           </div>
         )}
       </div>
@@ -106,7 +102,13 @@ const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mile
       var imgs = h.querySelectorAll('.hero-bg img'); if (imgs.length < 2) return;
       var dots = h.querySelectorAll('[data-dot]'), cap = h.querySelector('[data-cap]');
       var nm = h.querySelector('[data-cap-name]'), prs = h.querySelectorAll('[data-cap-price]'), mi = h.querySelector('[data-cap-miles]');
-      var i = 0, timer = null;
+      var i = 0, timer = null, paused = false;
+      var pb = h.querySelector('[data-pause]'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still && pb) pb.hidden = true; // nothing auto-rotates, so nothing to pause
+      function setPaused(p) {
+        paused = p; if (p) stop(); else start();
+        if (pb) { pb.classList.toggle('play', p); pb.setAttribute('aria-label', p ? 'Play photo rotation' : 'Pause photo rotation'); }
+      }
       function show(k) {
         i = (k + imgs.length) % imgs.length;
         imgs.forEach(function (im, j) { im.classList.toggle('on', j === i); });
@@ -114,9 +116,10 @@ const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mile
         var im = imgs[i]; cap.href = im.getAttribute('data-href'); nm.textContent = im.getAttribute('data-name'); prs.forEach(function (el) { el.textContent = im.getAttribute('data-price'); });
         var m = im.getAttribute('data-miles'); mi.textContent = m; mi.previousSibling && mi.previousSibling.nodeType === 3 && (mi.previousSibling.textContent = m ? ' · ' : '');
       }
-      function start() { if (!timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 5000); }
+      function start() { if (!timer && !paused && !still) timer = setInterval(function () { show(i + 1); }, 5000); }
       function stop() { clearInterval(timer); timer = null; }
-      dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-dot')); stop(); }); });
+      dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-dot')); setPaused(true); }); });
+      if (pb) pb.addEventListener('click', function () { setPaused(!paused); });
       h.addEventListener('mouseenter', stop); h.addEventListener('mouseleave', start);
       h.addEventListener('focusin', stop); h.addEventListener('focusout', start);
       start();

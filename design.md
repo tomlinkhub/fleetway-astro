@@ -29,7 +29,8 @@ Dark overrides (yellow and steel unchanged): bg `--paper #12151a`, `--card #1b20
 ## Layout rules
 - Mobile-first. Tap-to-call (`tel:7275195955`) and text-first (`sms:`) CTA above the fold on every page.
 - Commercial inventory leads nav and homepage. `Cars & SUVs` (never "Retail") comes after the truck and van categories, just before Under $10K.
-- Desktop header: utility links beside the logo, category row beneath. Desktop hero: text column left, full 4:3 photo right. Homepage hero is light (`--card` background, `--ink` text, yellow underline on the headline accent; follows dark mode); header stays steel.
+- Desktop header: utility links beside the logo, category row beneath. Desktop hero: text column left, full 4:3 photo right. Homepage hero is `--hero` slate (#2b3441), identical in light and dark mode: headline, one short line, search (desktop also Call / Text us; phones rely on the sticky bar).
+- Accessibility target WCAG 2.2 AA: tap targets at least 24px; anything that auto-moves has a visible pause control; yellow text only on dark surfaces.
 - Every vehicle card shows: price, mileage, body/trim config, public lot badge, Stock #. "+$489 doc fee, plus tax/tag/title" shown beside posted prices.
 - No fake stock photos. Missing photos -> branded steel/yellow panel: "Photos coming soon — text 727-519-5955 for a walkaround video".
 - Sold units: soft-sold state ("Sold — see similar work trucks on the lot"), never a hard 404.
