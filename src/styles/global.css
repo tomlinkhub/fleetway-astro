@@ -91,6 +91,11 @@ section.block h2{margin-bottom:.7em}
 .tile img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .tile strong{font-family:var(--font-head);font-size:1.2rem;line-height:1.15;text-transform:uppercase;padding:12px 12px 0}
 .tile span{color:var(--muted);font-size:.95rem;padding:2px 12px 12px}
+.tile.all{align-items:center;justify-content:center;text-align:center;background:var(--accent-yellow);border-color:var(--accent-yellow);color:var(--on-yellow);padding:16px 8px}
+.tile.all:hover{background:var(--accent-yellow-hover)}
+.tile.all b{font-family:var(--font-head);font-weight:800;font-size:clamp(3rem,7vw,5rem);line-height:1}
+.tile.all strong{padding:4px 0 0;font-size:1.5rem}
+.tile.all span{color:inherit;font-weight:700;padding:6px 0 0}
 @media(min-width:900px){.tiles{gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}.tile strong{padding:12px 16px 0}.tile span{padding:2px 16px 14px}}
 
 /* vehicle card */

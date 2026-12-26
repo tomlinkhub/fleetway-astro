@@ -1,7 +1,6 @@
 ---
 import { num } from '../lib/text';
 import Base from '../layouts/Base.astro';
-import VehicleGrid from '../components/VehicleGrid.astro';
 import { activeUnits, commercialUnits } from '../data/inventory';
 import { priceLabel } from '../lib/pricing';
 import { CATEGORIES, SITE, smsHref, telHref } from '../config/site';
@@ -10,20 +9,16 @@ import { siteGraph } from '../lib/jsonld';
 
 const commercial = await commercialUnits();
 const active = await activeUnits();
-// One tile per category plus All inventory, each with a photo of a unit in it (no repeats when avoidable).
+// One photo tile per category, each showing a unit in it (no repeats when avoidable).
+// "All inventory" is deliberately photo-free so it reads as a button, not another category.
 const used = new Set<string>();
-const tile = (label: string, href: string, units: typeof active) => {
+const tiles = CATEGORIES.map((c) => {
+  const units = active.filter((v) => inCategory(v, c.key));
   const withPhoto = units.filter((u) => u.photos.length);
   const pick = withPhoto.find((u) => !used.has(u.stock)) ?? withPhoto[0];
   if (pick) used.add(pick.stock);
-  return { label, href, count: units.length, photo: pick?.photos[0].card };
-};
-const tiles = [
-  ...CATEGORIES.map((c) => tile(c.label, c.path, active.filter((v) => inCategory(v, c.key)))),
-  // photo comes from a truck or van (commercial leads the homepage), count is everything
-  { ...tile('All inventory', '/inventory/', commercial), count: active.length },
-];
-const featured = commercial.slice(0, 8);
+  return { label: c.label, href: c.path, count: units.length, photo: pick?.photos[0].card };
+});
 const slides = commercial.filter((v) => v.photos.length).slice(0, 6);
 const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mileage)} miles` : '');
 ---
@@ -86,15 +81,10 @@ const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mile
             <strong>{t.label}</strong><span>{t.count} in stock</span>
           </a>
         ))}
+        <a class="tile all" href="/inventory/">
+          <b>{active.length}</b><strong>All inventory</strong><span>See every unit →</span>
+        </a>
       </div>
-    </div>
-  </section>
-
-  <section class="block tight">
-    <div class="wrap">
-      <h2>Fresh on the lot</h2>
-      <VehicleGrid vehicles={featured} />
-      <div class="cta-row"><a class="btn" href="/inventory/">See all inventory</a></div>
     </div>
   </section>
 
