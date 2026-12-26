@@ -26,7 +26,7 @@ const sold = v.status === 'Sold';
 const similar = inv.all
   .filter((o) => o.status === 'Active' && o.stock !== v.stock && o.segment === v.segment && (v.category ? o.category === v.category : true))
   .slice(0, 3);
-const backHref = v.segment === 'cars-suvs' ? '/cars-suvs/' : v.category === 'cargo-vans' ? '/cargo-vans/' : v.category === 'utility-trucks' ? '/utility-trucks/' : '/inventory/';
+const backHref = v.segment === 'cars-suvs' ? '/cars-suvs/' : v.category ? `/${v.category}/` : '/inventory/';
 const sub = [v.bodyLabel, v.color, `Stock #${v.stock}`].filter(Boolean).join(' · ');
 const quick = ([
   ['Engine', [v.engine, v.cylinders && `${v.cylinders}-cyl`].filter(Boolean).join(' · ')],

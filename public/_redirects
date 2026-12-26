@@ -4,6 +4,10 @@
 # Retired pages
 /contact /about/ 301
 /contact/ /about/ 301
+/utility-trucks /work-trucks/ 301
+/utility-trucks/ /work-trucks/ 301
+/under-15k /under-10k/ 301
+/under-15k/ /under-10k/ 301
 
 # Legacy /trucks/<stock>-<ymm> -> /inventory/<year>-<make>-<model>-<trim>-<stock>/ (1-to-1)
 /trucks/10386-2013-ford-econoline-e250 /inventory/2013-ford-econoline-e250-10386/ 301

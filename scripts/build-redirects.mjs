@@ -14,6 +14,10 @@ const lines = [
   '# Retired pages',
   '/contact /about/ 301',
   '/contact/ /about/ 301',
+  '/utility-trucks /work-trucks/ 301',
+  '/utility-trucks/ /work-trucks/ 301',
+  '/under-15k /under-10k/ 301',
+  '/under-15k/ /under-10k/ 301',
   '',
   '# Legacy /trucks/<stock>-<ymm> -> /inventory/<year>-<make>-<model>-<trim>-<stock>/ (1-to-1)',
 ];
@@ -29,4 +33,4 @@ if (existsSync(csv)) {
   }
 }
 writeFileSync(resolve(root, 'public/_redirects'), lines.join('\n') + '\n');
-console.log(`[redirects] wrote public/_redirects (${n} legacy units, ${n * 2 + 2} rules)`);
+console.log(`[redirects] wrote public/_redirects (${n} legacy units, ${lines.filter((l) => l.endsWith(' 301')).length} rules)`);

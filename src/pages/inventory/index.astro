@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import VehicleGrid from '../../components/VehicleGrid.astro';
 import { activeUnits } from '../../data/inventory';
-import { SITE, telHref, smsHref } from '../../config/site';
+import { CATEGORIES, SITE, telHref, smsHref } from '../../config/site';
 import { siteGraph } from '../../lib/jsonld';
 const units = await activeUnits();
 ---
@@ -19,9 +19,7 @@ const units = await activeUnits();
       <input type="search" id="q" placeholder="Search make, model, stock #" aria-label="Search inventory" />
       <select id="seg" aria-label="Type">
         <option value="">All types</option>
-        <option value="cargo-vans">Cargo vans</option>
-        <option value="utility-trucks">Utility &amp; bucket trucks</option>
-        <option value="cars-suvs">Cars &amp; SUVs</option>
+        {CATEGORIES.filter((c) => c.key !== 'under-10k').map((c) => <option value={c.key}>{c.label}</option>)}
       </select>
       <select id="sort" aria-label="Sort">
         <option value="new">Newest first</option>

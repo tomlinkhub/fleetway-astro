@@ -3,7 +3,7 @@ import VisitUs from '../components/VisitUs.astro';
 import { Font } from 'astro:assets';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import { IS_STAGING, SITE, SHOW_FINANCING, smsHref, telHref } from '../config/site';
+import { IS_STAGING, SITE, SHOW_FINANCING, smsHref, telHref, CATEGORIES } from '../config/site';
 import { abs } from '../lib/seo';
 
 interface Props {
@@ -18,10 +18,8 @@ interface Props {
 const { title, description, path, noindex = false, promo = SHOW_FINANCING, jsonld } = Astro.props;
 const robots = IS_STAGING ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow';
 const canonical = abs(path);
-const nav = [
-  { href: '/cargo-vans/', label: 'Cargo Vans' },
-  { href: '/utility-trucks/', label: 'Utility Trucks' },
-  { href: '/under-15k/', label: 'Under $15K' },
+const shop = CATEGORIES.map((c) => ({ href: c.path, label: c.nav }));
+const pages = [
   { href: '/inventory/', label: 'All Inventory' },
   { href: '/sell/', label: 'Sell Your Truck' },
   { href: '/about/', label: 'About' },
@@ -70,11 +68,14 @@ const here = Astro.url.pathname;
         <details class="menu">
           <summary aria-label="Menu"><span></span><span></span><span></span></summary>
           <nav aria-label="Menu">
-            {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+            {[...shop, ...pages].map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
           </nav>
         </details>
         <nav class="nav" aria-label="Main">
-          {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+          {pages.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <nav class="nav cats" aria-label="Shop by type">
+          {shop.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
         </nav>
       </div>
     </header>
@@ -89,11 +90,8 @@ const here = Astro.url.pathname;
         <div>
           <h4>Shop</h4>
           <ul>
-            <li><a href="/cargo-vans/">Cargo Vans</a></li>
-            <li><a href="/utility-trucks/">Utility Trucks</a></li>
-            <li><a href="/under-15k/">Under $15K</a></li>
+            {shop.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
             <li><a href="/inventory/">All Inventory</a></li>
-            <li><a href="/cars-suvs/">Cars &amp; SUVs</a></li>
           </ul>
         </div>
         <div>

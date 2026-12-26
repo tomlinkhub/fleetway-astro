@@ -1,5 +1,5 @@
 export type Segment = 'commercial' | 'cars-suvs';
-export type CommercialCategory = 'cargo-vans' | 'utility-trucks' | null;
+export type CommercialCategory = 'cargo-vans' | 'passenger-vans' | 'bucket-trucks' | 'work-trucks' | 'small-trucks' | null;
 export type LotKey = 'seminole' | 'ulmerton' | 'unknown';
 
 export interface Lot {

@@ -1,13 +1,14 @@
 // The ONLY sitemap (no @astrojs/sitemap). Canonical URLs only; Active units only.
 import { activeUnits } from '../data/inventory';
-import { SHOW_FINANCING, SITE } from '../config/site';
+import { CATEGORIES, SHOW_FINANCING, SITE } from '../config/site';
 
 export const GET = async () => {
   const units = await activeUnits();
   const today = new Date().toISOString().slice(0, 10);
   const pages: [string, string][] = [
-    ['/', '1.0'], ['/inventory/', '0.9'], ['/cargo-vans/', '0.8'], ['/utility-trucks/', '0.8'], ['/under-15k/', '0.8'],
-    ['/cars-suvs/', '0.6'], ['/sell/', '0.6'], ['/about/', '0.4'],
+    ['/', '1.0'], ['/inventory/', '0.9'],
+    ...CATEGORIES.map((c) => [c.path, c.key === 'cars-suvs' ? '0.6' : '0.8'] as [string, string]),
+    ['/sell/', '0.6'], ['/about/', '0.4'],
     ...(SHOW_FINANCING ? ([['/financing/', '0.6']] as [string, string][]) : []),
     ...units.map((v) => [v.path, '0.8'] as [string, string]),
   ];

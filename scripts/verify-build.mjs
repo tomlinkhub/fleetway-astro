@@ -54,15 +54,19 @@ ok('empty-pill / broken markup absent', htmlFiles.every((f) => !/<span class="ch
 // 4 segments
 const carsSet = new Set(inv.all.filter((v) => v.segment === 'cars-suvs').map((v) => v.stock));
 if (inv.source === 'csv') ok('the 6 non-commercial stocks are Cars & SUVs', [...NON_COMMERCIAL_STOCKS].every((s) => carsSet.has(s)) && carsSet.size === 6, [...carsSet].join(','));
-const commercialPages = ['index.html', 'cargo-vans/index.html', 'utility-trucks/index.html', 'under-15k/index.html'];
+const commercialKeys = ['cargo-vans', 'passenger-vans', 'bucket-trucks', 'work-trucks', 'small-trucks', 'under-10k'];
+const commercialPages = ['index.html', ...commercialKeys.map((k) => `${k}/index.html`)];
 const leaks = commercialPages.flatMap((p) => cardStocks(read(p)).filter((s) => carsSet.has(s)).map((s) => `${p}:${s}`));
-ok('Cars & SUVs never on home / cargo-vans / utility-trucks / under-15k', leaks.length === 0, leaks.join(','));
+ok('Cars & SUVs never on home / commercial category pages', leaks.length === 0, leaks.join(','));
+const typed = [...commercialKeys.filter((k) => k !== 'under-10k'), 'cars-suvs'].flatMap((k) => cardStocks(read(`${k}/index.html`)));
+const unlisted = active.filter((v) => !typed.includes(v.stock)).map((v) => v.stock);
+ok('every active unit is in exactly one type category', unlisted.length === 0 && new Set(typed).size === typed.length, `unlisted: ${unlisted}`);
 const carsPage = new Set(cardStocks(read('cars-suvs/index.html')));
 ok('/cars-suvs lists exactly the Cars & SUVs units', carsPage.size === [...carsSet].filter((s) => active.some((v) => v.stock === s)).length && [...carsPage].every((s) => carsSet.has(s)));
 ok('/inventory lists all active units', new Set(cardStocks(read('inventory/index.html'))).size === active.length);
 ok('no /box-trucks route', !existsSync(join(dist, 'box-trucks')));
-const u15 = cardStocks(read('under-15k/index.html'));
-ok('/under-15k only < $15,000 and shows fee note up top', u15.every((s) => (active.find((v) => v.stock === s)?.price ?? Infinity) < 15000) && /\+\$489 doc fee, plus tax\/tag\/title/.test(read('under-15k/index.html').split('<article')[0]));
+const u10 = cardStocks(read('under-10k/index.html'));
+ok('/under-10k only < $10,000 and shows fee note up top', u10.every((s) => (active.find((v) => v.stock === s)?.price ?? Infinity) < 10000) && /\+\$489 doc fee, plus tax\/tag\/title/.test(read('under-10k/index.html').split('<article')[0]));
 
 // 5 per-page SEO
 let seoBad = [];
@@ -171,7 +175,7 @@ const SECRETS = [
 const files = execSync('git ls-files --cached --others --exclude-standard', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
 const hits = [];
 for (const f of files) {
-  if (f.endsWith('.woff2') || f === 'package-lock.json') continue;
+  if (f.endsWith('.woff2') || f === 'package-lock.json' || !existsSync(join(root, f))) continue; // deleted, not yet committed
   const t = readFileSync(join(root, f), 'utf8');
   for (const [re, label] of SECRETS) if (re.test(t)) hits.push(`${f}: ${label}`);
 }
