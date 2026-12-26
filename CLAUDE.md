@@ -35,6 +35,11 @@ Quirks that must keep working:
 - `SITE_ENV=staging` adds `noindex` (also keep `*.workers.dev` out of the index).
 - **Do NOT attach Meta Commerce Manager to `/feeds/meta-catalog.csv` until Phase 2 photo URLs are live.**
 
+## Lead form (VDP)
+- Posts to Make scenario "Fleet Way | Website vehicle form to Leads" (7603156) -> Airtable `Leads` (`Lead Source` = "Website Form", `Status` Open, no `Nurture Phase`, so no automatic customer texts), pings Derek and Tom, posts to Slack.
+- URL comes from the `PUBLIC_LEAD_FORM_URL` Cloudflare build variable. It is visible in page source by design but is never committed. Unset = VDPs show "How it works".
+- Don't submit test leads without the owner's OK: a real submission writes a live lead and texts staff.
+
 ## Safety
 - Never commit secrets, API keys, or webhook/deploy-hook URLs. `.env` is gitignored; `.env.example` holds names only.
 - Never modify Make scenarios. Do not touch the old GitHub Pages repo.

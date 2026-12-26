@@ -1,4 +1,5 @@
 ---
+import Steps from '../components/Steps.astro';
 import { num } from '../lib/text';
 import Base from '../layouts/Base.astro';
 import { activeUnits, commercialUnits } from '../data/inventory';
@@ -87,12 +88,7 @@ const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mile
   <section class="band">
     <div class="wrap">
       <h2>How it <em>works</em></h2>
-      <ol class="steps">
-        <li><strong>Pick a unit.</strong> Every price is posted. No guessing, no “call for price.”</li>
-        <li><strong>Text or call.</strong> Ask anything, or set a time to see it on the lot.</li>
-        <li><strong>Walk it, drive it.</strong> Check the Carfax and the truck yourself. Straight answers.</li>
-        <li><strong>Drive it home.</strong> Doc fee, tax, tag and title are the only add-ons.</li>
-      </ol>
+      <Steps />
     </div>
   </section>
 

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import PhotoOrFallback from '../../components/PhotoOrFallback.astro';
 import CarfaxBox from '../../components/CarfaxBox.astro';
-import NextStep from '../../components/NextStep.astro';
+import VehicleBand from '../../components/VehicleBand.astro';
 import VehicleGrid from '../../components/VehicleGrid.astro';
 import type { Vehicle } from '../../data/types';
 import { getInventory } from '../../data/inventory';
@@ -110,5 +110,5 @@ const specs: [string, string | null][] = [
       </section>
     )}
   </div>
-  <NextStep />
+  <VehicleBand v={v} />
 </Base>
