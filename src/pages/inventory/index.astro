@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import NextStep from '../../components/NextStep.astro';
 import VehicleGrid from '../../components/VehicleGrid.astro';
 import { activeUnits } from '../../data/inventory';
 import { CATEGORIES, SITE, telHref, smsHref } from '../../config/site';
@@ -32,6 +33,7 @@ const units = await activeUnits();
     <VehicleGrid vehicles={units} />
     <p class="empty" id="none" hidden>No matches. Clear the filters or text us what you need.</p>
   </div>
+  <NextStep />
   <script is:inline>
     (function () {
       var grid = document.querySelector('[data-grid]');

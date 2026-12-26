@@ -30,6 +30,7 @@ Dark overrides (yellow and steel unchanged): bg `--paper #12151a`, `--card #1b20
 - Mobile-first. Tap-to-call (`tel:7275195955`) and text-first (`sms:`) CTA above the fold on every page.
 - Commercial inventory leads nav and homepage. `Cars & SUVs` (never "Retail") comes after the truck and van categories, just before Under $10K.
 - Desktop header: utility links beside the logo, category row beneath. Desktop hero: text column left, full 4:3 photo right. Homepage hero is `--hero` slate (#2b3441), identical in light and dark mode: headline, one short line, search (desktop also Call / Text us; phones rely on the sticky bar).
+- Category pages, /inventory and VDPs end with a light "Don't see the right one?" band (`NextStep.astro`) above Come see us; it stays light in dark mode.
 - Accessibility target WCAG 2.2 AA: tap targets at least 24px; anything that auto-moves has a visible pause control; yellow text only on dark surfaces.
 - Every vehicle card shows: price, mileage, body/trim config, public lot badge, Stock #. "+$489 doc fee, plus tax/tag/title" shown beside posted prices.
 - No fake stock photos. Missing photos -> branded steel/yellow panel: "Photos coming soon — text 727-519-5955 for a walkaround video".

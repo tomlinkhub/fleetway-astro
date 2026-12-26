@@ -24,3 +24,7 @@
     --muted: #9aa3b0;
   }
 }
+
+/* "next step" band: always light, one step off the page colour in either mode */
+:root { --band-light: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --band-light: #f4f2ed; } }

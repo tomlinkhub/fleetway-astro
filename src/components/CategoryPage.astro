@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import NextStep from './NextStep.astro';
 import VehicleGrid from './VehicleGrid.astro';
 import type { Vehicle } from '../data/types';
 import { SITE, smsHref, telHref } from '../config/site';
@@ -22,4 +23,5 @@ const { title, h1, intro, description, path, vehicles, feeBanner = false } = Ast
     <p class="stock">{vehicles.length} unit{vehicles.length === 1 ? '' : 's'} in stock</p>
     <VehicleGrid vehicles={vehicles} />
   </div>
+  <NextStep />
 </Base>
