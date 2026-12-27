@@ -72,7 +72,7 @@ const specs: [string, string | null][] = [
           <h1>{v.name}</h1>
           <p class="vsub">{sub && <span class="vbody">{sub}{v.mileage != null && ' · '}</span>}{v.mileage != null && <strong class="vmiles">{num(v.mileage)} miles</strong>}</p>
           {!sold && (v.price != null ? <p class="vprice"><span class="price lg">{priceLabel(v)}</span></p> : <p class="vprice"><strong>Text for price</strong></p>)}
-          {!sold && v.price != null && <p class="fee">{feeNote}</p>}
+          {!sold && v.price != null && <p class="fee"><a href="/out-the-door/">{feeNote}</a></p>}
         </div>
         <div class="vact">
           <CarfaxBox vin={v.vin} badges={v.carfaxBadges} />

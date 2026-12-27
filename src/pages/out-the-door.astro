@@ -1,0 +1,56 @@
+---
+// How the out-the-door total is built (owner's figures, 2026-12). No per-vehicle quotes on purpose.
+import Base from '../layouts/Base.astro';
+import { DOC_FEE, SITE, smsHref, telHref } from '../config/site';
+import { siteGraph } from '../lib/jsonld';
+import { usd } from '../lib/text';
+---
+<Base title="Out-the-Door Price, Tax, Tag and Title | Fleet Way, Largo FL" description="How our out-the-door price works: sale price, doc fee, Florida sales tax, county tax, and the tag and title estimate, including what is due at pickup." path="/out-the-door/" jsonld={siteGraph()}>
+  <div class="titleband"><div class="wrap"><h1>Out-the-door price</h1><p>What you pay when you buy, and what may be left to pay when your plate and title are ready.</p></div></div>
+  <div class="wrap info">
+    <div class="cols">
+      <div>
+        <h2>What goes into it</h2>
+        <ul class="squares">
+          <li><strong>Sale price:</strong> the price posted on the vehicle.</li>
+          <li><strong>Doc fee:</strong> {usd(DOC_FEE)}.</li>
+          <li><strong>Florida sales tax:</strong> 6% of the price plus the doc fee.</li>
+          <li><strong>County tax:</strong> usually $50, and up to $100 depending on your county.</li>
+          <li><strong>Tag and title:</strong> $125 estimate for government fees.</li>
+        </ul>
+        <p><strong>Trading one in?</strong> Your trade-in lowers the amount that gets taxed.</p>
+      </div>
+      <div class="whitecard">
+        <h2>Example</h2>
+        <table class="otd">
+          <caption>A $10,000 truck, no trade-in, typical county</caption>
+          <tbody>
+            <tr><th scope="row">Sale price</th><td>$10,000.00</td></tr>
+            <tr><th scope="row">Doc fee</th><td>$489.00</td></tr>
+            <tr><th scope="row">Florida sales tax (6%)</th><td>$629.34</td></tr>
+            <tr><th scope="row">County tax</th><td>$50.00</td></tr>
+            <tr><th scope="row">Tag and title estimate</th><td>$125.00</td></tr>
+            <tr class="total"><th scope="row">Due at purchase</th><td>$11,293.34</td></tr>
+          </tbody>
+        </table>
+        <p class="small">An example only. Ask us for the number on the truck you want.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h2>Tag and title: you may owe more at pickup</h2>
+        <p>We don’t know the exact government fees on the day you buy, so we collect $125 then. The actual fees are often higher.</p>
+        <p><strong>You pay the difference when you come back for your hard plate and title, usually 21 to 30 days later.</strong></p>
+        <p>Total tag and title fees can run as high as about $420 (that total includes the $125). That is most likely if you don’t have a usable tag to transfer, or your tag is expired or due for renewal soon. Registration fees usually depend on the weight of the vehicle.</p>
+      </div>
+      <div>
+        <h2>Buying from out of state?</h2>
+        <p>You pay no Florida county tax and no Florida tag or title fees. Florida sales tax is up to 6%: it can be lower if your home state’s rate is lower. You register the vehicle in your home state.</p>
+      </div>
+    </div>
+    <div class="callbox">
+      <p><strong>Want the number for a specific truck?</strong><br />Call or text us, then come see it.</p>
+      <p class="cta-row"><a class="btn" href={telHref}>Call {SITE.phone}</a> <a class="btn" href={smsHref('Hi, what would the out-the-door price be on ')}>Text us</a></p>
+    </div>
+  </div>
+</Base>

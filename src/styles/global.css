@@ -335,3 +335,11 @@ section.block h2{margin-bottom:.7em}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0 16px}
 .faq summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:24px}
 .faq p{margin:0 0 14px}
+.otd{width:100%;border-collapse:collapse}
+.otd caption{text-align:left;font-weight:600;margin-bottom:8px}
+.otd th{text-align:left;font-weight:400}
+.otd th,.otd td{padding:8px 0;border-bottom:1px solid #d9d5cb}
+.otd td{text-align:right;white-space:nowrap}
+.otd .total th,.otd .total td{font-weight:800;font-size:1.15rem;border-bottom:0}
+.callbox .cta-row{flex:0 0 auto;margin:0}
+.vsum .fee a{color:inherit;text-decoration:underline}

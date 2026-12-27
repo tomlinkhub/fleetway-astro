@@ -50,6 +50,9 @@ Quirks that must keep working:
 ## Sell page (`/sell/`)
 - Same form as `/trade/` (`src/components/VehicleForm.astro`) plus asking price, runs and drives, and city. It posts to the same Make trade-in scenario, which has no fields for those: they lead the `issues` text, starting "SELL REQUEST (not a trade-in)". The lead's source still reads "Trade-In Form".
 
+## Out-the-door page (`/out-the-door/`)
+- Explains the formula only; never post per-vehicle `OTD Quote` figures. Owner's numbers: price + $489, 6% state tax on that, county tax $50 typical (max $100), $125 tag/title estimate with the balance paid at plate pickup (21-30 days, up to about $420 total). Refunds of any excess are issued but the owner does not want them mentioned there.
+
 ## Safety
 - Never commit secrets, API keys, or webhook/deploy-hook URLs. `.env` is gitignored; `.env.example` holds names only.
 - Never modify Make scenarios. Do not touch the old GitHub Pages repo.
