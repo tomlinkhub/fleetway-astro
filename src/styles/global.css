@@ -308,3 +308,29 @@ section.block h2{margin-bottom:.7em}
 .trade .files button{min-height:32px;padding:2px 12px;margin:2px 0;font:inherit;cursor:pointer}
 .trade input[type=file]{font-weight:400}
 .trade select{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 12px;border:1px solid #5b6370;border-radius:8px;font:inherit;background:#fff;color:#14181f}
+
+/* Financing and About: dark title band, two columns, white card, call box */
+.titleband{background:var(--steel);color:#fff;padding:40px 0 32px}
+.titleband p{margin:8px 0 0;color:#d5d9e0;max-width:60ch}
+.info{padding-top:32px;padding-bottom:32px}
+.info h2{margin-top:0}
+.cols{display:grid;gap:32px;margin-bottom:32px;align-items:start}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+.small{font-size:.9rem;color:var(--muted)}
+.whitecard{background:#fff;color:#14181f;color-scheme:light;border:1px solid #d9d5cb;border-top:6px solid var(--accent-yellow);border-radius:var(--radius);padding:22px}
+.whitecard .small{color:#5b6370}
+.whitecard a:not(.btn){color:#14181f}
+.btn.wide{display:block;text-align:center}
+.numbered{counter-reset:n;list-style:none;padding:0;margin:0}
+.numbered li{counter-increment:n;position:relative;padding:4px 0 14px 46px}
+.numbered li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent-yellow);color:#14181f;font-family:var(--font-head);font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.squares{list-style:none;padding:0;display:grid;gap:8px}
+.squares li{position:relative;padding-left:22px}
+.squares li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--accent-yellow)}
+.callbox{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--steel);color:#fff;border-left:6px solid var(--accent-yellow);border-radius:var(--radius);padding:18px 22px}
+.callbox p{margin:0;flex:1 1 240px}
+.info>.callbox{margin-bottom:22px}
+.faq{display:grid;gap:8px;margin-bottom:22px;max-width:780px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0 16px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:24px}
+.faq p{margin:0 0 14px}

@@ -1,19 +1,62 @@
 ---
+// Layout and wording follow the live site's financing page.
 import Base from '../layouts/Base.astro';
-import { SHOW_FINANCING, SITE, smsHref, telHref } from '../config/site';
+import { SHOW_FINANCING, SITE, telHref } from '../config/site';
 import { siteGraph } from '../lib/jsonld';
 ---
-<Base title="Work Truck Financing | Largo, FL | Fleet Way / Autos By Tom" description="Financing for self-employed buyers and business owners on select work trucks and vans in Largo, FL. Text 727-519-5955 to get started." path="/financing/" noindex={!SHOW_FINANCING} jsonld={siteGraph()}>
-  <div class="wrap">
-    <div class="pagehead"><h1>Financing</h1><p>We finance self-employed buyers and business owners on eligible units.</p></div>
-    <div class="panel" style="max-width:780px">
-      <p>Look for the Financing note on a vehicle page — it only appears on units that can be financed. To start, text or call us and tell us which unit you’re looking at. For self-employed buyers we typically ask for two months of bank statements.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://fleetwaytampabay.startyourcreditapproval.com/personal" target="_blank" rel="noopener">Apply online</a>
-        <a class="btn alt" style="color:inherit" href={smsHref('Hi, I want to ask about financing.')}>Text about financing</a>
-        <a class="btn alt" href={telHref} style="color:inherit">Call {SITE.phone}</a>
-        <a class="btn alt" href="/inventory/" style="color:inherit">Browse inventory</a>
+<Base title="Work Truck Financing | Largo, FL | Fleet Way / Autos By Tom" description="Apply for financing on a work truck or van in Largo, FL. Start online, then come see us and finish in person." path="/financing/" noindex={!SHOW_FINANCING} jsonld={siteGraph()}>
+  <div class="titleband"><div class="wrap"><h1>Financing</h1><p>Get a head start online, then come see us. We work with most credit situations and finish everything in person.</p></div></div>
+  <div class="wrap info">
+    <div class="cols">
+      <div>
+        <h2>How it works</h2>
+        <ol class="numbered">
+          <li><strong>Tap the button.</strong> The application opens in a new tab.</li>
+          <li><strong>Share some details about yourself.</strong> It takes minutes and goes straight to us.</li>
+          <li><strong>Get a fast credit decision.</strong></li>
+          <li><strong>Close that tab to come back here.</strong> Keep looking at trucks.</li>
+          <li><strong>Come see us.</strong> Pick your truck, drive it, and we close the deal at the lot and handle the tag and title.</li>
+        </ol>
+        <p class="small">Applying does not lock you into anything. We do not quote numbers over the phone, because we want to get it right with you in front of us.</p>
+      </div>
+      <div class="whitecard">
+        <h2>Apply online</h2>
+        <ul class="squares">
+          <li><strong>Residence:</strong> your address, how long you have lived there, and who owns the property</li>
+          <li><strong>Income:</strong> what type, with whom, your gross pay, and for how long</li>
+          <li><strong>SSN or ITIN:</strong> your Social Security Number or Individual Taxpayer Identification Number</li>
+          <li><strong>Co-applicant:</strong> you can add one to your application</li>
+        </ul>
+        <p class="small">Please do not text or email us your Social. Put it in the application only.</p>
+        <a class="btn wide" href="https://fleetwaytampabay.startyourcreditapproval.com/personal" target="_blank" rel="noopener">Start my application</a>
+        <p class="small">Opens in a new tab. When you are done, just close it.</p>
       </div>
     </div>
+    <div class="cols">
+      <div>
+        <h2>What to bring</h2>
+        <ul class="squares">
+          <li>Valid driver’s license</li>
+          <li>Proof of income (recent pay stubs or bank statements)</li>
+          <li>Proof of address (a recent utility bill works)</li>
+          <li>A list of references with phone numbers</li>
+          <li>Your down payment and any trade-in</li>
+        </ul>
+        <p class="small">Self-employed, 1099 or paid in cash? Bring what you have and tell us how you get paid. We work with working people.</p>
+      </div>
+      <div class="callbox">
+        <p><strong>Rather do it in person?</strong><br />Come by and we can run it with you. Call or text first so we know you are coming.</p>
+        <a class="btn" href={telHref}>Call {SITE.phone}</a>
+      </div>
+    </div>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Do you finance bad credit or no credit?</summary><p>We have financing options for most credit situations. Come in and we will tell you where you stand and what fits.</p></details>
+      <details><summary>Can every truck be financed?</summary><p>No. Look for the Financing note on the vehicle page.</p></details>
+      <details><summary>Can I get approved over the phone?</summary><p>No. We go over everything in person so there are no surprises. Call or text first so we know what you are looking for.</p></details>
+      <details><summary>Can I buy for my business?</summary><p>Yes. Contractors, tradesmen and small fleets buy from us all the time. Tell us about the business when you come in.</p></details>
+      <details><summary>Do you take trade-ins?</summary><p>Yes. Just bring it by and we will look at it.</p></details>
+    </div>
+    <p><a class="btn" href="/inventory/">See what’s on the lot</a></p>
   </div>
 </Base>
