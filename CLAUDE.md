@@ -52,6 +52,7 @@ Quirks that must keep working:
 
 ## Out-the-door page (`/out-the-door/`)
 - All its fee numbers are in `src/data/fees.ts` (the doc fee stays `DOC_FEE`); change them only there.
+- Keep it short (owner request): no rate charts, tag-fee examples or late-paperwork mentions. About $420 is the high end for first plates on light vehicles.
 - Explains the formula only; never post per-vehicle `OTD Quote` figures. Owner's numbers: price + $489, 6% state tax on that, county tax $50 typical (max $100), $125 tag/title estimate with the balance paid at plate pickup (21-30 days, up to about $420 total). Refunds of any excess are issued but the owner does not want them mentioned there.
 
 ## Safety
