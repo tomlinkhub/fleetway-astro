@@ -121,13 +121,11 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
       var vinOut = f.querySelector('[data-vin-status]'), asked = '';
       function nice(m) { return /^(GMC|BMW|RAM|MINI)$/i.test(m) ? m.toUpperCase() : m.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
       var lists = JSON.parse(f.getAttribute('data-trims'));
+      // The decoded trim is often wrong or not a trim at all, so it is never preselected.
       function trimChoices(make, model, decoded) {
         var row = lists.filter(function (l) { return new RegExp('^' + l[0] + '$', 'i').test(make) && new RegExp(l[1], 'i').test(model); })[0];
         var found = decoded.join('/').split('/').map(function (t) { return t.trim(); }).filter(Boolean);
-        var list = row ? row[2] : found.filter(function (t, i) { return found.indexOf(t) === i; });
-        var guess = list.filter(function (o) { return found.some(function (t) { return t.toLowerCase() === o.toLowerCase(); }); })[0] || '';
-        trims(list);
-        if (guess) { sel.value = guess; E.trim.value = guess; }
+        trims(row ? row[2] : found.filter(function (t, i) { return found.indexOf(t) === i; }));
       }
       function trims(list) {
         sel.textContent = ''; E.trim.value = '';
