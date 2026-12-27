@@ -30,7 +30,7 @@ const similar = inv.all
   .filter((o) => o.status === 'Active' && o.stock !== v.stock && o.segment === v.segment && (v.category ? o.category === v.category : true))
   .slice(0, 3);
 const backHref = v.segment === 'cars-suvs' ? '/cars-suvs/' : v.category ? `/${v.category}/` : '/inventory/';
-const sub = [v.bodyLabel, v.color, `Stock #${v.stock}`].filter(Boolean).join(' · ');
+const sub = [v.bodyLabel, v.color].filter(Boolean).join(' · ');
 const quick = ([
   ['Engine', [v.engine, v.cylinders && `${v.cylinders}-cyl`].filter(Boolean).join(' · ')],
   ['Transmission', v.transmission],
@@ -68,10 +68,10 @@ const specs: [string, string | null][] = [
     <div class="vdp">
       <aside class="vside">
         <div class="vsum">
+          <p class="vstock">Stock #{v.stock}</p>
           <h1>{v.name}</h1>
-          <p class="vsub">{sub}</p>
+          <p class="vsub">{sub && <span class="vbody">{sub}{v.mileage != null && ' · '}</span>}{v.mileage != null && <strong class="vmiles">{num(v.mileage)} miles</strong>}</p>
           {!sold && (v.price != null ? <p class="vprice"><span class="price lg">{priceLabel(v)}</span></p> : <p class="vprice"><strong>Text for price</strong></p>)}
-          {v.mileage != null && <p class="vmiles">{num(v.mileage)} miles</p>}
           {!sold && v.price != null && <p class="fee">{feeNote}</p>}
         </div>
         <div class="vact">

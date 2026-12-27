@@ -188,8 +188,9 @@ section.block h2{margin-bottom:.7em}
 .vsub{color:var(--muted);margin:0 0 12px}
 .vprice{margin:0}
 .vside .price.lg{background:none;color:var(--ink);padding:0;font-size:clamp(2.6rem,4.5vw,3.5rem);line-height:1}
-.vmiles{font-weight:700;font-size:1.1rem;margin:4px 0 0}
-.vsum .fee{margin:2px 0 0}
+.vstock{margin:0 0 2px;color:var(--muted);font-size:.9rem;font-weight:600}
+.vmiles{font-weight:700;font-size:1.1rem;color:var(--ink)}
+.vsum .fee{margin:4px 0 0}
 .cfx{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px}
 .cfx ul{display:flex;gap:10px;list-style:none;margin:0;padding:0;align-items:center}
 .cfx img{height:64px;width:auto;background:#fff;border-radius:6px;padding:2px}
@@ -206,9 +207,9 @@ section.block h2{margin-bottom:.7em}
 @media(max-width:899px){
   .vdp{display:flex;flex-direction:column;gap:14px}.vside{display:contents}.vsum{order:1}.vgal{order:2;margin:0 -16px}.vact{order:3}.vmore{order:4}.vleft{display:contents}.ask{order:5}
   .vgal .gallery,.vgal>.ph{border-radius:0}.vgal .thumbs{padding:0 16px 4px}
-  .vsub{display:none}
+  .vbody{display:none}.vsub{margin:0 0 6px}
   .vsum{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
-  .vsum h1{grid-column:1/-1}.vprice{grid-column:1}.vmiles{grid-column:2;margin:0}.vsum .fee{grid-column:1/-1}
+  .vstock,.vsum h1,.vsub{grid-column:1/-1}.vprice{grid-column:1}.vsum .fee{grid-column:2;margin:0;text-align:right}
   .crumbs{display:none}.vdp{padding-top:12px}
 }
 @media(min-width:900px){
