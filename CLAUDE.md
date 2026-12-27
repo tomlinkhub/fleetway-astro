@@ -41,6 +41,10 @@ Quirks that must keep working:
 - `/privacy/` holds the privacy policy and text messaging terms (A2P 10DLC). Keep it true: update it before adding analytics, pixels or new message types. The form's consent wording and `/privacy.html` redirect stay.
 - Don't submit test leads without the owner's OK: a real submission writes a live lead and texts staff.
 
+## Trade-in page (`/trade/`)
+- Posts to the existing Make scenario "Trade-In Page | Website form to Leads" (7508479; don't modify) with the old site's field names; keeps `?name=&phone=&email=` / `prefill_*` prefill and the `/trade` address, which texted links use.
+- Build variables: `PUBLIC_TRADE_FORM_URL`, `PUBLIC_CLOUDINARY_CLOUD`, `PUBLIC_CLOUDINARY_PRESET`. The scenario has no consent field, so "OK to text: YES/NO" is appended to `issues`.
+
 ## Safety
 - Never commit secrets, API keys, or webhook/deploy-hook URLs. `.env` is gitignored; `.env.example` holds names only.
 - Never modify Make scenarios. Do not touch the old GitHub Pages repo.

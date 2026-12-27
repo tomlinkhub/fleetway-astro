@@ -13,6 +13,7 @@ const lines = [
   '',
   '# Retired pages',
   '/privacy.html /privacy/ 301',
+  '/trade.html /trade/ 301',
   '/contact /about/ 301',
   '/contact/ /about/ 301',
   '/utility-trucks /work-trucks/ 301',

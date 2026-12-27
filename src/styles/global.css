@@ -291,3 +291,17 @@ section.block h2{margin-bottom:.7em}
   .vcard h3{min-height:2.2em}
   .steps li::before{display:block;line-height:1;margin-bottom:6px}
 }
+
+/* trade-in form */
+.trade .lf,.trade .panel{max-width:780px}
+.trade .lf{margin-top:0}
+.trade fieldset{border:0;padding:0;margin:0 0 10px;display:grid;gap:12px;min-width:0}
+.trade legend{font-family:var(--font-head);font-weight:700;font-size:1.3rem;padding:0;margin-bottom:10px}
+.trade .opts{display:flex;flex-wrap:wrap;gap:8px 20px}
+.trade .opts label{display:flex;align-items:center;gap:8px;min-height:32px;font-weight:600}
+.trade .opts input{width:24px;height:24px;margin:0}
+.trade .hint{margin:-6px 0 0;color:var(--muted);font-size:.9rem}
+.trade [hidden]{display:none}
+.trade .files{margin:0;padding-left:18px;overflow-wrap:anywhere}
+.trade .files button{min-height:32px;padding:2px 12px;margin:2px 0;font:inherit;cursor:pointer}
+.trade input[type=file]{font-weight:400}
