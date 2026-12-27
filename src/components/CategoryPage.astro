@@ -21,6 +21,7 @@ const { title, h1, intro, description, path, vehicles, feeBanner = false } = Ast
       </div>
     </div>
     <p class="stock">{vehicles.length} unit{vehicles.length === 1 ? '' : 's'} in stock</p>
+    <h2 class="sr">Vehicles</h2>
     <VehicleGrid vehicles={vehicles} />
   </div>
   <HowItWorks />

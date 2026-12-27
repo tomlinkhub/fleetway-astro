@@ -10,13 +10,13 @@ const smsBody = `Hi, I'm interested in the ${v.name} (Stock #${v.stock}).`;
 ---
 <article class="vcard" data-card data-price={v.price ?? ''} data-miles={v.mileage ?? ''} data-stock={v.stock}
   data-cat={v.category ?? ''} data-seg={v.segment} data-text={`${v.name} ${v.bodyLabel} ${v.stock} ${v.vin}`.toLowerCase()}>
-  <a class="cover" href={v.path} aria-label={`${v.name}, Stock #${v.stock}`}>
+  <div class="cover">
     <PhotoOrFallback v={v} />
     <div class="body">
-      <h3>{v.name}</h3>
+      <h3><a href={v.path} aria-describedby={`s-${v.stock}`}>{v.name}</a></h3>
       <div class="row">
         <span class="price">{priceLabel(v)}</span>
-        <span class="stock">Stock #{v.stock}</span>
+        <span class="stock" id={`s-${v.stock}`}>Stock #{v.stock}</span>
       </div>
       {v.price != null && <span class="fee">{feeNote}</span>}
       <div class="meta">
@@ -25,7 +25,7 @@ const smsBody = `Hi, I'm interested in the ${v.name} (Stock #${v.stock}).`;
       </div>
       <CarfaxBadges badges={v.carfaxBadges} label="Carfax badges" />
     </div>
-  </a>
+  </div>
   <div class="foot">
     <a class="btn" href={telHref} aria-label={`Call ${SITE.phone} about ${v.name}`}>Call</a>
     <a class="btn alt" href={smsHref(smsBody)} aria-label={`Text ${SITE.phone} about ${v.name}`}>Text</a>

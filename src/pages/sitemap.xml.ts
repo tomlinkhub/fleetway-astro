@@ -8,7 +8,7 @@ export const GET = async () => {
   const pages: [string, string][] = [
     ['/', '1.0'], ['/inventory/', '0.9'],
     ...CATEGORIES.map((c) => [c.path, c.key === 'cars-suvs' ? '0.6' : '0.8'] as [string, string]),
-    ['/sell/', '0.6'], ['/about/', '0.4'],
+    ['/sell/', '0.6'], ['/about/', '0.4'], ['/privacy/', '0.2'],
     ...(SHOW_FINANCING ? ([['/financing/', '0.6']] as [string, string][]) : []),
     ...units.map((v) => [v.path, '0.8'] as [string, string]),
   ];

@@ -54,16 +54,16 @@ const here = Astro.url.pathname;
   </head>
   <body>
     <a class="skip sr" href="#main">Skip to content</a>
-    <div class={promo ? 'topstrip has-promo' : 'topstrip'}>
+    <aside class={promo ? 'topstrip has-promo' : 'topstrip'} aria-label="Dealer info">
       <div class="wrap">
         <span>10998 Seminole Blvd, Largo, FL</span>
         {promo && <a class="promo" href="/financing/">Business Financing Available · Apply Now</a>}
         <span>Call or text <a href={telHref}>{SITE.phone}</a></span>
       </div>
-    </div>
+    </aside>
     <header class="site-header">
       <div class="wrap">
-        <a class="logo" href="/" aria-label="Fleet Way / Autos By Tom — home">Fleet<em>Way</em><small>&amp; Autos<em>ByTom</em></small></a>
+        <a class="logo" href="/">Fleet<em>Way</em><small>&amp; Autos<em>ByTom</em></small></a>
         <a class="hphone" href={telHref}>{SITE.phone}</a>
         <details class="menu">
           <summary aria-label="Menu"><span></span><span></span><span></span></summary>
@@ -84,32 +84,33 @@ const here = Astro.url.pathname;
     <footer class="site-footer">
       <div class="wrap fgrid">
         <div>
-          <h4>Fleet Way / Autos By Tom</h4>
+          <h2>Fleet Way / Autos By Tom</h2>
           <p>{SITE.tagline}</p>
         </div>
         <div>
-          <h4>Shop</h4>
+          <h2>Shop</h2>
           <ul>
             {shop.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
             <li><a href="/inventory/">All Inventory</a></li>
           </ul>
         </div>
         <div>
-          <h4>Talk to us</h4>
+          <h2>Talk to us</h2>
           <ul>
             <li>Call / text: <a href={telHref}>{SITE.phone}</a></li>
             <li>10998 Seminole Blvd, Largo, FL</li>
             <li><a href="/sell/">Sell Your Truck</a></li>
             {SHOW_FINANCING && <li><a href="/financing/">Financing</a></li>}
             <li><a href="/about/">About</a></li>
+            <li><a href="/privacy/">Privacy &amp; Text Terms</a></li>
           </ul>
         </div>
       </div>
       <div class="wrap"><p style="margin-top:20px;font-size:.85rem">© {new Date().getFullYear()} Fleet Way / Autos By Tom. Prices exclude the +$489 doc fee, tax, tag and title.</p></div>
     </footer>
-    <div class="stickybar">
+    <nav class="stickybar" aria-label="Call or text">
       <a class="p" href={telHref}>Call {SITE.phone}</a>
       <a href={smsHref('Hi, I have a question about a truck on your lot.')}>Text us</a>
-    </div>
+    </nav>
   </body>
 </html>

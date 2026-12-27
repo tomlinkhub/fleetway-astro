@@ -30,6 +30,7 @@ const units = await activeUnits();
       </select>
     </form>
     <p class="stock" id="count" aria-live="polite">{units.length} units</p>
+    <h2 class="sr">Vehicles</h2>
     <VehicleGrid vehicles={units} />
     <p class="empty" id="none" hidden>No matches. Try clearing the filters.</p>
   </div>

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteGraph } from '../lib/jsonld';
+import { SITE, telHref } from '../config/site';
+---
+<Base title="Privacy Policy & Text Messaging Terms | Fleet Way / Autos By Tom" description="What Fleet Way / Autos By Tom collects, how it is used, and the terms for text messages from us." path="/privacy/" jsonld={siteGraph()}>
+  <div class="wrap legal">
+    <div class="pagehead">
+      <h1>Privacy</h1>
+      <p>What Autos By Tom / Fleet Way ("we", "us") collects, what we do with it, and the terms for our text messages. Last updated December 2026.</p>
+    </div>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>What you send us:</strong> your name, phone number, email, message, the vehicle you asked about, and whether you have a trade-in, from our website forms, calls, texts, emails, website chat, or a lead form on Facebook, Instagram or a car listing site.</li>
+      <li><strong>Trade-in details:</strong> information, photos and videos about a vehicle you want to sell or trade.</li>
+      <li><strong>If you buy from us:</strong> information on your bill of sale and title and registration paperwork, such as your name, date of birth and contact details.</li>
+      <li><strong>Records of our contact:</strong> call logs and the history of messages between us.</li>
+      <li><strong>Website basics:</strong> our web host processes technical data such as your IP address and browser type to deliver the site. This site does not currently use advertising pixels or analytics cookies. The map is provided by Google, which may set its own cookies.</li>
+    </ul>
+
+    <h2>Credit applications</h2>
+    <p>Credit applications open on a separate secure site run by our financing partner. Your details, including your Social Security number, go there and not through this website. Their privacy policy covers what they do with it. Please do not text or email us your Social Security number.</p>
+
+    <h2>How we use it</h2>
+    <ul>
+      <li>Answer you, help you find a truck or van, and set up visits</li>
+      <li>Follow up about a vehicle you asked about, or similar vehicles we have in stock</li>
+      <li>Complete sales, title and registration work, and keep business records</li>
+      <li>Keep this website running and prevent abuse</li>
+    </ul>
+
+    <h2>Who handles it</h2>
+    <p>We use service providers for web hosting, automation, customer records, texting and calling, AI tools that read and draft messages and documents, email, and internal messaging. They process your information only to provide those services to us. We may also disclose information when the law requires it, or to government agencies to complete your title and registration.</p>
+    <p><strong>We do not sell your personal information. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent will not be shared with any third parties.</strong> Providers that deliver our messages for us receive only what they need to deliver them.</p>
+
+    <h2>How long we keep it, and your choices</h2>
+    <p>We keep information as long as needed to follow up with you and to meet our business and legal record-keeping needs. You can ask us to see, correct or delete your information by calling <a href={telHref}>{SITE.phone}</a>. Some sale and title records must be kept by law.</p>
+
+    <h2 id="text-terms">Text messaging terms</h2>
+    <p><strong>Program:</strong> Autos By Tom / Fleet Way customer texts. Messages include answers to your questions, vehicle availability, appointment scheduling and reminders, follow-ups about vehicles, trade-in and financing questions, sale paperwork, tag and title updates, and requests for a review. Some messages are sent or drafted automatically, including by an AI assistant.</p>
+    <p><strong>How you opt in:</strong> by checking the optional text box on our website form, by texting us, by asking us to text you (in person, by phone, or on a lead form), or by signing the text consent line on your sale documents. Consent is not a condition of any purchase.</p>
+    <ul>
+      <li>Message frequency varies.</li>
+      <li>Message and data rates may apply.</li>
+      <li><strong>Reply STOP to opt out at any time.</strong> We may send one message confirming it.</li>
+      <li><strong>Reply HELP for help</strong>, or call <a href={telHref}>{SITE.phone}</a>.</li>
+      <li>Carriers are not liable for delayed or undelivered messages.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Autos By Tom, {SITE.mainAddress.street}, {SITE.mainAddress.city}, {SITE.mainAddress.state} {SITE.mainAddress.zip}. Call or text <a href={telHref}>{SITE.phone}</a>.</p>
+  </div>
+</Base>

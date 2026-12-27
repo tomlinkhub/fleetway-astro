@@ -37,7 +37,8 @@ Quirks that must keep working:
 
 ## Lead form (VDP)
 - Posts to Make scenario "Fleet Way | Website vehicle form to Leads" (7603156) -> Airtable `Leads` (`Lead Source` = "Website Form", `Status` Open, no `Nurture Phase`, so no automatic customer texts), pings Derek and Tom, posts to Slack.
-- URL comes from the `PUBLIC_LEAD_FORM_URL` Cloudflare build variable. It is visible in page source by design but is never committed. Unset = VDPs show "How it works".
+- URL comes from the `PUBLIC_LEAD_FORM_URL` Cloudflare build variable. It is visible in page source by design but is never committed. Unset = VDPs have no form.
+- `/privacy/` holds the privacy policy and text messaging terms (A2P 10DLC). Keep it true: update it before adding analytics, pixels or new message types. The form's consent wording and `/privacy.html` redirect stay.
 - Don't submit test leads without the owner's OK: a real submission writes a live lead and texts staff.
 
 ## Safety

@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import PhotoOrFallback from '../../components/PhotoOrFallback.astro';
 import CarfaxBox from '../../components/CarfaxBox.astro';
-import VehicleBand from '../../components/VehicleBand.astro';
+import AskForm from '../../components/AskForm.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
 import VehicleGrid from '../../components/VehicleGrid.astro';
 import type { Vehicle } from '../../data/types';
 import { getInventory } from '../../data/inventory';
@@ -24,6 +25,7 @@ const { v } = Astro.props as { v: Vehicle };
 const inv = await getInventory();
 const desc = getDescription(v);
 const sold = v.status === 'Sold';
+const ask = !sold && Boolean(import.meta.env.PUBLIC_LEAD_FORM_URL);
 const similar = inv.all
   .filter((o) => o.status === 'Active' && o.stock !== v.stock && o.segment === v.segment && (v.category ? o.category === v.category : true))
   .slice(0, 3);
@@ -83,6 +85,7 @@ const specs: [string, string | null][] = [
           {!sold && canShowFinancing(v) && <p class="vfin">Financing is available on this unit. <a href="/financing/">How it works</a></p>}
         </div>
       </aside>
+      <div class="vleft">
       <div class="vgal">
         {v.photos.length ? <Gallery v={v} /> : <PhotoOrFallback v={v} eager />}
       </div>
@@ -102,6 +105,8 @@ const specs: [string, string | null][] = [
           </dl>
         </div>
       </div>
+      </div>
+      {ask && <AskForm v={v} />}
     </div>
     {similar.length > 0 && (
       <section class="block">
@@ -110,5 +115,5 @@ const specs: [string, string | null][] = [
       </section>
     )}
   </div>
-  <VehicleBand v={v} />
+  <HowItWorks />
 </Base>

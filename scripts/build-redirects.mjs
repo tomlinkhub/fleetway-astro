@@ -12,6 +12,7 @@ const lines = [
   '# Static syntax: verify with GET requests, not HEAD.',
   '',
   '# Retired pages',
+  '/privacy.html /privacy/ 301',
   '/contact /about/ 301',
   '/contact/ /about/ 301',
   '/utility-trucks /work-trucks/ 301',
