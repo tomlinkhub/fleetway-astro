@@ -315,6 +315,7 @@ section.block h2{margin-bottom:.7em}
 .titleband p{margin:8px 0 0;color:#d5d9e0;max-width:60ch}
 .info{padding-top:32px;padding-bottom:32px}
 .info h2{margin-top:0}
+.info>h2{margin-top:24px}
 .cols{display:grid;gap:32px;margin-bottom:32px;align-items:start}
 @media (min-width:860px){.cols{grid-template-columns:1fr 1fr}}
 .small{font-size:.9rem;color:var(--muted)}
@@ -338,7 +339,12 @@ section.block h2{margin-bottom:.7em}
 .otd{width:100%;border-collapse:collapse}
 .otd caption{text-align:left;font-weight:600;margin-bottom:8px}
 .otd th{text-align:left;font-weight:400}
-.otd th,.otd td{padding:8px 0;border-bottom:1px solid #d9d5cb}
+.otd th,.otd td{padding:8px 0;border-bottom:1px solid #d9d5cb;vertical-align:top}
+.otd th:not(:last-child){padding-right:12px}
+.otd thead th{font-weight:700}
+.otd thead th.num{text-align:right}
+.whitecard h3{margin:0 0 8px}
+@media (min-width:860px){.cols.three{grid-template-columns:repeat(3,1fr);gap:20px}}
 .otd td{text-align:right;white-space:nowrap}
 .otd .total th,.otd .total td{font-weight:800;font-size:1.15rem;border-bottom:0}
 .callbox .cta-row{flex:0 0 auto;margin:0}

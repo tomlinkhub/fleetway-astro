@@ -3,7 +3,15 @@
 import Base from '../layouts/Base.astro';
 import { DOC_FEE, SITE, smsHref, telHref } from '../config/site';
 import { siteGraph } from '../lib/jsonld';
-import { usd } from '../lib/text';
+import { SALE, TITLE, PLATE, HEAVY_BY_GVW, LIGHT_BY_NET, EXAMPLES } from '../data/fees';
+
+const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+// In sentences, whole amounts read better without ".00".
+const short = (n: number) => money(n).replace(/\.00$/, '');
+const taxPct = `${SALE.stateTaxRate * 100}%`;
+const tax = (SALE.examplePrice + DOC_FEE) * SALE.stateTaxRate;
+const due = SALE.examplePrice + DOC_FEE + tax + SALE.countyTaxUsual + SALE.tagTitleDeposit;
+const titleBase = TITLE.base + TITLE.branchFee;
 ---
 <Base title="Out-the-Door Price, Tax, Tag and Title | Fleet Way, Largo FL" description="How our out-the-door price works: sale price, doc fee, Florida sales tax, county tax, and the tag and title estimate, including what is due at pickup." path="/out-the-door/" jsonld={siteGraph()}>
   <div class="titleband"><div class="wrap"><h1>Out-the-door price</h1><p>What you pay when you buy, and what may be left to pay when your plate and title are ready.</p></div></div>
@@ -13,24 +21,24 @@ import { usd } from '../lib/text';
         <h2>What goes into it</h2>
         <ul class="squares">
           <li><strong>Sale price:</strong> the price posted on the vehicle.</li>
-          <li><strong>Doc fee:</strong> {usd(DOC_FEE)}.</li>
-          <li><strong>Florida sales tax:</strong> 6% of the price plus the doc fee.</li>
-          <li><strong>County tax:</strong> usually $50, and up to $100 depending on your county.</li>
-          <li><strong>Tag and title:</strong> $125 estimate for government fees.</li>
+          <li><strong>Doc fee:</strong> {short(DOC_FEE)}.</li>
+          <li><strong>Florida sales tax:</strong> {taxPct} of the price plus the doc fee.</li>
+          <li><strong>County tax:</strong> usually {short(SALE.countyTaxUsual)}, and up to {short(SALE.countyTaxMax)} depending on your county.</li>
+          <li><strong>Tag and title:</strong> {short(SALE.tagTitleDeposit)} estimate for government fees.</li>
         </ul>
         <p><strong>Trading one in?</strong> Your trade-in lowers the amount that gets taxed.</p>
       </div>
       <div class="whitecard">
         <h2>Example</h2>
         <table class="otd">
-          <caption>A $10,000 truck, no trade-in, typical county</caption>
+          <caption>A {short(SALE.examplePrice)} truck, no trade-in, typical county</caption>
           <tbody>
-            <tr><th scope="row">Sale price</th><td>$10,000.00</td></tr>
-            <tr><th scope="row">Doc fee</th><td>$489.00</td></tr>
-            <tr><th scope="row">Florida sales tax (6%)</th><td>$629.34</td></tr>
-            <tr><th scope="row">County tax</th><td>$50.00</td></tr>
-            <tr><th scope="row">Tag and title estimate</th><td>$125.00</td></tr>
-            <tr class="total"><th scope="row">Due at purchase</th><td>$11,293.34</td></tr>
+            <tr><th scope="row">Sale price</th><td>{money(SALE.examplePrice)}</td></tr>
+            <tr><th scope="row">Doc fee</th><td>{money(DOC_FEE)}</td></tr>
+            <tr><th scope="row">Florida sales tax ({taxPct})</th><td>{money(tax)}</td></tr>
+            <tr><th scope="row">County tax</th><td>{money(SALE.countyTaxUsual)}</td></tr>
+            <tr><th scope="row">Tag and title estimate</th><td>{money(SALE.tagTitleDeposit)}</td></tr>
+            <tr class="total"><th scope="row">Due at purchase</th><td>{money(due)}</td></tr>
           </tbody>
         </table>
         <p class="small">An example only. Ask us for the number on the truck you want.</p>
@@ -39,14 +47,102 @@ import { usd } from '../lib/text';
     <div class="cols">
       <div>
         <h2>Tag and title: you may owe more at pickup</h2>
-        <p>We don’t know the exact government fees on the day you buy, so we collect $125 then. The actual fees are often higher.</p>
+        <p>We don’t know the exact government fees on the day you buy, so we collect {short(SALE.tagTitleDeposit)} then. The actual fees are often higher.</p>
         <p><strong>You pay the difference when you come back for your hard plate and title, usually 21 to 30 days later.</strong></p>
-        <p>Total tag and title fees can run as high as about $420 (that total includes the $125). That is most likely if you don’t have a usable tag to transfer, or your tag is expired or due for renewal soon. Registration fees usually depend on the weight of the vehicle.</p>
+        <p>Total tag and title fees can run as high as about {short(SALE.tagTitleHigh)} (that total includes the {short(SALE.tagTitleDeposit)}). That is most likely if you don’t have a usable tag to transfer, or your tag is expired or due for renewal soon. Registration fees usually depend on the weight of the vehicle.</p>
       </div>
       <div>
         <h2>Buying from out of state?</h2>
-        <p>You pay no Florida county tax and no Florida tag or title fees. Florida sales tax is up to 6%: it can be lower if your home state’s rate is lower. You register the vehicle in your home state.</p>
+        <p>You pay no Florida county tax and no Florida tag or title fees. Florida sales tax is up to {taxPct}: it can be lower if your home state’s rate is lower. You register the vehicle in your home state.</p>
       </div>
+    </div>
+    <h2>How tag and title fees are figured</h2>
+    <p>For buyers who register in Florida.</p>
+    <div class="cols">
+      <div class="whitecard">
+        <h3>Title (state fees)</h3>
+        <table class="otd">
+          <tbody>
+            <tr><th scope="row">Florida title transfer, including branch fee</th><td>{money(titleBase)}</td></tr>
+            <tr><th scope="row">Financed (lien). The title stays electronic with the lender</th><td>+{money(TITLE.lien)}</td></tr>
+            <tr><th scope="row">Paper title printed right away (cash buyers)</th><td>+{money(TITLE.fastPaperTitle)}</td></tr>
+            <tr><th scope="row">Title from another state</th><td>+{money(TITLE.outOfStateTitle)}</td></tr>
+            <tr><th scope="row">Late: filed {TITLE.lateAfterDays} days or more after purchase</th><td>+{money(TITLE.lateFiling)}</td></tr>
+            <tr><th scope="row">Title service fee, once per deal (paid to the title service, not the state)</th><td>{money(TITLE.serviceFee)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="whitecard">
+        <h3>Plate</h3>
+        <table class="otd">
+          <tbody>
+            <tr><th scope="row">New metal plate</th><td>{money(PLATE.newPlate)}</td></tr>
+            <tr><th scope="row">County fee</th><td>{money(PLATE.countyFee)}</td></tr>
+            <tr><th scope="row">Moving your plate to a heavy truck, in place of a new plate (light vehicles don’t pay this)</th><td>{money(PLATE.transferHeavy)}</td></tr>
+            <tr><th scope="row">First Florida plate on a light vehicle (under 5,000 lbs net), one time</th><td>{money(PLATE.lightInitialRegistration)}</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Trucks and vans over 5,000 lbs, and anyone transferring a Florida plate, don’t pay the first-plate fee.</p>
+      </div>
+    </div>
+    <h2>Registration by weight</h2>
+    <p>Registration is charged by the month for the time left until it expires. The yearly amounts are below, plus small state add-on fees, about {short(PLATE.addOnsLow)} to {short(PLATE.addOnsHigh)} on most of our units.</p>
+    <div class="cols">
+      <div class="whitecard">
+        <table class="otd">
+          <caption>Trucks and vans over 5,000 lbs net weight, by GVW (on the door sticker)</caption>
+          <thead><tr><th scope="col">GVW in lbs</th><th scope="col" class="num">Per year</th></tr></thead>
+          <tbody>
+            {HEAVY_BY_GVW.map(([w, n]) => <tr><th scope="row">{w}</th><td>{money(n)}</td></tr>)}
+            <tr><th scope="row">Heavier</th><td>Ask us</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="whitecard">
+        <table class="otd">
+          <caption>Light vehicles (under 5,000 lbs net weight), by net weight</caption>
+          <thead><tr><th scope="col">Net weight</th><th scope="col" class="num">Per year</th></tr></thead>
+          <tbody>
+            {LIGHT_BY_NET.map(([w, n]) => <tr><th scope="row">{w}</th><td>{money(n)}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h2>Examples</h2>
+    <p>A heavy van, GVW 8,600, with 3 months left on the registration.</p>
+    <div class="cols three">
+      {EXAMPLES.map((ex) => (
+        <div class="whitecard">
+          <table class="otd">
+            <caption>{ex.name}</caption>
+            <tbody>
+              {ex.lines.map(([k, n]) => <tr><th scope="row">{k}</th><td>{money(n)}</td></tr>)}
+              <tr class="total"><th scope="row">Tag and title total</th><td>{money(ex.lines.reduce((t, [, n]) => t + n, 0))}</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Example only, yours depends on weight and timing.</p>
+        </div>
+      ))}
+    </div>
+    <h2>What changes the number</h2>
+    <ul class="squares">
+      <li><strong>Your existing tag:</strong> give us the tag number before we file, or we register a new plate. A new plate costs more than a transfer.</li>
+      <li><strong>Late paperwork:</strong> {TITLE.lateAfterDays} days or more adds {short(TITLE.lateFiling)}.</li>
+      <li><strong>Out-of-state title:</strong> adds {short(TITLE.outOfStateTitle)}.</li>
+      <li><strong>A lien:</strong> adds {short(TITLE.lien)}.</li>
+      <li><strong>First plate on a light vehicle:</strong> adds {short(PLATE.lightInitialRegistration)}.</li>
+      <li><strong>Time of year:</strong> buying late in the year can make the first registration bill bigger.</li>
+    </ul>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Why aren’t tag and title paid in full at signing?</summary><p>We don’t know the exact government fees that day. We collect {short(SALE.tagTitleDeposit)} and you pay any balance when you pick up.</p></details>
+      <details><summary>Do I have to go to the DMV?</summary><p>No. We file the paperwork, and you come back to us for your plate and title.</p></details>
+      <details><summary>How long until my plate comes in?</summary><p>Usually 21 to 30 days.</p></details>
+      <details><summary>Can I use my old plate?</summary><p>You can move an existing Florida plate to the vehicle you buy. Give us the tag number before we file.</p></details>
+      <details><summary>Do I get a paper title if I finance?</summary><p>No. A financed title stays electronic with the lender.</p></details>
+      <details><summary>Why is the amount different for each buyer?</summary><p>It depends on the vehicle’s weight, the time of year, whether you have a plate to move, whether there is a lien, and where the title comes from.</p></details>
+      <details><summary>What is the {short(TITLE.serviceFee)} title service fee?</summary><p>A flat fee per deal, paid to the title service that handles the filing. It does not go to the state.</p></details>
+      <details><summary>What happens if my paperwork is late?</summary><p>If it is filed {TITLE.lateAfterDays} days or more after purchase, the state adds {short(TITLE.lateFiling)}.</p></details>
     </div>
     <div class="callbox">
       <p><strong>Want the number for a specific truck?</strong><br />Call or text us, then come see it.</p>
