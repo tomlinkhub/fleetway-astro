@@ -11,11 +11,11 @@ const preset: string = import.meta.env.PUBLIC_CLOUDINARY_PRESET ?? '';
 const titles = ['I have the title', "It's financed", 'Not sure'];
 const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
 ---
-<Base title="Trade-In Form | Fleet Way / Autos By Tom, Largo FL" description="Tell us about your trade-in: vehicle, miles, condition and photos. We still need to see and drive it to give you a real number." path="/trade/" jsonld={siteGraph()}>
+<Base title="Trade-In Form | Fleet Way / Autos By Tom, Largo FL" description="Tell us about your trade-in: vehicle, miles, condition and photos. We still need to see and drive it to give you a real number." path="/trade/" noindex jsonld={siteGraph()}>
   <div class="wrap trade">
     <div class="pagehead">
       <h1>Trade-in form</h1>
-      <p>Tell us about your trade so we can look it up before you come in. We still need to see it and drive it to give you a real number.</p>
+      <p>Tell us about your trade so we can look it up before you come in. We still need to see it and drive it to give you a real number. Please fill in everything; only email is optional.</p>
     </div>
     {!action ? (
       <p class="panel">Text photos, mileage and VIN to <a href={smsHref("Hi, I have a trade-in. VIN and mileage: ")}>{SITE.phone}</a>.</p>
@@ -33,16 +33,16 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
         </fieldset>
         <fieldset>
           <legend>Your vehicle</legend>
-          <label>VIN (optional)<input name="vin" maxlength="17" autocapitalize="characters" autocomplete="off" aria-describedby="vin-help" /></label>
+          <label>VIN<input name="vin" required minlength="11" maxlength="17" autocapitalize="characters" autocomplete="off" aria-describedby="vin-help" /></label>
           <p class="hint" id="vin-help">On the driver door jamb, the dash by the windshield, or your registration.</p>
           <div class="two">
-            <label>Year<input name="year" inputmode="numeric" maxlength="4" required /></label>
+            <label>Year<input name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="4-digit year" required /></label>
             <label>Make<input name="make" maxlength="40" required /></label>
             <label>Model<input name="model" maxlength="40" required /></label>
           </div>
           <div class="two">
-            <label>Trim (optional)<input name="trim" maxlength="40" /></label>
-            <label>Miles<input name="miles" inputmode="numeric" maxlength="9" required /></label>
+            <label>Trim (or “not sure”)<input name="trim" maxlength="40" required /></label>
+            <label>Miles<input name="miles" inputmode="numeric" pattern=".*[0-9].*" title="Enter the miles as a number" maxlength="9" required /></label>
           </div>
         </fieldset>
         <fieldset>
@@ -52,23 +52,23 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
         </fieldset>
         <fieldset>
           <legend>Condition</legend>
-          <label>Any issues or problems?<textarea name="issues" rows="3" maxlength="1000"></textarea></label>
-          <label>Service history: recent work, oil changes, records<textarea name="service" rows="3" maxlength="1000"></textarea></label>
+          <label>Any issues or problems? (type “none” if none)<textarea name="issues" rows="3" maxlength="1000" required></textarea></label>
+          <label>Service history: recent work, oil changes, records (type “none” if none)<textarea name="service" rows="3" maxlength="1000" required></textarea></label>
         </fieldset>
         <fieldset>
           <legend>Any accidents?</legend>
-          <div class="opts">{['No', 'Yes', 'Not sure'].map((t) => <label><input type="radio" name="accidents" value={t} /> {t}</label>)}</div>
+          <div class="opts">{['No', 'Yes', 'Not sure'].map((t) => <label><input type="radio" name="accidents" value={t} required /> {t}</label>)}</div>
           <label data-accident hidden>What happened?<textarea name="accidentDetails" rows="2" maxlength="1000"></textarea></label>
         </fieldset>
         <fieldset>
           <legend>How many owners?</legend>
-          <div class="opts">{owners.map((t) => <label><input type="radio" name="owners" value={t} /> {t}</label>)}</div>
+          <div class="opts">{owners.map((t) => <label><input type="radio" name="owners" value={t} required /> {t}</label>)}</div>
         </fieldset>
         {cloud && preset && (
           <fieldset>
-            <legend>Photos and video (optional)</legend>
+            <legend>Photos and video</legend>
             <label>Outside all four sides, interior, dash with the engine running, tires. Videos up to 100 MB, photos up to 10 MB.
-              <input type="file" accept="image/*,video/*" multiple data-files /></label>
+              <input type="file" accept="image/*,video/*" multiple required data-files /></label>
             <ul class="files" data-list></ul>
           </fieldset>
         )}
@@ -98,13 +98,15 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
         var n = k.toLowerCase(); E[n].value = q.get(n) || q.get('prefill_' + k) || '';
       });
       function sync() {
-        f.querySelector('[data-payoff]').hidden = E.title.value !== "It's financed";
-        f.querySelector('[data-accident]').hidden = E.accidents.value !== 'Yes';
+        var financed = E.title.value === "It's financed", crashed = E.accidents.value === 'Yes';
+        f.querySelector('[data-payoff]').hidden = !financed; E.payoff.required = financed;
+        f.querySelector('[data-accident]').hidden = !crashed; E.accidentDetails.required = crashed;
       }
       f.addEventListener('change', sync); sync();
       function tooBig(x) { return x.size > (x.type.indexOf('video') === 0 ? 100 : 10) * 1048576; }
       function draw() {
         list.textContent = '';
+        input.required = !picked.some(function (x) { return !tooBig(x); });
         picked.forEach(function (x, i) {
           var li = document.createElement('li'), b = document.createElement('button');
           li.textContent = x.name + (tooBig(x) ? ' is too big and will not be sent. ' : ' ');
@@ -143,6 +145,7 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
             return upload(file).then(function (u) { if (u) urls.push(u); else missed++; });
           });
         }, Promise.resolve()).then(function () {
+          if (files.length && !urls.length) throw new Error('no uploads');
           out.textContent = 'Sending…';
           urls.forEach(function (u, i) { body.append('files[' + i + '][url]', u); });
           return fetch(f.action, { method: 'POST', body: body });

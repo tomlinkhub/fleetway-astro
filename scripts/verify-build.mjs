@@ -81,7 +81,8 @@ for (const f of htmlFiles) {
   const robots = h.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? '';
   const isNoindexPage = name.startsWith('/404') || (name.startsWith('/financing') && !/financing/.test(h));
   if (staging && !robots.startsWith('noindex')) seoBad.push(`${name}: staging must be noindex`);
-  if (!staging && soldPaths.has(name)) { if (robots !== 'noindex, follow') seoBad.push(`${name}: sold page must be noindex, follow (got ${robots})`); }
+  // Sold units and the staff-sent trade-in form stay out of search.
+  if (!staging && (soldPaths.has(name) || name.startsWith('/trade'))) { if (robots !== 'noindex, follow') seoBad.push(`${name}: must be noindex, follow (got ${robots})`); }
   else if (!staging && !name.startsWith('/404') && robots !== 'index, follow') seoBad.push(`${name}: robots=${robots}`);
   void isNoindexPage;
 }
