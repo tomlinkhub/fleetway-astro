@@ -47,6 +47,9 @@ Quirks that must keep working:
 - Posts to the existing Make scenario "Trade-In Page | Website form to Leads" (7508479; don't modify) with the old site's field names; keeps `?name=&phone=&email=` / `prefill_*` prefill and the `/trade` address, which texted links use.
 - Build variables: `PUBLIC_TRADE_FORM_URL`, `PUBLIC_CLOUDINARY_CLOUD`, `PUBLIC_CLOUDINARY_PRESET`. The scenario has no consent field, so "OK to text: YES/NO" is appended to `issues`.
 
+## Sell page (`/sell/`)
+- Same form as `/trade/` (`src/components/VehicleForm.astro`) plus asking price, runs and drives, and city. It posts to the same Make trade-in scenario, which has no fields for those: they lead the `issues` text, starting "SELL REQUEST (not a trade-in)". The lead's source still reads "Trade-In Form".
+
 ## Safety
 - Never commit secrets, API keys, or webhook/deploy-hook URLs. `.env` is gitignored; `.env.example` holds names only.
 - Never modify Make scenarios. Do not touch the old GitHub Pages repo.

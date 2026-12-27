@@ -295,6 +295,7 @@ section.block h2{margin-bottom:.7em}
 /* trade-in form */
 /* heading and form share one centred column */
 .wrap.trade{max-width:812px}
+.trade .q{margin:0 0 4px;font-weight:700}
 .trade .lf{margin-top:0}
 .trade fieldset{border:0;padding:0;margin:0 0 10px;display:grid;gap:12px;min-width:0}
 .trade legend{font-family:var(--font-head);font-weight:700;font-size:1.3rem;padding:0;margin-bottom:10px}
