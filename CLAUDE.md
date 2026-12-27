@@ -42,6 +42,7 @@ Quirks that must keep working:
 - Don't submit test leads without the owner's OK: a real submission writes a live lead and texts staff.
 
 ## Trade-in page (`/trade/`)
+- A 17-character VIN is decoded in the browser by NHTSA vPIC (year/make/model). vPIC seldom knows trim and offers no list, so the dropdown uses `trimLists` in `trade.astro` + "Other or not sure".
 - Sent by staff only, to far-away buyers or ones who push for a number first; normally buyers are invited to the lot. Never link it from site pages, nav or sitemap; it is `noindex`. Everything is required except email (the text-consent box stays optional).
 - Posts to the existing Make scenario "Trade-In Page | Website form to Leads" (7508479; don't modify) with the old site's field names; keeps `?name=&phone=&email=` / `prefill_*` prefill and the `/trade` address, which texted links use.
 - Build variables: `PUBLIC_TRADE_FORM_URL`, `PUBLIC_CLOUDINARY_CLOUD`, `PUBLIC_CLOUDINARY_PRESET`. The scenario has no consent field, so "OK to text: YES/NO" is appended to `issues`.

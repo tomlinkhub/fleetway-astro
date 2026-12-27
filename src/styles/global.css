@@ -305,3 +305,4 @@ section.block h2{margin-bottom:.7em}
 .trade .files{margin:0;padding-left:18px;overflow-wrap:anywhere}
 .trade .files button{min-height:32px;padding:2px 12px;margin:2px 0;font:inherit;cursor:pointer}
 .trade input[type=file]{font-weight:400}
+.trade select{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 12px;border:1px solid #5b6370;border-radius:8px;font:inherit;background:#fff;color:#14181f}

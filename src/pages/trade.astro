@@ -9,6 +9,26 @@ const action: string = import.meta.env.PUBLIC_TRADE_FORM_URL ?? '';
 const cloud: string = import.meta.env.PUBLIC_CLOUDINARY_CLOUD ?? '';
 const preset: string = import.meta.env.PUBLIC_CLOUDINARY_PRESET ?? '';
 const titles = ['I have the title', "It's financed", 'Not sure'];
+// Trim choices per model: the VIN decoder rarely knows the trim and never offers a list.
+const FORD_HD = ['XL', 'XLT', 'Lariat', 'King Ranch', 'Platinum', 'Limited'];
+const RAM = ['Tradesman', 'ST', 'SLT', 'Big Horn', 'Lone Star', 'Laramie', 'Laramie Longhorn', 'Power Wagon', 'Limited'];
+const trimLists: [make: string, model: string, trims: string[]][] = [
+  ['ford', '^f-?150', ['XL', 'STX', 'XLT', 'Lariat', 'King Ranch', 'Platinum', 'Limited', 'Raptor']],
+  ['ford', '^f-?[2-5]50', FORD_HD],
+  ['ford', '^transit connect', ['XL', 'XLT', 'Titanium']],
+  ['ford', '^transit', ['Base', 'XL', 'XLT']],
+  ['ford', '^(e-?[1-4]50|econoline)', ['Cargo', 'Commercial', 'Recreational', 'XL', 'XLT', 'Cutaway']],
+  ['ford', '^ranger', ['XL', 'XLT', 'Sport', 'Lariat']],
+  ['chevrolet', '^silverado', ['Work Truck', 'LS', 'Custom', 'LT', 'RST', 'LTZ', 'High Country']],
+  ['chevrolet', '^express', ['Cargo', 'LS', 'LT']],
+  ['chevrolet', '^colorado', ['Work Truck', 'LT', 'Z71', 'ZR2']],
+  ['gmc', '^sierra', ['Base', 'SLE', 'Elevation', 'SLT', 'AT4', 'Denali']],
+  ['gmc', '^savana', ['Cargo', 'LS', 'LT']],
+  ['gmc', '^canyon', ['Base', 'SLE', 'SLT', 'Denali']],
+  ['(ram|dodge)', '^(ram )?[1-5]500', RAM],
+  ['nissan', '^frontier', ['S', 'SV', 'PRO-4X', 'SL']],
+  ['toyota', '^tacoma', ['SR', 'SR5', 'TRD Sport', 'TRD Off-Road', 'Limited']],
+];
 const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
 ---
 <Base title="Trade-In Form | Fleet Way / Autos By Tom, Largo FL" description="Tell us about your trade-in: vehicle, miles, condition and photos. We still need to see and drive it to give you a real number." path="/trade/" noindex jsonld={siteGraph()}>
@@ -21,7 +41,7 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
       <p class="panel">Text photos, mileage and VIN to <a href={smsHref("Hi, I have a trade-in. VIN and mileage: ")}>{SITE.phone}</a>.</p>
     ) : (
     <>
-      <form class="lf panel" method="post" action={action} data-trade data-cloud={cloud} data-preset={preset} data-phone={SITE.phone}>
+      <form class="lf panel" method="post" action={action} data-trade data-cloud={cloud} data-preset={preset} data-phone={SITE.phone} data-trims={JSON.stringify(trimLists)}>
         <div class="hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <fieldset>
           <legend>You</legend>
@@ -34,14 +54,18 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
         <fieldset>
           <legend>Your vehicle</legend>
           <label>VIN<input name="vin" required minlength="11" maxlength="17" autocapitalize="characters" autocomplete="off" aria-describedby="vin-help" /></label>
-          <p class="hint" id="vin-help">On the driver door jamb, the dash by the windshield, or your registration.</p>
+          <p class="hint" id="vin-help">On the driver door jamb, the dash by the windshield, or your registration. Enter it and we fill in the year, make and model.</p>
+          <p class="hint" role="status" data-vin-status></p>
           <div class="two">
             <label>Year<input name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="4-digit year" required /></label>
             <label>Make<input name="make" maxlength="40" required /></label>
             <label>Model<input name="model" maxlength="40" required /></label>
           </div>
           <div class="two">
-            <label>Trim (or “not sure”)<input name="trim" maxlength="40" required /></label>
+            <div>
+              <label data-trim-pick hidden>Trim<select></select></label>
+              <label data-trim-text>Trim (or “not sure”)<input name="trim" maxlength="40" required /></label>
+            </div>
             <label>Miles<input name="miles" inputmode="numeric" pattern=".*[0-9].*" title="Enter the miles as a number" maxlength="9" required /></label>
           </div>
         </fieldset>
@@ -92,6 +116,52 @@ const owners = ['1 (me)', '2', '3', '4 or more', 'Not sure'];
       var E = f.elements, out = f.querySelector('.lf-status'), btn = f.querySelector('button[type=submit]');
       var done = document.querySelector('[data-done]'), input = f.querySelector('[data-files]'), list = f.querySelector('[data-list]');
       var cloud = f.getAttribute('data-cloud'), preset = f.getAttribute('data-preset'), picked = [];
+      // VIN -> year/make/model and trim choices, from the free NHTSA decoder. Typing still works if it fails.
+      var pick = f.querySelector('[data-trim-pick]'), sel = pick.querySelector('select'), trimText = f.querySelector('[data-trim-text]');
+      var vinOut = f.querySelector('[data-vin-status]'), asked = '';
+      function nice(m) { return /^(GMC|BMW|RAM|MINI)$/i.test(m) ? m.toUpperCase() : m.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
+      var lists = JSON.parse(f.getAttribute('data-trims'));
+      function trimChoices(make, model, decoded) {
+        var row = lists.filter(function (l) { return new RegExp('^' + l[0] + '$', 'i').test(make) && new RegExp(l[1], 'i').test(model); })[0];
+        var found = decoded.join('/').split('/').map(function (t) { return t.trim(); }).filter(Boolean);
+        var list = row ? row[2] : found.filter(function (t, i) { return found.indexOf(t) === i; });
+        var guess = list.filter(function (o) { return found.some(function (t) { return t.toLowerCase() === o.toLowerCase(); }); })[0] || '';
+        trims(list);
+        if (guess) { sel.value = guess; E.trim.value = guess; }
+      }
+      function trims(list) {
+        sel.textContent = ''; E.trim.value = '';
+        pick.hidden = !list.length; sel.required = list.length > 0; trimText.hidden = list.length > 0;
+        if (!list.length) return;
+        [['', 'Choose a trim']].concat(list.map(function (t) { return [t, t]; }), [['other', 'Other or not sure']]).forEach(function (o) {
+          var el = document.createElement('option'); el.value = o[0]; el.textContent = o[1]; sel.appendChild(el);
+        });
+      }
+      sel.addEventListener('change', function () {
+        var other = sel.value === 'other';
+        trimText.hidden = !other; E.trim.value = other ? '' : sel.value;
+        if (other) E.trim.focus();
+      });
+      E.vin.addEventListener('input', function () {
+        var vin = E.vin.value.replace(/[^a-z0-9]/gi, '').toUpperCase();
+        if (vin.length !== 17 || vin === asked) return;
+        asked = vin; vinOut.textContent = 'Looking up your VIN…';
+        fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/' + vin + '?format=json')
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (vin !== asked) return;
+            var d = (j.Results || [])[0] || {};
+            if (!d.ModelYear || !d.Make || !d.Model) throw new Error('unknown');
+            E.year.value = d.ModelYear; E.make.value = nice(d.Make); E.model.value = d.Model;
+            trimChoices(d.Make, d.Model, [d.Trim || '', d.Trim2 || '']);
+            vinOut.textContent = 'Found: ' + d.ModelYear + ' ' + nice(d.Make) + ' ' + d.Model + '. Please check it and the trim.';
+          })
+          .catch(function () {
+            if (vin !== asked) return;
+            asked = ''; trims([]);
+            vinOut.textContent = 'We could not read that VIN. Please fill in the details below.';
+          });
+      });
       // Links we text to leads carry ?name=&phone=&email= (or prefill_Name etc).
       var q = new URLSearchParams(location.search);
       ['Name', 'Phone', 'Email'].forEach(function (k) {
