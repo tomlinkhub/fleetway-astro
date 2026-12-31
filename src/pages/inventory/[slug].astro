@@ -25,6 +25,8 @@ const { v } = Astro.props as { v: Vehicle };
 const inv = await getInventory();
 const desc = getDescription(v);
 const sold = v.status === 'Sold';
+const soon = v.status === 'Coming Soon';
+const financing = v.status === 'Active' && canShowFinancing(v);
 const ask = !sold && Boolean(import.meta.env.PUBLIC_LEAD_FORM_URL);
 const others = inv.all.filter((o) => o.status === 'Active' && o.stock !== v.stock && o.segment === v.segment);
 const sameKind = others.filter((o) => (v.category ? o.category === v.category : true));
@@ -57,7 +59,7 @@ const specs: [string, string | null][] = [
   ['Condition', v.condition || null],
 ];
 ---
-<Base title={vdpTitle(v)} description={desc.meta} path={v.path} jsonld={vehicleGraph(v)} noindex={sold} promo={!sold && canShowFinancing(v)}>
+<Base title={vdpTitle(v)} description={desc.meta} path={v.path} jsonld={vehicleGraph(v)} noindex={sold} promo={financing}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/inventory/">Inventory</a> › {v.name}</nav>
     {sold && (
@@ -77,7 +79,8 @@ const specs: [string, string | null][] = [
           <p class="vstock">Stock #{v.stock}</p>
           <h1>{v.name}</h1>
           <p class="vsub">{sub && <span class="vbody">{sub}{v.mileage != null && ' · '}</span>}{v.mileage != null && <strong class="vmiles">{num(v.mileage)} miles</strong>}</p>
-          {!sold && (v.price != null ? <p class="vprice"><span class="price lg">{priceLabel(v)}</span></p> : <p class="vprice"><strong>Text for price</strong></p>)}
+          {soon && <p class="vprice soon"><span class="price lg">{priceLabel(v)}</span></p>}
+          {!sold && !soon && (v.price != null ? <p class="vprice"><span class="price lg">{priceLabel(v)}</span></p> : <p class="vprice"><strong>Text for price</strong></p>)}
           {!sold && v.price != null && <p class="fee"><a href="/out-the-door/">{feeNote}</a></p>}
         </div>
         <div class="vact">
@@ -88,7 +91,7 @@ const specs: [string, string | null][] = [
               <a class="btn alt" href={smsHref(smsBody)}>Text about this unit</a>
             </div>
           )}
-          {!sold && canShowFinancing(v) && <p class="vfin">Financing is available on this unit. <a href="/financing/">How it works</a></p>}
+          {financing && <p class="vfin">Financing is available on this unit. <a href="/financing/">How it works</a></p>}
         </div>
       </aside>
       <div class="vleft">

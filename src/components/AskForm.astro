@@ -7,7 +7,7 @@ import { SITE, askMessage } from '../config/site';
 interface Props { v: Vehicle }
 const { v } = Astro.props;
 const action: string = import.meta.env.PUBLIC_LEAD_FORM_URL ?? '';
-const line = [v.name, v.price != null ? priceLabel(v) : '', `Stock #${v.stock}`].filter(Boolean).join(' · ');
+const line = [v.name, v.price != null || v.status === 'Coming Soon' ? priceLabel(v) : '', `Stock #${v.stock}`].filter(Boolean).join(' · ');
 ---
 <section class="ask" id="ask" aria-labelledby="ask-h">
     <h2 id="ask-h">Ask about this unit</h2>

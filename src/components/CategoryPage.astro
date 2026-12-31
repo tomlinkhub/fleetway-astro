@@ -20,7 +20,7 @@ const { title, h1, intro, description, path, vehicles, feeBanner = false } = Ast
         <a class="btn alt" href={smsHref('Hi, what do you have in stock?')}>Text us</a>
       </div>
     </div>
-    <p class="stock">{vehicles.length} unit{vehicles.length === 1 ? '' : 's'} in stock</p>
+    <p class="stock">{vehicles.length} unit{vehicles.length === 1 ? '' : 's'}</p>
     <h2 class="sr">Vehicles</h2>
     <VehicleGrid vehicles={vehicles} />
   </div>

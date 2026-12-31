@@ -7,7 +7,8 @@ import { usd } from './text.ts';
 export const postedPrice = (v: Pick<Vehicle, 'price'>): number | null => v.price;
 /** Price + doc fee (matches Airtable "All-In Price"); used only where the fee is shown explicitly. */
 export const allInPrice = (v: Pick<Vehicle, 'price'>): number | null => (v.price == null ? null : v.price + DOC_FEE);
-export const priceLabel = (v: Pick<Vehicle, 'price'>): string => (v.price == null ? 'Text for price' : usd(v.price));
+export const priceLabel = (v: Pick<Vehicle, 'price'> & { status?: Vehicle['status'] }): string =>
+  v.status === 'Coming Soon' ? 'Coming soon' : v.price == null ? 'Text for price' : usd(v.price);
 export const feeNote = FEE_NOTE;
 /** JSON-LD Offer.price: plain number string. */
 export const schemaPrice = (v: Pick<Vehicle, 'price'>): string | null => (v.price == null ? null : String(Math.round(v.price)));

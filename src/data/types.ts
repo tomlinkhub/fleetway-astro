@@ -13,7 +13,7 @@ export interface Lot {
 
 export interface Vehicle {
   stock: string;
-  status: 'Active' | 'Sold';
+  status: 'Active' | 'Sold' | 'Coming Soon';
   vin: string;
   year: number;
   make: string;

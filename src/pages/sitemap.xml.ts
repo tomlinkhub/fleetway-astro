@@ -1,9 +1,9 @@
-// The ONLY sitemap (no @astrojs/sitemap). Canonical URLs only; Active units only.
-import { activeUnits } from '../data/inventory';
+// The ONLY sitemap (no @astrojs/sitemap). Canonical URLs only; Active and Coming Soon units.
+import { listedUnits } from '../data/inventory';
 import { CATEGORIES, SHOW_FINANCING, SITE } from '../config/site';
 
 export const GET = async () => {
-  const units = await activeUnits();
+  const units = await listedUnits();
   const today = new Date().toISOString().slice(0, 10);
   const pages: [string, string][] = [
     ['/', '1.0'], ['/inventory/', '0.9'],

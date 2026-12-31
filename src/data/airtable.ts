@@ -13,7 +13,7 @@ export async function loadAirtable(): Promise<Record<string, unknown>[]> {
   do {
     const url = new URL(`https://api.airtable.com/v0/${encodeURIComponent(base)}/${encodeURIComponent(table)}`);
     url.searchParams.set('pageSize', '100');
-    url.searchParams.set('filterByFormula', "OR({Stock Status}='Active',{Stock Status}='Sold')");
+    url.searchParams.set('filterByFormula', "OR({Stock Status}='Active',{Stock Status}='Sold',{Stock Status}='Coming Soon')");
     if (offset) url.searchParams.set('offset', offset);
     const res = await fetch(url, { headers: { Authorization: `Bearer ${key}` } });
     if (!res.ok) throw new Error(`Airtable request failed: HTTP ${res.status}`); // never echo the key/url

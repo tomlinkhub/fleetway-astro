@@ -141,6 +141,15 @@ function generated(v: Vehicle): Block[] {
 const plain = (blocks: Block[]) =>
   blocks.map((b) => (b.t === 'ul' ? b.items.join('. ') : b.text)).join('\n\n');
 
+function withoutPrices(blocks: Block[]): Block[] {
+  const money = /\$\s?\d/;
+  return blocks.flatMap((b): Block[] => {
+    if (b.t === 'ul') { const items = b.items.filter((i) => !money.test(i)); return items.length ? [{ t: 'ul', items }] : []; }
+    const text = b.text.split(/(?<=[.!?])\s+/).filter((s) => !money.test(s)).join(' ');
+    return text ? [{ t: b.t, text }] : [];
+  });
+}
+
 function metaFor(v: Vehicle, blocks: Block[]): string {
   const lead = `${v.name} — ${priceLabel(v)}${v.mileage != null ? `, ${num(v.mileage)} mi` : ''}, Stock #${v.stock}, Largo, FL. `;
   const firstP = blocks.find((b): b is Extract<Block, { t: 'p' }> => b.t === 'p')?.text ?? '';
@@ -171,6 +180,8 @@ export function getDescription(v: Vehicle): Description {
     blocks = generated(v);
     if (tracking) warn('desc-tier3', v.stock);
   }
+  // No dollar figures on a Coming Soon page, even ones typed into the description.
+  if (v.status === 'Coming Soon') blocks = withoutPrices(blocks);
   const d: Description = { tier, blocks, text: plain(blocks), meta: metaFor(v, blocks) };
   cache.set(v, d);
   return d;

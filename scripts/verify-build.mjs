@@ -11,6 +11,8 @@ const dist = join(root, 'dist');
 const staging = (process.env.SITE_ENV ?? '').toLowerCase() === 'staging';
 const inv = await getInventory();
 const active = inv.all.filter((v) => v.status === 'Active');
+const listed = inv.all.filter((v) => v.status !== 'Sold');
+const soon = inv.all.filter((v) => v.status === 'Coming Soon');
 let failed = 0;
 const ok = (name, cond, detail = '') => {
   console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${!cond && detail ? `\n        ${detail}` : ''}`);
@@ -59,11 +61,19 @@ const commercialPages = ['index.html', ...commercialKeys.map((k) => `${k}/index.
 const leaks = commercialPages.flatMap((p) => cardStocks(read(p)).filter((s) => carsSet.has(s)).map((s) => `${p}:${s}`));
 ok('Cars & SUVs never on home / commercial category pages', leaks.length === 0, leaks.join(','));
 const typed = [...commercialKeys.filter((k) => k !== 'under-10k'), 'cars-suvs'].flatMap((k) => cardStocks(read(`${k}/index.html`)));
-const unlisted = active.filter((v) => !typed.includes(v.stock)).map((v) => v.stock);
-ok('every active unit is in exactly one type category', unlisted.length === 0 && new Set(typed).size === typed.length, `unlisted: ${unlisted}`);
+const unlisted = listed.filter((v) => !typed.includes(v.stock)).map((v) => v.stock);
+ok('every listed unit is in exactly one type category', unlisted.length === 0 && new Set(typed).size === typed.length, `unlisted: ${unlisted}`);
 const carsPage = new Set(cardStocks(read('cars-suvs/index.html')));
-ok('/cars-suvs lists exactly the Cars & SUVs units', carsPage.size === [...carsSet].filter((s) => active.some((v) => v.stock === s)).length && [...carsPage].every((s) => carsSet.has(s)));
-ok('/inventory lists all active units', new Set(cardStocks(read('inventory/index.html'))).size === active.length);
+ok('/cars-suvs lists exactly the Cars & SUVs units', carsPage.size === [...carsSet].filter((s) => listed.some((v) => v.stock === s)).length && [...carsPage].every((s) => carsSet.has(s)));
+ok('/inventory lists all active and coming soon units', new Set(cardStocks(read('inventory/index.html'))).size === listed.length);
+const soonBad = soon.filter((v) => {
+  const h = read(`inventory/${v.slug}/index.html`);
+  const main = h.slice(h.indexOf('<div class="vdp"'), h.indexOf('<h2>More like this'));
+  // Astro writes an empty data-price as a bare attribute.
+  const card = read('inventory/index.html').match(new RegExp(`<article class="vcard"[^>]*data-stock="${v.stock}"[^>]*>`))?.[0] ?? '';
+  return v.price != null || !/ data-price(="")? /.test(card) || /"@type":"Offer"/.test(h) || /\$\d/.test(visible(main)) || !/Coming soon/.test(main) || feedText.includes(v.path) || read('index.html').includes(`href="${v.path}"`);
+});
+ok(`Coming Soon units (${soon.length}): tagged, no price, not in feed or homepage rotation`, soonBad.length === 0, soonBad.map((v) => v.stock).join(', '));
 ok('no /box-trucks route', !existsSync(join(dist, 'box-trucks')));
 const u10 = cardStocks(read('under-10k/index.html'));
 ok('/under-10k only < $10,000 and shows fee note up top', u10.every((s) => (active.find((v) => v.stock === s)?.price ?? Infinity) < 10000) && /\+\$489 doc fee, plus tax\/tag\/title/.test(read('under-10k/index.html').split('<article')[0]));

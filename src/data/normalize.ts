@@ -23,8 +23,8 @@ export function normalizeRow(input: unknown): Vehicle | null {
   const year = parseInt(r.Year, 10);
   if (!stock || !Number.isFinite(year)) return null;
   const statusRaw = r['Stock Status'].trim().toLowerCase();
-  if (statusRaw !== 'active' && statusRaw !== 'sold') return null; // pending/recon/etc never go public
-  const status = statusRaw === 'sold' ? 'Sold' : 'Active';
+  if (!['active', 'sold', 'coming soon'].includes(statusRaw)) return null; // pending/recon/etc never go public
+  const status = statusRaw === 'sold' ? 'Sold' : statusRaw === 'coming soon' ? 'Coming Soon' : 'Active';
 
   const make = titleMake(r.Make);
   const model = titleModel(r.Model);
@@ -33,7 +33,8 @@ export function normalizeRow(input: unknown): Vehicle | null {
   const { segment, category } = classify(stock, r['Vehicle Type'], r['Config B'], r['Short Name']);
   const bodyLabel =
     [r['Config A'], r['Config B']].filter(Boolean).map((s) => titleWords(s)).join(' · ') || titleWords(r['Vehicle Type']);
-  const price = parseMoney(r.Price);
+  // Coming Soon trucks never carry a price (owner request), so nothing downstream can show one.
+  const price = status === 'Coming Soon' ? null : parseMoney(r.Price);
   if (price == null && status === 'Active') warn('price-missing', stock);
   const badges = r['Carfax Badges'].split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
   const slug = slugify(year, r.Make, r.Model, r.Trim, stock);

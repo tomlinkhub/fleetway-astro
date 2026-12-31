@@ -2,20 +2,21 @@
 import Steps from '../components/Steps.astro';
 import { num } from '../lib/text';
 import Base from '../layouts/Base.astro';
-import { activeUnits, commercialUnits } from '../data/inventory';
+import { listedUnits, commercialUnits } from '../data/inventory';
 import { priceLabel } from '../lib/pricing';
 import { CATEGORIES, SITE, smsHref, telHref } from '../config/site';
 import { inCategory } from '../lib/segments';
 import { siteGraph } from '../lib/jsonld';
 
 const commercial = await commercialUnits();
-const active = await activeUnits();
+const listed = await listedUnits();
 // One photo tile per category, each showing a unit in it (no repeats when avoidable).
 // "All inventory" is deliberately photo-free so it reads as a button, not another category.
 const used = new Set<string>();
 const tiles = CATEGORIES.map((c) => {
-  const units = active.filter((v) => inCategory(v, c.key));
-  const withPhoto = units.filter((u) => u.photos.length);
+  const units = listed.filter((v) => inCategory(v, c.key));
+  // Tile photos and the rotation only show trucks that are for sale now.
+  const withPhoto = units.filter((u) => u.status === 'Active' && u.photos.length);
   const pick = withPhoto.find((u) => !used.has(u.stock)) ?? withPhoto[0];
   if (pick) used.add(pick.stock);
   return { label: c.label, href: c.path, count: units.length, photo: pick?.photos[0].card };
@@ -79,7 +80,7 @@ const miles = (v: (typeof slides)[number]) => (v.mileage != null ? `${num(v.mile
           </a>
         ))}
         <a class="tile all" href="/inventory/">
-          <b>{active.length}</b><strong>All inventory</strong><span>See every unit →</span>
+          <b>{listed.length}</b><strong>All inventory</strong><span>See every unit →</span>
         </a>
       </div>
     </div>

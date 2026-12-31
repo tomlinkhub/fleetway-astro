@@ -344,3 +344,5 @@ section.block h2{margin-bottom:.7em}
 .otd .total th,.otd .total td{font-weight:800;font-size:1.15rem;border-bottom:0}
 .callbox .cta-row{flex:0 0 auto;margin:0}
 .vsum .fee a{color:inherit;text-decoration:underline}
+.vside .vprice.soon{margin-bottom:12px}
+.vside .vprice.soon .price.lg{font-size:2.4rem}

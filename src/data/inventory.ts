@@ -55,6 +55,8 @@ async function load(): Promise<Inventory> {
 }
 
 export const getInventory = (): Promise<Inventory> => (g[KEY] ??= load());
+/** Shown in listings: for sale now, plus Coming Soon (no price). */
+export const listedUnits = async () => (await getInventory()).all.filter((v) => v.status !== 'Sold');
 export const activeUnits = async () => (await getInventory()).all.filter((v) => v.status === 'Active');
 export const commercialUnits = async () => (await activeUnits()).filter((v) => v.segment === 'commercial');
-export const carsSuvsUnits = async () => (await activeUnits()).filter((v) => v.segment === 'cars-suvs');
+export const carsSuvsUnits = async () => (await listedUnits()).filter((v) => v.segment === 'cars-suvs');
