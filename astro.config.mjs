@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import stockRedirects from './scripts/stock-redirects.mjs';
 
 // Barlow fonts are bundled locally (OFL, src/assets/fonts) so builds never depend on a font CDN.
 const face = (/** @type {string} */ file, /** @type {number} */ weight) => ({
@@ -11,6 +12,7 @@ const face = (/** @type {string} */ file, /** @type {number} */ weight) => ({
 export default defineConfig({
   site: 'https://fleetwaytampabay.com',
   output: 'static',
+  integrations: [stockRedirects()],
   trailingSlash: 'always',
   build: { format: 'directory' },
   fonts: [

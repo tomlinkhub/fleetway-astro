@@ -147,6 +147,11 @@ if (inv.source === 'csv') {
   ok('_redirects: every target exists in dist, no chains', legacy.every((r) => existsSync(join(dist, r[1], 'index.html')) && !sources.has(r[1])));
 }
 ok('_redirects: all 301', red.every((r) => r[2] === '301'));
+const built = read('_redirects').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
+const to = new Map(built.map((r) => [r[0], r]));
+const noShort = active.filter((v) => [`/stock/${v.stock}`, `/stock/${v.stock}/`].some((s) => to.get(s)?.[1] !== v.path || to.get(s)?.[2] !== '302'));
+ok('_redirects: /stock/<number> goes to every active truck (302)', noShort.length === 0, noShort.map((v) => v.stock).join(', '));
+ok('_redirects: unknown /stock/ -> /inventory/, listed after the trucks', built.at(-1).join(' ') === '/stock/* /inventory/ 302' && to.get('/stock')?.[1] === '/inventory/');
 ok('no internal link to /trucks/', htmlFiles.every((f) => !/href="\/trucks\//.test(readFileSync(f, 'utf8'))));
 
 // 8 sitemap + feed
