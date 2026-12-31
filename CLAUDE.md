@@ -35,6 +35,9 @@ Quirks that must keep working:
 - `SITE_ENV=staging` adds `noindex` (also keep `*.workers.dev` out of the index).
 - **Do NOT attach Meta Commerce Manager to `/feeds/meta-catalog.csv` until Phase 2 photo URLs are live.**
 
+## Phone number
+- The site shows and links one number for calls and texts: the Twilio number 727-591-4300 (owner, 2026-12), which forwards calls to Tom's 727-519-5955. Don't put Tom's number back on the site. It is set in `SITE.phone` / `SITE.phoneTel`, plus written out in a few page descriptions.
+
 ## Lead form (VDP)
 - Posts to Make scenario "Fleet Way | Website vehicle form to Leads" (7603156) -> Airtable `Leads` (`Lead Source` = "Website Form", `Status` Open, no `Nurture Phase`, so no automatic customer texts), pings Derek and Tom, posts to Slack.
 - URL comes from the `PUBLIC_LEAD_FORM_URL` Cloudflare build variable. It is visible in page source by design but is never committed. Unset = VDPs have no form.
