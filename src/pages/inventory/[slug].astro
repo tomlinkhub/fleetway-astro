@@ -15,7 +15,7 @@ import { feeNote, priceLabel } from '../../lib/pricing';
 import { vdpTitle } from '../../lib/seo';
 import { num } from '../../lib/text';
 import { altText } from '../../lib/photos';
-import { SITE, smsHref, telHref } from '../../config/site';
+import { SITE, smsHref, telHref, askMessage } from '../../config/site';
 
 export async function getStaticPaths() {
   const inv = await getInventory();
@@ -39,7 +39,7 @@ const quick = ([
   ['Body', v.bodyLabel],
   ['GVW', v.gvw ? `${num(v.gvw)} lb` : ''],
 ] as [string, string][]).filter(([, val]) => val);
-const smsBody = `Hi, I'm interested in the ${v.name} (Stock #${v.stock}).`;
+const smsBody = askMessage(v);
 const specs: [string, string | null][] = [
   ['Stock #', v.stock],
   ['VIN', v.vin || null],

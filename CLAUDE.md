@@ -39,7 +39,9 @@ Quirks that must keep working:
 - The site shows and links one number for calls and texts: the Twilio number 727-591-4300 (owner, 2026-12), which forwards calls to Tom's 727-519-5955. Don't put Tom's number back on the site. It is set in `SITE.phone` / `SITE.phoneTel`, plus written out in a few page descriptions.
 
 ## Lead form (VDP)
-- Posts to Make scenario "Fleet Way | Website vehicle form to Leads" (7603156) -> Airtable `Leads` (`Lead Source` = "Website Form", `Status` Open, no `Nurture Phase`, so no automatic customer texts), pings Derek and Tom, posts to Slack.
+- Posts to Make scenario "Fleet Way | Website vehicle form to Leads" (7603156) -> Airtable `Leads` (`Lead Source` = "Website Form", `Status` Open, no `Nurture Phase`), pings Derek and Tom. Make handles the first text and Tom's call for form leads (owner, 2026-12). Slack is no longer used.
+- Fields posted: name, phone, email, stock, vehicle, message, textok=yes (box ticked), trade, website (honeypot).
+- Vehicle text buttons and the form's starting message use `askMessage` in `src/config/site.ts`; keep "Stock #<number>" exactly, so a text can be matched to the truck.
 - URL comes from the `PUBLIC_LEAD_FORM_URL` Cloudflare build variable. It is visible in page source by design but is never committed. Unset = VDPs have no form.
 - `/privacy/` holds the privacy policy and text messaging terms (A2P 10DLC). Keep it true: update it before adding analytics, pixels or new message types. The form's consent wording and `/privacy.html` redirect stay.
 - Don't submit test leads without the owner's OK: a real submission writes a live lead and texts staff.

@@ -2,11 +2,11 @@
 import type { Vehicle } from '../data/types';
 import { priceLabel, feeNote } from '../lib/pricing';
 import { num } from '../lib/text';
-import { SITE, smsHref, telHref } from '../config/site';
+import { SITE, smsHref, telHref, askMessage } from '../config/site';
 import PhotoOrFallback from './PhotoOrFallback.astro';
 import CarfaxBadges from './CarfaxBadges.astro';
 const { v } = Astro.props as { v: Vehicle };
-const smsBody = `Hi, I'm interested in the ${v.name} (Stock #${v.stock}).`;
+const smsBody = askMessage(v);
 ---
 <article class="vcard" data-card data-price={v.price ?? ''} data-miles={v.mileage ?? ''} data-stock={v.stock}
   data-cat={v.category ?? ''} data-seg={v.segment} data-text={`${v.name} ${v.bodyLabel} ${v.stock} ${v.vin}`.toLowerCase()}>

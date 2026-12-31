@@ -3,7 +3,7 @@
 // PUBLIC_LEAD_FORM_URL build variable (never committed). The page decides whether to render it.
 import type { Vehicle } from '../data/types';
 import { priceLabel } from '../lib/pricing';
-import { SITE } from '../config/site';
+import { SITE, askMessage } from '../config/site';
 interface Props { v: Vehicle }
 const { v } = Astro.props;
 const action: string = import.meta.env.PUBLIC_LEAD_FORM_URL ?? '';
@@ -21,7 +21,7 @@ const line = [v.name, v.price != null ? priceLabel(v) : '', `Stock #${v.stock}`]
         <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="20" required /></label>
       </div>
       <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="120" /></label>
-      <label>Message<textarea name="message" rows="3" maxlength="1000">{`Is the ${v.name} (Stock #${v.stock}) still available?`}</textarea></label>
+      <label>Message<textarea name="message" rows="3" maxlength="1000">{askMessage(v)}</textarea></label>
       <label class="ok"><input type="checkbox" name="trade" value="yes" /> <span>I have a trade-in</span></label>
       <label class="ok"><input type="checkbox" name="textok" value="yes" /> <span>I agree to get texts from Autos By Tom / Fleet Way about my request, including automated messages and follow-ups (optional). Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Not a condition of purchase.</span></label>
       <p class="legal-links"><a href="/privacy/">Privacy Policy</a> · <a href="/privacy/#text-terms">Text Messaging Terms</a></p>

@@ -27,6 +27,10 @@ export const IS_STAGING = (process.env.SITE_ENV ?? '').toLowerCase() === 'stagin
 
 export const smsHref = (body?: string) =>
   `sms:${SITE.phoneTel}${body ? `?&body=${encodeURIComponent(body)}` : ''}`;
+/** Prefilled vehicle text and form message. Keep "Stock #<number>" exactly: texts are matched to the truck by it. */
+export const askMessage = (v: { name: string; stock: string }) =>
+  `Hi, I saw the ${v.name} (Stock #${v.stock}) on the Fleet Way website. Is it still available?`;
+
 export const telHref = `tel:${SITE.phoneTel}`;
 
 export type CategoryKey =
