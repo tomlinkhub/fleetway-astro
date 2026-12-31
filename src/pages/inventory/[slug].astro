@@ -26,9 +26,10 @@ const inv = await getInventory();
 const desc = getDescription(v);
 const sold = v.status === 'Sold';
 const ask = !sold && Boolean(import.meta.env.PUBLIC_LEAD_FORM_URL);
-const similar = inv.all
-  .filter((o) => o.status === 'Active' && o.stock !== v.stock && o.segment === v.segment && (v.category ? o.category === v.category : true))
-  .slice(0, 3);
+const others = inv.all.filter((o) => o.status === 'Active' && o.stock !== v.stock && o.segment === v.segment);
+const sameKind = others.filter((o) => (v.category ? o.category === v.category : true));
+// A sold page always offers something, even when nothing else of that category is left.
+const similar = (sold && !sameKind.length ? others : sameKind).slice(0, 3);
 const backHref = v.segment === 'cars-suvs' ? '/cars-suvs/' : v.category ? `/${v.category}/` : '/inventory/';
 const sub = [v.bodyLabel, v.color].filter(Boolean).join(' · ');
 const quick = ([
@@ -61,9 +62,14 @@ const specs: [string, string | null][] = [
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/inventory/">Inventory</a> › {v.name}</nav>
     {sold && (
       <div class="sold" role="status">
-        <strong>Sold — see similar work trucks on the lot.</strong>
+        <strong>That {v.name} has sold.{similar.length > 0 && ' Here are some other similar vehicles.'}</strong>
         <p style="margin:6px 0 0"><a href={backHref}>Browse active inventory →</a> or text <a href={smsHref(`Hi, I saw the ${v.name} sold. What do you have like it?`)}>{SITE.phone}</a>.</p>
       </div>
+    )}
+    {sold && similar.length > 0 && (
+      <section class="block sold-similar" aria-label="Similar vehicles">
+        <VehicleGrid vehicles={similar} />
+      </section>
     )}
     <div class="vdp">
       <aside class="vside">
@@ -108,9 +114,9 @@ const specs: [string, string | null][] = [
       </div>
       {ask && <AskForm v={v} />}
     </div>
-    {similar.length > 0 && (
+    {!sold && similar.length > 0 && (
       <section class="block">
-        <h2>{sold ? 'Similar units on the lot' : 'More like this'}</h2>
+        <h2>More like this</h2>
         <VehicleGrid vehicles={similar} />
       </section>
     )}

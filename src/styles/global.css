@@ -83,6 +83,7 @@ img{max-width:100%;display:block}
 .steps li{counter-increment:s;border-left:4px solid var(--accent-yellow);padding-left:14px}
 .steps li::before{content:counter(s);font-family:var(--font-head);font-size:2rem;color:var(--accent-yellow);font-weight:800}
 section.block{padding:32px 0}
+section.block.sold-similar{padding:0 0 32px}
 section.block.tight{padding-top:0}
 section.block h2{margin-bottom:.7em}
 .pagehead{padding:28px 0 8px}
