@@ -26,6 +26,9 @@ Quirks that must keep working:
 - Photos: Airtable field `Photos` (`fld4Wp2VdqnY5gazF`, attachments). Airtable URLs expire (~2h), so `src/data/photos-airtable.ts` downloads every photo on the record (`PHOTO_MAX` default 60) per unit, resized to 480w/1200w WebP, skipping portrait (<0.9 ratio) shots, into gitignored `public/vehicle-photos/<stock>/` at build (cached by attachment id; failures are non-fatal and fall back to the branded panel). CSV/mock sources have no photos.
 - Lots: Seminole = 10998 Seminole Blvd, Largo, FL 33778 (main). Ulmerton = 9470 Ulmerton Rd, Largo, FL 33771 (owner-confirmed; in `ULMERTON_ADDRESS`).
 
+## Rebuilds
+- Airtable automations "Website - rebuild when inventory changes" (Stock Status, Price, Photos) and "Website - rebuild when a truck is added" call a Cloudflare deploy hook ("Airtable inventory changes", branch `claude/nice-bell-v25via`). No schedule, no Make. The hook URL lives only in those scripts. If the production branch changes, move the hook.
+
 ## SEO / routing
 - VDPs: `/inventory/[year]-[make]-[model]-[trim]-[stock]/` (lowercase hyphenated, blank parts omitted). Internal links go straight there — no redirect hops.
 - 6 non-commercial units (#10623, #10865, #10872, #10873, #10875, #10880) = `Cars & SUVs` (`/cars-suvs`). They appear on `/inventory` and VDPs only — never in the commercial category pages, `/under-10k`, or as homepage hero slides. The homepage "Cars & SUVs" category tile may show one. The homepage has no vehicle grid (owner request 2026-12).
