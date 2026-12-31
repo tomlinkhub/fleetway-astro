@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, telHref } from '../config/site';
+---
+<Base title="Page not found | Fleet Way / Autos By Tom" description="That page isn't here. Browse our used work trucks and cargo vans in Largo, FL." path="/404/" noindex>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>Page not found</h1>
+      <p>That page isn’t here — the truck may have sold. See what’s on the lot now.</p>
+      <div class="cta-row"><a class="btn" href="/inventory/">See all inventory</a><a class="btn alt" href={telHref} style="color:inherit">Call {SITE.phone}</a></div>
+    </div>
+  </div>
+</Base>

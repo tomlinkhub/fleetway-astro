@@ -1,0 +1,15 @@
+---
+// Trade-in page: sent by staff only, never linked from the site.
+import Base from '../layouts/Base.astro';
+import VehicleForm from '../components/VehicleForm.astro';
+import { siteGraph } from '../lib/jsonld';
+---
+<Base title="Trade-In Form | Fleet Way / Autos By Tom, Largo FL" description="Tell us about your trade-in: vehicle, miles, condition and photos. We still need to see and drive it to give you a real number." path="/trade/" noindex jsonld={siteGraph()}>
+  <div class="wrap trade">
+    <div class="pagehead">
+      <h1>Trade-in form</h1>
+      <p>Tell us about your trade so we can look it up before you come in. We still need to see it and drive it to give you a real number. Please fill in everything; only email is optional.</p>
+    </div>
+    <VehicleForm />
+  </div>
+</Base>

@@ -1,0 +1,33 @@
+---
+import type { Vehicle } from '../data/types';
+import { priceLabel, feeNote } from '../lib/pricing';
+import { num } from '../lib/text';
+import { SITE, smsHref, telHref, askMessage } from '../config/site';
+import PhotoOrFallback from './PhotoOrFallback.astro';
+import CarfaxBadges from './CarfaxBadges.astro';
+const { v } = Astro.props as { v: Vehicle };
+const smsBody = askMessage(v);
+---
+<article class="vcard" data-card data-price={v.price ?? ''} data-miles={v.mileage ?? ''} data-stock={v.stock}
+  data-cat={v.category ?? ''} data-seg={v.segment} data-text={`${v.name} ${v.bodyLabel} ${v.stock} ${v.vin}`.toLowerCase()}>
+  <div class="cover">
+    <PhotoOrFallback v={v} />
+    <div class="body">
+      <h3><a href={v.path} aria-describedby={`s-${v.stock}`}>{v.name}</a></h3>
+      <div class="row">
+        <span class="price">{priceLabel(v)}</span>
+        <span class="stock" id={`s-${v.stock}`}>Stock #{v.stock}</span>
+      </div>
+      {v.price != null && <span class="fee">{feeNote}</span>}
+      <div class="meta">
+        {v.mileage != null && <span>{num(v.mileage)} mi</span>}
+        {v.bodyLabel && <span>{v.mileage != null ? ' · ' : ''}{v.bodyLabel}</span>}
+      </div>
+      <CarfaxBadges badges={v.carfaxBadges} label="Carfax badges" />
+    </div>
+  </div>
+  <div class="foot">
+    <a class="btn" href={telHref} aria-label={`Call ${SITE.phone} about ${v.name}`}>Call</a>
+    <a class="btn alt" href={smsHref(smsBody)} aria-label={`Text ${SITE.phone} about ${v.name}`}>Text</a>
+  </div>
+</article>

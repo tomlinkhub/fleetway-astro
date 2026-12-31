@@ -1,0 +1,11 @@
+---
+import type { Vehicle } from '../data/types';
+import { altText } from '../lib/photos';
+import { SITE } from '../config/site';
+const { v, eager = false } = Astro.props as { v: Vehicle; eager?: boolean };
+const photo = v.photos[0];
+const src = photo ? (eager ? photo.large : photo.card) : '';
+---
+{photo
+  ? <div class="ph photo"><img src={src} alt={altText(v)} loading={eager ? 'eager' : 'lazy'} decoding="async" width={eager ? 1200 : 480} height={eager ? 900 : 360} /></div>
+  : <div class="ph" role="img" aria-label={`${altText(v)} — photos coming soon`}><span>Photos coming soon —<br />text <b>{SITE.phone}</b><br />for a walkaround video</span></div>}

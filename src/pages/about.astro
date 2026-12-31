@@ -1,0 +1,32 @@
+---
+// Layout and wording follow the live site's about page. Directions are in the "Come see us" block below.
+import Base from '../layouts/Base.astro';
+import { SITE, telHref } from '../config/site';
+import { siteGraph } from '../lib/jsonld';
+---
+<Base title="About Fleet Way / Autos By Tom | Largo, FL" description="Fleet Way and Autos By Tom are one team in Largo, FL selling used work trucks, bucket trucks and cargo vans to contractors, tradesmen and small fleets." path="/about/" jsonld={siteGraph()}>
+  <div class="titleband"><div class="wrap"><h1>About Fleet Way</h1><p>Work trucks and vans from people who know them.</p></div></div>
+  <div class="wrap info">
+    <div class="cols">
+      <div>
+        <h2>Who we are</h2>
+        <p>Fleet Way is a used work truck and van dealer in Largo, Florida. We sell the vehicles that earn a living: work trucks, bucket trucks, cargo vans and more, for contractors, tradesmen and small fleets, and for anyone who needs something that works as hard as they do.</p>
+        <p>Fleet Way and Autos By Tom are the same team, the same inventory and the same phone number. Come see us at {SITE.mainAddress.street}.</p>
+      </div>
+      <div class="whitecard">
+        <h2>How we do business</h2>
+        <ul class="squares">
+          <li><strong>See it in person.</strong> We do not talk price or approvals sight unseen. Come look at it, drive it, and we go from there.</li>
+          <li><strong>Straight about the truck.</strong> Every listing shows the miles, the price and what we know about it. Ask us anything.</li>
+          <li><strong>Financing for working people.</strong> Apply online, then we finish it with you in person. We handle the tag and title.</li>
+          <li><strong>We buy trucks too.</strong> <a href="/sell/">Sell or trade yours</a> and we will look at it in person.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callbox">
+      <p><strong>Come see what is on the lot</strong><br />Call or text first so we can set a time and have it pulled up and ready.</p>
+      <a class="btn" href={telHref}>Call {SITE.phone}</a>
+    </div>
+    <p><a class="btn" href="/inventory/">See the inventory</a></p>
+  </div>
+</Base>

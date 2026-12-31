@@ -1,0 +1,14 @@
+---
+import CategoryPage from '../components/CategoryPage.astro';
+import { listedUnits } from '../data/inventory';
+import { CATEGORIES, type Category } from '../config/site';
+import { inCategory } from '../lib/segments';
+
+export function getStaticPaths() {
+  return CATEGORIES.filter((c) => c.key !== 'cars-suvs').map((c) => ({ params: { category: c.key }, props: { c } }));
+}
+const { c } = Astro.props as { c: Category };
+const vehicles = (await listedUnits()).filter((v) => inCategory(v, c.key));
+---
+<CategoryPage title={c.title} h1={c.h1} intro={c.intro} description={c.description} path={c.path}
+  vehicles={vehicles} feeBanner={c.key === 'under-10k'} />

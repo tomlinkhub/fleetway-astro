@@ -1,0 +1,53 @@
+---
+// VDP "Ask about this unit" form. Leads go to a Make webhook whose URL comes from the
+// PUBLIC_LEAD_FORM_URL build variable (never committed). The page decides whether to render it.
+import type { Vehicle } from '../data/types';
+import { priceLabel } from '../lib/pricing';
+import { SITE, askMessage } from '../config/site';
+interface Props { v: Vehicle }
+const { v } = Astro.props;
+const action: string = import.meta.env.PUBLIC_LEAD_FORM_URL ?? '';
+const line = [v.name, v.price != null || v.status === 'Coming Soon' ? priceLabel(v) : '', `Stock #${v.stock}`].filter(Boolean).join(' · ');
+---
+<section class="ask" id="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h">Ask about this unit</h2>
+    <p class="veh">{line}</p>
+    <form class="lf" method="post" action={action} data-lead data-phone={SITE.phone}>
+      <input type="hidden" name="stock" value={v.stock} />
+      <input type="hidden" name="vehicle" value={v.name} />
+      <div class="hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="two">
+        <label>Your name<input name="name" autocomplete="name" maxlength="80" required /></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="20" required /></label>
+      </div>
+      <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="120" /></label>
+      <label>Message<textarea name="message" rows="3" maxlength="1000">{askMessage(v)}</textarea></label>
+      <label class="ok"><input type="checkbox" name="trade" value="yes" /> <span>I have a trade-in</span></label>
+      <label class="ok"><input type="checkbox" name="textok" value="yes" /> <span>I agree to get texts from Autos By Tom / Fleet Way about my request, including automated messages and follow-ups (optional). Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Not a condition of purchase.</span></label>
+      <p class="legal-links"><a href="/privacy/">Privacy Policy</a> · <a href="/privacy/#text-terms">Text Messaging Terms</a></p>
+      <button type="submit" class="btn">Send message</button>
+      <p class="lf-status" role="status"></p>
+    </form>
+  <script is:inline>
+    (function () {
+      var f = document.querySelector('[data-lead]'); if (!f || !window.fetch) return;
+      var out = f.querySelector('.lf-status'), btn = f.querySelector('button'), phone = f.elements.phone;
+      phone.addEventListener('input', function () { phone.setCustomValidity(''); });
+      btn.addEventListener('click', function () {
+        phone.setCustomValidity(phone.value.replace(/\D/g, '').length >= 10 ? '' : 'Enter a 10-digit phone number.');
+      });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        btn.disabled = true; out.textContent = 'Sending…';
+        fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) })
+          .then(function (r) { return r.text(); })
+          .then(function (t) {
+            if (t.trim() !== 'ok') throw new Error('not saved');
+            f.reset(); out.textContent = 'Got it. We will be in touch.';
+          })
+          .catch(function () { out.textContent = 'That did not send. Please call or text ' + f.getAttribute('data-phone') + '.'; })
+          .then(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+</section>

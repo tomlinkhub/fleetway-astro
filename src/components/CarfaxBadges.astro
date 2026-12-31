@@ -1,0 +1,4 @@
+---
+const { badges = [], label = 'Carfax highlights' } = Astro.props as { badges?: string[]; label?: string };
+---
+{badges.length > 0 && <ul class="chips" aria-label={label} style="list-style:none;padding:0;margin:0">{badges.map((b) => <li class="chip good">{b}</li>)}</ul>}

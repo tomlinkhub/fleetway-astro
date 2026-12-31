@@ -1,0 +1,5 @@
+# Keep preview deploys out of search results (production custom domain is unaffected).
+https://:sub.:account.workers.dev/*
+  X-Robots-Tag: noindex
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

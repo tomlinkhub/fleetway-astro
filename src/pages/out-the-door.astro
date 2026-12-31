@@ -1,0 +1,70 @@
+---
+// How the out-the-door total is built (owner's figures, 2026-12). No per-vehicle quotes on purpose.
+import Base from '../layouts/Base.astro';
+import { DOC_FEE, SITE, smsHref, telHref } from '../config/site';
+import { siteGraph } from '../lib/jsonld';
+import { SALE } from '../data/fees';
+
+const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+// In sentences, whole amounts read better without ".00".
+const short = (n: number) => money(n).replace(/\.00$/, '');
+const taxPct = `${SALE.stateTaxRate * 100}%`;
+const tax = (SALE.examplePrice + DOC_FEE) * SALE.stateTaxRate;
+const due = SALE.examplePrice + DOC_FEE + tax + SALE.countyTaxUsual + SALE.tagTitleDeposit;
+---
+<Base title="Out-the-Door Price, Tax, Tag and Title | Fleet Way, Largo FL" description="How our out-the-door price works: sale price, doc fee, Florida sales tax, county tax, and the tag and title estimate, including what is due at pickup." path="/out-the-door/" jsonld={siteGraph()}>
+  <div class="titleband"><div class="wrap"><h1>Out-the-door price</h1><p>What you pay when you buy, and what may be left to pay when your plate and title are ready.</p></div></div>
+  <div class="wrap info">
+    <div class="cols">
+      <div>
+        <h2>What goes into it</h2>
+        <ul class="squares">
+          <li><strong>Sale price:</strong> the price posted on the vehicle.</li>
+          <li><strong>Doc fee:</strong> {short(DOC_FEE)}.</li>
+          <li><strong>Florida sales tax:</strong> {taxPct} of the price plus the doc fee.</li>
+          <li><strong>County tax:</strong> usually {short(SALE.countyTaxUsual)}, and up to {short(SALE.countyTaxMax)} depending on your county.</li>
+          <li><strong>Tag and title:</strong> {short(SALE.tagTitleDeposit)} estimate for government fees.</li>
+        </ul>
+        <p><strong>Trading one in?</strong> Your trade-in lowers the amount that gets taxed.</p>
+      </div>
+      <div class="whitecard">
+        <h2>Example</h2>
+        <table class="otd">
+          <caption>A {short(SALE.examplePrice)} truck, no trade-in, typical county</caption>
+          <tbody>
+            <tr><th scope="row">Sale price</th><td>{money(SALE.examplePrice)}</td></tr>
+            <tr><th scope="row">Doc fee</th><td>{money(DOC_FEE)}</td></tr>
+            <tr><th scope="row">Florida sales tax ({taxPct})</th><td>{money(tax)}</td></tr>
+            <tr><th scope="row">County tax</th><td>{money(SALE.countyTaxUsual)}</td></tr>
+            <tr><th scope="row">Tag and title estimate</th><td>{money(SALE.tagTitleDeposit)}</td></tr>
+            <tr class="total"><th scope="row">Due at purchase</th><td>{money(due)}</td></tr>
+          </tbody>
+        </table>
+        <p class="small">An example only. Ask us for the number on the truck you want.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h2>Tag and title: you may owe more at pickup</h2>
+        <p>A temporary license plate is issued at the time of sale.</p>
+        <p>We don’t know the exact government fees on the day you buy, so we collect {short(SALE.tagTitleDeposit)} then. The actual fees are often higher.</p>
+        <p><strong>You pay the difference when you come back for your hard plate and title, usually 21 to 30 days later.</strong></p>
+        <p>Total tag and title fees, including the {short(SALE.tagTitleDeposit)}, can run as high as about {short(SALE.tagTitleHigh)}. That high end applies to first plates on light vehicles.</p>
+        <p>You’ll also pay more if you need a new plate, or your tag is expired or due for renewal soon. Have a plate to move over? Give us the tag number before we file.</p>
+      </div>
+      <div>
+        <h2>Buying from out of state?</h2>
+        <p>You pay no Florida county tax and no Florida tag or title fees. Florida sales tax is up to {taxPct}: it can be lower if your home state’s rate is lower. You register the vehicle in your home state.</p>
+      </div>
+    </div>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Do I have to go to the DMV?</summary><p>No. We file the paperwork, and you come back to us for your plate and title.</p></details>
+      <details><summary>Do I get a paper title if I finance?</summary><p>No. A financed title stays electronic with the lender.</p></details>
+    </div>
+    <div class="callbox">
+      <p><strong>Want the number for a specific truck?</strong><br />Call or text us, then come see it.</p>
+      <p class="cta-row"><a class="btn" href={telHref}>Call {SITE.phone}</a> <a class="btn" href={smsHref('Hi, what would the out-the-door price be on ')}>Text us</a></p>
+    </div>
+  </div>
+</Base>

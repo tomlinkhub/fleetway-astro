@@ -1,0 +1,25 @@
+---
+// Map + directions block shown above the footer on every page. Main lot only.
+import { SITE, smsHref, telHref } from '../config/site';
+const a = SITE.mainAddress;
+const q = encodeURIComponent(`${a.street} ${a.city} ${a.state} ${a.zip}`);
+---
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="wrap visit-grid">
+    <div>
+      <h2 id="visit-h">Come see us</h2>
+      <p class="visit-addr">{SITE.altName}<br />{a.street}<br />{a.city}, {a.state} {a.zip}</p>
+      <ul>
+        <li>Call or text first so we can set a time and have the truck pulled up and ready</li>
+        <li>Phone: <strong>{SITE.phone}</strong></li>
+        <li>Minutes from Clearwater, St. Pete and Pinellas Park</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener">Get directions</a>
+        <a class="btn alt" href={telHref}>Call</a>
+        <a class="btn alt" href={smsHref('Can I come see a truck?')}>Text</a>
+      </div>
+    </div>
+    <iframe title={`Map to ${SITE.altName}, ${a.street}`} src={`https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</section>

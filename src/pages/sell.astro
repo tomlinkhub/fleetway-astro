@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import VehicleForm from '../components/VehicleForm.astro';
+import { siteGraph } from '../lib/jsonld';
+---
+<Base title="Sell Us Your Work Truck or Van | Largo, FL | Fleet Way" description="Sell your work truck, cargo van or utility vehicle in Largo, FL. Send the VIN, mileage and photos, or text 727-591-4300 for a straight answer." path="/sell/" jsonld={siteGraph()}>
+  <div class="wrap trade">
+    <div class="pagehead">
+      <h1>Sell us your truck</h1>
+      <p>Got a work truck, cargo van or utility vehicle to sell? Tell us about it. We still need to see it and drive it to give you a real number. Please fill in everything; only email is optional.</p>
+    </div>
+    <VehicleForm sell />
+  </div>
+</Base>
